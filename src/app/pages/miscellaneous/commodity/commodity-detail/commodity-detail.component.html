@@ -1,0 +1,234 @@
+<div class="app-content">
+
+    <content-header [functionStatus]="2"
+        [operationStatus]="operationStatus"
+        [id]="commodityId ?? null"
+        [saved]="saved"
+        [title]="'Commodity Detail'"
+        [newFunctionCode]="'NEWCMD'"
+        [unlockFunctionCode]="'UNLCMD'"
+        [copyFunctionCode]="'CPYCMD'"
+        [saveFunctionCode]="'SAVCMD'"
+        [printFunctionCode]="'PRNCMD'"
+        [deleteFunctionCode]="'DTLCMD'"
+        [importFunctionCode]="'IMPCMD'"
+        [exportFunctionCode]="'EXPCMD'"
+        (newAction)="newAction($event)"
+        (saveAction)="saveAction($event)"
+        (unlockAction)="unlockAction($event)">
+    </content-header>
+
+    <div class="container-xl">
+        <div class="card m-3">
+            <form #f="ngForm">
+                <div class="card-header align-items-center d-flex">
+                    <!-- <div class="card-title mb-0 flex-grow-1">
+                        <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                            <i class="bi bi-list-check"></i>
+                        </button>
+                        <span>&nbsp;&nbsp;</span>
+                    </div> -->
+                    
+                    <div class="flex-shrink-0">
+                        <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                            (navChange)="navItemIndexChanged($event)"
+                            class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+                            <li [ngbNavItem]="1">
+                                <a ngbNavLink><span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                                    <span class="d-none d-sm-block">Data</span>
+                                </a>
+                                <ng-template ngbNavContent>
+                                    <div class="custom-dropdown-typeahead">
+                                        <ng-template #rtCommodityType let-r="result" let-t="term">
+                                            <ngb-highlight [result]="r.commodityTypeCode" [term]="t"></ngb-highlight>
+                                            <ngb-highlight [result]="r.commodityTypeTitle ? ((r.commodityTypeCode ? ', ' : '') + r.commodityTypeTitle) : null" [term]="t"></ngb-highlight>
+                                        </ng-template>
+
+                                        <div class="row">
+                                            <label class="form-label h6 text-primary my-2">General Information</label>
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Commodity Code<span class="text-danger">*</span> ({{ maxCodeLength - (commodityCode?.length ?? 0)}})</label>
+                                                <div class="position-relative">
+                                                    <input type="text"
+                                                        appInputValidator
+                                                        [validationType]="'code'"
+                                                        [name]="'commodityCode'"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [disabled]="!(notAllowEdit)"
+                                                        [(ngModel)]="commodityCode"
+                                                        [placeholder]="'Commodity code'"
+                                                        [class.is-invalid]="submitted && f.form.controls['commodityCode']?.errors" required/>
+                                                    @if(commodityCode && commodityCode.length > 0 && notAllowEdit) {
+                                                        <span role="button" class="close-icon-input-text badge" (click)="commodityCode=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Commodity Type<span class="text-danger">*</span></label>
+                                                <div class="input-group">
+                                                    <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                                        <i class="bi bi-basket"></i>
+                                                    </button>
+                                                    <input type="text"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [name]="'commodityType'"
+                                                        [ngModel]="commodityType && commodityType.commodityTypeTitle ? commodityType.commodityTypeTitle : null"
+                                                        [ngbTypeahead]="typeaheadSetCommodityType"
+                                                        [resultTemplate]="rtCommodityType"
+                                                        [readOnly]="false"
+                                                        [editable]="true"
+                                                        [disabled]="!(allowedEdit)"
+                                                        (selectItem)="selectItemCommodityTypeChanged($event)"
+                                                        (focusout)="focusoutCommodityType()"
+                                                        [placeholder]="'Commodity type'"
+                                                        [class.is-invalid]="submitted && f.form.controls['commodityType']?.errors" required/>
+                                                    @if(commodityType && commodityType.commodityTypeId && allowedEdit) {
+                                                        <span role="button" class="close-icon-typeahead badge" (click)="resetCommodityTypeSelection()">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                    <button type="button"
+                                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                        [disabled]="!(allowedEdit)"
+                                                        (click)="buttonSelectCommodityTypeClicked()">
+                                                        <i class="bi bi-three-dots-vertical"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Commodity Title<span class="text-danger">*</span> ({{ maxTitleLength - (commodityTitle?.length ?? 0)}})</label>
+                                                <div class="input-group">
+                                                    <input type="text"
+                                                        [name]="'commodityTitle'"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [disabled]="!(allowedEdit)"
+                                                        [(ngModel)]="commodityTitle"
+                                                        [placeholder]="'Commodity title'"
+                                                        [maxlength]="maxTitleLength"
+                                                        [class.is-invalid]="submitted && f.form.controls['commodityTitle']?.errors" required/>
+                                                    @if(commodityTitle && commodityTitle.length > 0 && allowedEdit) {
+                                                        <span role="button" class="close-icon-typeahead badge" (click)="commodityTitle=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                    <button type="button"
+                                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                        [disabled]="!(allowedEdit && commodityId)"
+                                                        (click)="addTitleLanguageAction()"><i class="bi bi-translate"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                            <label class="form-label">Commodity Icon Url <span>({{ maxUrlLength - (commodityIconUrl?.length ?? 0) }})</span></label>
+                                            <div class="position-relative">
+                                                <input type="text"
+                                                    [name]="'commodityIconUrl'"
+                                                    [class]="'form-control form-control-sm pe-4'"
+                                                    [disabled]="!(allowedEdit)"
+                                                    [(ngModel)]="commodityIconUrl"
+                                                    [placeholder]="'Commodity title'"
+                                                    [maxlength]="maxUrlLength"
+                                                    [class.is-invalid]="submitted && f.form.controls['commodityIconUrl']?.errors"/>
+                                                @if(commodityIconUrl && commodityIconUrl.length > 0 && allowedEdit) {
+                                                    <span role="button" class="close-icon-input-text badge" (click)="commodityIconUrl=''">
+                                                        <i class="bi bi-x-lg"></i>
+                                                    </span>
+                                                }
+                                            </div>
+                                            </div>
+                                        </div>
+
+                                        <hr>
+                                        <div class="row">
+                                            <label class="form-label h6 text-primary my-2">Status</label>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                                                <input type="datetime-local" class="form-control form-control-sm remove-btn-clear"
+                                                    [disabled]="!(allowedEdit)" name="active at"
+                                                    [(ngModel)]="activeAt"
+                                                    [class.is-invalid]="submitted && f.form.controls['active at']?.errors" required/>
+                                            </div>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Expired Date</label>
+                                                <input type="datetime-local"
+                                                    class="form-control form-control-sm"
+                                                    [disabled]="!(allowedEdit)"
+                                                    name="expire at"
+                                                    [(ngModel)]="expireAt">
+                                            </div>
+                                        </div>
+
+                                        <br>
+                                        <div class="row">
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                            <label class="form-label">Commodity Status</label>
+                                            <div class="form-check">
+                                                <input id="enableStatusCheck"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    [disabled]="!(allowedEdit)"
+                                                    name="enable status"
+                                                    [(ngModel)]="enableStatus">
+                                                <label for="enableStatusCheck" class="form-label">{{ enableStatus ? 'Enabled' : 'Disabled' }}</label>
+                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card m-3" *ngIf="commodityId">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-6 col-md-9 d-flex align-items-center">
+                        <h5 class="my-0">Operation</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-6 my-1">
+                        <div class="col-sm-12 mb-3">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="pr-3">Created By</td>
+                                        <td class="pr-3">:&nbsp;{{ (commodityData?.createdBy) ? commodityData?.createdBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Created Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (commodityData?.createdAt) ? (commodityData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated By</td>
+                                        <td class="pr-3">:&nbsp;{{ (commodityData?.updatedBy) ? commodityData?.updatedBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (commodityData?.updatedAt) ? (commodityData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

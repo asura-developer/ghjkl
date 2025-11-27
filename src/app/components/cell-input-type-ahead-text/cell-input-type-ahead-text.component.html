@@ -1,0 +1,42 @@
+<div class="custom-dropdown-typeahead">
+  <ng-template #rtTypeAhead let-r="result" let-t="term">
+    <ngb-highlight [result]=" params?.fieldLabel && r[params.fieldLabel]" [term]="t"></ngb-highlight>
+    <ngb-highlight [result]="params?.field && r[params.field] ? ((r[params.fieldLabel] ? ', ' : '') + r[params.field]) : null" [term]="t"></ngb-highlight>
+  </ng-template>
+
+  <div class="d-flex align-items-center h-100 nested-field">
+    <label class="form-label">{{ '' }}</label>
+    <div class="input-group rounded-0">
+<!--      <button-->
+<!--        type="button"-->
+<!--        [class]="'btn btn-primary btn-sm waves-effect waves-light px-1 rounded-0'">-->
+<!--        @if (commodityTypeTypeaheadSearching) {-->
+<!--          <i class="bx bx-loader bx-spin font-size-12 align-middle"></i>-->
+<!--        } @else {-->
+<!--          <i class="bi bi-tags"></i>-->
+<!--        }-->
+<!--      </button>-->
+      <input class="form-control form-control-sm rounded-0"
+             [name]="'cell' + params.colDef.field + '' + params.rowIndex"
+             [type]="params.type ?? 'text'"
+             [placeholder]="params.placeholder ?? ''"
+             [disabled]="!(params?.data?.allowedEdit)"
+             [ngModel]="value && params?.field && value[params.field] ? value[params.field] : value ? value : null"
+             [ngbTypeahead]="typeahead"
+             [resultTemplate]="rtTypeAhead"
+
+             (selectItem)="selectItemTypeaheadChanged($event)"
+             [class.is-invalid]="params.data.submitted && (params.data.allowedEdit) && params.data.f.form.controls['cell' + params.colDef.field + '' + params.rowIndex]?.errors">
+      <button type="button"
+              [class]="'btn btn-primary btn-sm waves-effect waves-light px-1 rounded-0'"
+              [disabled]="!(params.data.allowedEdit)"
+              (click)="invokeCellInputTextAction($event)"><i class="bi bi-three-dots-vertical"></i>
+      </button>
+            @if(value && params?.data?.allowedEdit) {
+              <span role="button" class="close-icon-typeahead badge" (click)="invokeResetCellInputText($event)">
+                        <i class="bi bi-x-lg"></i>
+                    </span>
+            }
+    </div>
+  </div>
+</div>

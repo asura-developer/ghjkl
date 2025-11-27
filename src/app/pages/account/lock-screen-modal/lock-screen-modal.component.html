@@ -1,0 +1,44 @@
+<div id="lock-screen-modal" class="px-3 py-4 user-select-none">
+    <div class="modal-header justify-content-center border-bottom-0 p-0">
+        <div class="text-center">
+            <div class="mb-3 mb-md-2">
+                <img src="assets/images/logos/fwf_logo.png" alt="Company Logo!" height="42">
+            </div>
+            <h5 class="text-body mb-1">{{ "_screen_locked" | translate }}</h5>
+            <p class="text-muted mb-0">{{ "_please_fill_password_to_unlock_screen" | translate }}</p>
+        </div>
+    </div>
+    <form #f="ngForm">
+        <div class="row my-4">
+            <div class="text-center d-flex flex-column align-items-center">
+                <img [src]="profileImage?.fileUrl" alt="User Avatar" class="border rounded-circle" [ngStyle]="{ objectFit: 'cover' }" height="60" width="60">
+                <p *ngIf="user?.lastName &&  user?.firstName" class="mt-2 mb-0 text-muted fw-bold">{{ user?.lastName + ' ' +  user?.firstName }}</p>
+            </div>
+        </div>
+        <div class="row mt-4">
+                <div class="input-group auth-pass-inputgroup">
+                    <span class="input-group-text">
+                        <i class="text-body bi bi-lock"></i>
+                    </span>     
+                    <input [type]="fieldTextType ? 'text' : 'password'"
+                        name="password"
+                        class="form-control is-invalid"
+                        [(ngModel)]="password"
+                        [placeholder]="'_password' | translate"
+                        [class.is-invalid]="submitted && f.form.controls['password']?.errors" required>
+                    <span class="input-group-text" type="button" id="password-addon" (click)="toggleFieldTextType()">
+                        <i class="text-body mdi" [ngClass]="{'mdi-eye-off-outline': !fieldTextType, 'mdi-eye-outline': fieldTextType}"></i>
+                    </span>
+                </div>
+            </div>
+        <div class="mt-1 text-danger">{{ error }}</div>
+        <div class="row mt-3 gx-2">
+            <div class="col">
+                <button type="button" class="w-100 btn btn-light" (click)="logout()">{{ "_logout" | translate }}</button>
+            </div>
+            <div class="col">
+                <button type="submit" class="w-100 btn btn-primary" (click)="unlock()">{{ "_unlock" | translate }}</button>
+            </div>
+        </div>
+    </form>
+</div>

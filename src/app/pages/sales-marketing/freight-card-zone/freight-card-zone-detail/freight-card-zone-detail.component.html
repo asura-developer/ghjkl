@@ -1,0 +1,215 @@
+<div class="app-content">
+  <content-header [functionStatus]="2"
+    [operationStatus]="operationStatus"
+    [id]="freightCardZoneId ?? null"
+    [saved]="saved"
+    [title]="'Freight Card Zone Detail'"
+    [newFunctionCode]=" 'null'"
+    [unlockFunctionCode]="'UNLFCZ'"
+    [copyFunctionCode]="'CPYFCZ'"
+    [saveFunctionCode]="'SAVFCZ'"
+    [printFunctionCode]="'PRNFCZ'"
+    [deleteFunctionCode]="'DTLFCZ'"
+    [importFunctionCode]="'IMPFCZ'"
+    [exportFunctionCode]="'EXPFCZ'"
+    (newAction)="newAction($event)"
+    (saveAction)="saveAction($event)"
+    (unlockAction)="unlockAction($event)">
+  </content-header>
+  <!-- end content-header -->
+  <div class="container-xl">
+    <div class="card m-3">
+      <form #f="ngForm">
+          <!-- card header -->
+          <div class="card-header align-items-center d-flex">
+              <!-- <div class="card-title mb-0 flex-grow-1">
+                <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                  <i class="bi bi-list-check"></i>
+                </button>
+                <span>&nbsp;&nbsp;</span>
+              </div> -->
+      
+              <div class="flex-shrink-0">
+                  <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                      (navChange)="navItemIndexChanged($event)"
+                      class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+                      
+                      <li [ngbNavItem]="1">
+                          <a ngbNavLink><span class="d-block d-sm-none">
+                              <i class="fas fa-home"></i></span>
+                              <span class="d-none d-sm-block">Data</span>
+                          </a>
+                          <ng-template ngbNavContent>
+                              <div class="custom-dropdown-typeahead">
+            
+                                  <div class="row">
+                                    
+                                      <div class="col-sm-12 col-md-6 my-1">
+                                          <button type="button " 
+                                            class="btn btn-primary btn-sm my-2"
+                                            [disabled]="!allowedEdit"
+                                            (click)="addOriginLocation()">
+                                            <i class="bi bi-plus-lg"></i> Origin
+                                          </button>
+                                          <ag-grid-angular [ngStyle]="{'height': height}"
+                                              [class]="'ag-theme-alpine'" 
+                                              [context]="context"
+                                              [columnDefs]="columnOriginDefs" 
+                                              [defaultColDef]="defaultColDef"
+                                              [suppressRowClickSelection]="true"
+                                              [rowData]="rowFreightCardZoneOriginData"
+                                              [rowSelection]="'single'"
+                                              (selectionChanged)="onOriginSelectionChanged($event)"
+                                              (gridReady)="onOriginGridReady($event)">
+                                          </ag-grid-angular>
+                                      </div>
+                                      <div class="col-sm-12 col-md-6 my-1">
+                                          <button type="button" 
+                                            class="btn btn-primary btn-sm my-2"
+                                            [disabled]="!allowedEdit"
+                                            (click)="addDestinationLocation()">
+                                            <i class="bi bi-plus-lg"></i> Destination
+                                          </button>
+                                          <ag-grid-angular [ngStyle]="{'height': height}"
+                                              [class]="'ag-theme-alpine'"
+                                              [context]="context"
+                                              [columnDefs]="columnDestinationDefs" 
+                                              [defaultColDef]="defaultColDef"
+                                              [suppressRowClickSelection]="false" 
+                                              [rowData]="rowFreightCardZoneDestinationData"
+                                              [rowSelection]="'single'"
+                                              (selectionChanged)="onDestinationSelectionChanged($event)"
+                                              (gridReady)="onDestinationGridReady($event)">
+                                          </ag-grid-angular>
+                                      </div>
+                                  </div>
+                                  <hr>
+                                  <div class="row">
+                                    <div class="d-flex align-items-center justify-content-between my-2">
+                                      <label class="form-label h6 text-primary mb-0">Zone Rate</label>
+                                      <button type="button" 
+                                        class="btn btn-primary btn-sm"
+                                        [disabled]="!allowedEdit"
+                                        (click)="addZoneRateAction()">
+                                        <i class="bi bi-plus-lg"></i> Add Zone Rate
+                                      </button>
+                                    </div>
+                                  </div>
+                                  <div class="row">
+                                    <ag-grid-angular style="width: 100%;"
+                                    [ngStyle]="{'height': height}"
+                                    class="ag-theme-alpine"
+                                    [context]="context"
+                                    [columnDefs]="columnZoneRateDefs"
+                                    [defaultColDef]="defaultColDef"
+                                    [suppressRowClickSelection]="false"
+                                    [suppressCutToClipboard]="true"
+                                    [enableRangeSelection]="true"
+                                    [rowData]="rowFreightCardZoneRateData"
+                                    [rowSelection]="'single'"
+                                    [masterDetail]="true"
+                                    [detailRowAutoHeight]="true"
+                                    [detailCellRendererParams]="detailCellRendererParams"
+                                    (selectionChanged)="onZoneRateSelectionChanged($event)"
+                                    (gridReady)="onZoneRateGridReady($event)">
+                                    </ag-grid-angular>
+                                  </div>
+
+                                  <hr>
+                                  <div class="row">
+                                      <label class="form-label h6 text-primary my-2">Status</label>
+                  
+                                      <div class="col-sm-6 col-md-3 my-1">
+                                      <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                                      <input type="datetime-local" 
+                                        class="form-control form-control-sm"
+                                        name="activeAt"
+                                        [disabled]="!(allowedEdit)" 
+                                        [(ngModel)]="activeAt"
+                                        [class.is-invalid]="submitted && f.form.controls['activeAt']?.errors" required/>
+                                      </div>
+                  
+                                      <div class="col-sm-6 col-md-3 my-1">
+                                      <label class="form-label">Expired Date</label>
+                                      <input type="datetime-local"
+                                        class="form-control form-control-sm"
+                                        [disabled]="!(allowedEdit)"
+                                        name="expireAt"
+                                        [(ngModel)]="expireAt">
+                                      </div>
+                                  </div>
+                  
+                                  <br>
+                                  <div class="row">
+                                      <div class="col-sm-6 col-md-3 my-1">
+                                          <label class="form-label">Freight Card Zone Status</label>
+                                          <div class="form-check mb-3">
+                                              <input id="enableFreightCardZoneStatus"
+                                              type="checkbox"
+                                              class="form-check-input"
+                                              [disabled]="!(allowedEdit)"
+                                              [name]="'enableFreightCardZoneStatus'"
+                                              [(ngModel)]="enableStatus">
+                                              <label for="enableFreightCardZoneStatus" class="form-check-label">{{ enableStatus ? 'Enabled' : 'Disabled' }}</label>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+
+                          </ng-template>
+                      </li>
+                  </ul>
+              </div>
+        
+            </div>
+        <!-- end card header -->
+
+        <!-- card-body -->
+        <div class="card-body">
+          <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+        </div>
+        <!-- end card-body -->
+      </form>
+    </div>
+
+    <!-- operation -->
+    <div class="card m-3" *ngIf="freightCardZoneId">
+      <div class="card-header">
+        <div class="row">
+          <div class="col-6 col-md-9 d-flex align-items-center">
+            <h5 class="my-0">Operation</h5>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-sm-6 my-1">
+            <div class="col-sm-12 mb-3">
+              <table>
+                <tbody>
+                  <tr>
+                    <td class="pr-3">Created By</td>
+                    <td class="pr-3">:&nbsp;{{ (freightCardZoneData?.createdBy) ? freightCardZoneData?.createdBy?.username : 'N/A' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="pr-3">Created Date</td>
+                    <td class="pr-3">:&nbsp;{{ (freightCardZoneData?.createdAt) ? (freightCardZoneData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="pr-3">Updated By</td>
+                    <td class="pr-3">:&nbsp;{{ (freightCardZoneData?.updatedBy) ? freightCardZoneData?.updatedBy?.username : 'N/A' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="pr-3">Updated Date</td>
+                    <td class="pr-3">:&nbsp;{{ (freightCardZoneData?.updatedAt) ? (freightCardZoneData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end operation -->
+  </div>
+</div>

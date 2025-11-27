@@ -1,0 +1,48 @@
+
+<div class="modal-body">
+    <form #f="ngForm">
+        <div class="row text-center px-2">
+            <div class="my-2">
+                <img width="46" height="46" src="assets\icons\app\icons8-question-94.png" alt="ask-question"/>
+            </div>
+            <div class="my-3">
+                <h5> {{ title || 'Confirmation' }} </h5>
+                <p *ngIf="!confirmRequired" class="text-body fs-6">{{ message || 'Are you sure you want to proceed with this action?' }}</p>
+            </div>
+        </div>
+        @if (confirmRequired) {
+            <div class="row mb-3">
+                <div class="col">
+                    <p class="text-body fs-6 mb-1">To confirm this, type "<strong>{{ randomNumber }}</strong>"</p>
+                    <input type="text"
+                        appInputValidator
+                        [validationType]="'number'"
+                        [name]="'value'"
+                        [class]="'form-control form-control-sm'"
+                        [(ngModel)]="value"
+                        [placeholder]="''"
+                        [class.is-invalid]="submitted && f.form.controls['value']?.errors?.['required'] || (submitted && value && value !== randomNumber)" required/>
+                        <p *ngIf="submitted && f.form.controls['value']?.errors?.['required']" class="text-danger mb-0">Required!</p>
+                        <p *ngIf="submitted && value && randomNumber !== value" class="text-danger mb-0">Incorrect Value!</p>
+                </div>
+            </div>
+        }
+        <div class="row g-2">
+            <div class="col-6">
+                <button type="button" class="btn btn-secondary btn-sm w-100" (click)="onSubmit(0)">
+                    {{ cancelButtonText || 'Cancel' }}
+                </button>
+            </div>
+            <div class="col-6" *ngIf="!deleteButtonText">
+                <button type="submit" class="btn btn-primary btn-sm w-100" (click)="onSubmit(1)">
+                    {{ confirmButtonText || 'Confirm' }}
+                </button>
+            </div>
+            <div class="col-6" *ngIf="deleteButtonText">
+                <button type="submit" class="btn btn-danger btn-sm w-100" [disabled]="confirmRequired && value && randomNumber === value ? false : true" (click)="onSubmit(2)">
+                    {{ deleteButtonText || 'Delete' }}
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

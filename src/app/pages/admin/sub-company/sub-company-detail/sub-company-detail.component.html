@@ -1,0 +1,168 @@
+<div class="app-content">
+
+    <content-header 
+        [functionStatus]="2"
+        [operationStatus]="operationStatus"
+        [id]="sub_company_id ?? null"
+        [saved]="saved"
+        [title]="'Sub Company'"
+        [newFunctionCode]="'NEWSBC'"
+        [unlockFunctionCode]="'UNLSBC'"
+        [copyFunctionCode]="'CPYSBC'"
+        [saveFunctionCode]="'SAVESBC'"
+        [printFunctionCode]="'PRNSBC'"
+        [deleteFunctionCode]="'DELSBC'"
+        [importFunctionCode]="'IMPSBC'"
+        [exportFunctionCode]="'EXPSBC'"
+        (newAction)="newAction($event)"
+        (saveAction)="saveAction($event)"
+        (unlockAction)="unlockAction($event)">
+    </content-header>
+
+    <div class="card m-3">
+        <!-- card header -->
+        <div class="card-header">
+            <div class="row">
+                <div class="col-6 col-md-9 d-flex align-items-center">
+                    <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                        <i class="bi bi-list-check"></i>
+                    </button>
+                    <span>&nbsp;&nbsp;</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <form #f="ngForm" (ngSubmit)="onSubmit()" (keydown.enter)="$event.preventDefault()">
+
+                <div class="row">
+                    <div class="col-sm-3 my-1">
+                        <label class="form-label">Company{{ company?.company_code ? ': (' + company.company_code + ')' : '' }}</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-sm" 
+                            [readOnly]="true"
+                            [disabled]="!(notAllowEdit)"
+                            name="{{ 'company' }}" 
+                            [(ngModel)]="company.company_title"
+                            placeholder="Company"
+                            required
+                            [class.is-invalid]="submitted && f.form.controls['company']?.errors"/>
+                            <button type="button" class="btn btn-primary btn-sm waves-effect waves-light" 
+                            [disabled]="!(notAllowEdit)"    
+                            (click)="selectCompany()">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-3 my-1">
+                        <label class="form-label">Sub-Company Code</label>
+                        <input type="text" class="form-control form-control-sm" 
+                        [disabled]="!(notAllowEdit)"
+                        name="{{ 'sub_company_code' }}"
+                        [(ngModel)]="sub_company_code"
+                        placeholder="Sub-Company code"
+                        required
+                        [class.is-invalid]="submitted && f.form.controls['sub_company_code']?.errors"/>
+                    </div>
+
+                    <div class="col-sm-3 my-1">
+                        <label class="form-label">Sub-Company Title</label>
+                        <input type="text" class="form-control form-control-sm" 
+                        [disabled]="!(allowedEdit)"
+                        name="{{ 'sub_company_title' }}"
+                        [(ngModel)]="sub_company_title"
+                        placeholder="Sub-Company title"
+                        required
+                        [class.is-invalid]="submitted && f.form.controls['sub_company_title']?.errors"/>
+                    </div>
+
+                </div>
+
+                <br>
+                <div class="row">
+                    <div class="col-sm-3 my-1">
+                        <div>
+                            <label class="form-label">Active Date</label>
+                            <input type="datetime-local" class="form-control form-control-sm" 
+                            [disabled]="!(allowedEdit)"
+                            name="active at" 
+                            [(ngModel)]="active_at">
+                        </div>
+                    </div>
+                    <div class="col-sm-3 my-1">
+                        <div>
+                            <label class="form-label">Expired Date</label>
+                            <input type="datetime-local" class="form-control form-control-sm" 
+                            [disabled]="!(allowedEdit)"
+                            name="expire at" 
+                            [(ngModel)]="expire_at">
+                        </div>
+                    </div>
+                </div>
+
+                <br>
+                <div class="row">
+                    <div class="col-sm-3 my-1">
+                        <label class="form-label">Sub-Company Status</label>
+                        <div class="form-check mb-3">
+                            <input id="subCompanyStatus" type="checkbox" class="form-check-input" 
+                            [disabled]="!(allowedEdit)"
+                            name="enable status" 
+                            [(ngModel)]="enable_status">
+                            <label for="subCompanyStatus" class="form-check-label">{{ enable_status ? 'Enable' : 'Disabled' }}</label>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card m-3" *ngIf="sub_company_id">
+        
+        <div class="card-header">
+            <div class="row">
+                <div class="col-6 col-md-9 d-flex align-items-center">
+                    <!-- <i class="bi bi-list-check"></i>
+                    <span>&nbsp;&nbsp;Operation</span> -->
+                    <h5 class="my-0">Operation</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-sm-6 my-1">
+                    <div class="col-sm-12 mb-3">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td class="pr-3">Created By</td>
+                                    <td class="pr-3">:&nbsp;{{ subCompanyData.payload?.created_by?.username ?? 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="pr-3">Created Date</td>
+                                    <td class="pr-3">:&nbsp;{{ subCompanyData.payload?.created_at ?? 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="pr-3">Updated By</td>
+                                    <td class="pr-3">:&nbsp;{{ subCompanyData.payload?.updated_by?.username ?? 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="pr-3">Updated Date</td>
+                                    <td class="pr-3">:&nbsp;{{ subCompanyData.payload?.updated_at ?? 'N/A' }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+

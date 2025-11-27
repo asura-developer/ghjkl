@@ -1,0 +1,120 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Times New Roman", Times, sans-serif;
+}
+
+.print-container{
+  color: #101010;
+  background-color: white;
+
+  h6 {
+    color: #101010;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 4px;
+  border: 1px solid #333333;
+  line-height: 0.8rem;
+  text-align: left;
+  font-size: 9px !important;
+  vertical-align: top;
+}
+
+.shipping-bill-container {
+  padding: 10mm;
+  width: 210mm;
+  height: 297mm;
+  font-family: Arial, sans-serif;
+  page-break-after: always;
+  break-after: page;
+
+  table > th, td {
+    border: none;
+  }
+
+  .shipping-bill-content {
+    width: 100%;
+    height: auto;
+  }
+
+  .description-content {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .description-sheet {
+    width: 21cm;
+    height: auto;
+    padding: 10mm 10mm 10mm 0;
+  }
+
+}
+
+.cell-data {
+  color: #101010;
+  min-height: 1.75rem;
+  text-align: justify;
+}
+
+.col-width-10 {
+  width: 10%;
+}
+
+.cell-min-height-60 {
+  min-height: 3.75rem !important;
+}
+
+.cell-min-height-80 {
+  min-height: 5rem !important;
+}
+
+.cell-min-height-100 {
+  min-height: 6.25rem !important;
+}
+
+.cell-min-height-300 {
+  min-height: 18rem !important;
+}
+
+ .vertical-text-style {
+   writing-mode: vertical-lr;
+   transform: rotate(180deg);
+ }
+
+@media print {
+
+  body * {
+    visibility: hidden;
+  }
+
+  .print-container, .print-container * {
+    visibility: visible;
+  }
+
+  .print-container{
+    padding: 15mm 10mm;
+    width: 210mm;
+    height: 297mm;
+    transform: scale(1);
+    transform-origin: top left;
+    page-break-after: always;
+    break-after: page;
+
+    .print-main-content {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+}

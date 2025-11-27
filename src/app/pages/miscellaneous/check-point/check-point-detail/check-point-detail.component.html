@@ -1,0 +1,308 @@
+<div class="app-content">
+
+  <content-header [functionStatus]="2"
+    [operationStatus]="operationStatus"
+    [id]="checkPointId ?? null"
+    [saved]="saved"
+    [title]="'Check Point Detail'"
+    [unlockFunctionCode]="'UNLCHP'"
+    [copyFunctionCode]="'CPYCHP'"
+    [saveFunctionCode]="'SAVCHP'"
+    [printFunctionCode]="'PRNCHP'"
+    [deleteFunctionCode]="'DTLCHP'"
+    [importFunctionCode]="'IMPCHP'"
+    [exportFunctionCode]="'EXPCHP'"
+    (newAction)="newAction($event)"
+    (saveAction)="saveAction($event)"
+    (unlockAction)="unlockAction($event)">
+  </content-header>
+
+  <div class="container-xl">
+    <div class="card m-3">
+      <form #f="ngForm">
+        <div class="card-header align-items-center d-flex">
+          <!-- <div class="card-title mb-0 flex-grow-1">
+            <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+              <i class="bi bi-list-check"></i>
+            </button>
+            <span>&nbsp;&nbsp;</span>
+          </div> -->
+          <div class="flex-shrink-0">
+            <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+              (navChange)="navItemIndexChanged($event)"
+              class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+              <li [ngbNavItem]="1">
+                <a ngbNavLink><span class="d-block d-sm-none">
+                    <i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">Data</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead">
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">General Information</label>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label for="form-label">Check Point Code ({{ maxCodeLength - (checkPointCode?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                            [name]="'checkPointCode'"
+                            [class]="'form-control form-control-sm pe-4'"
+                            [disabled]="!(notAllowEdit)"
+                            [(ngModel)]="checkPointCode"
+                            [placeholder]="'Check Point Code'"
+                            [maxlength]="maxCodeLength"
+                            [class.is-invalid]="submitted && f.form.controls['checkPointCode']?.errors" required/>
+                          @if(checkPointCode && checkPointCode.length > 0 && notAllowEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="checkPointCode=''">
+                              <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                        </div>
+                      </div>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label for="form-label">Check Point Status Code ({{ maxCodeLength - (checkPointStatusCode?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                            [name]="'checkPointStatusCode'"
+                            [class]="'form-control form-control-sm pe-4'"
+                            [disabled]="!(allowedEdit)"
+                            [(ngModel)]="checkPointStatusCode"
+                            [maxlength]="maxCodeLength"
+                            [placeholder]="'Check Point Status Code'"/>
+                          @if(checkPointStatusCode && checkPointStatusCode.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="checkPointStatusCode=''">
+                              <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                        </div>
+                      </div>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Check Point Title <span class="text-danger">*</span> ({{ maxTitleLength - (checkPointTitle?.length ?? 0) }})</label>
+                        <div class="input-group">
+                          <input type="text"
+                            [name]="'checkPointTitle'"
+                            [class]="'form-control form-control-sm pe-4'"
+                            [disabled]="!(allowedEdit)"
+                            [(ngModel)]="checkPointTitle"
+                            [placeholder]="'Check Point Title'"
+                            [maxlength]="maxTitleLength"
+                            [class.is-invalid]="submitted && f.form.controls['checkPointTitle']?.errors" required/>
+                            @if(checkPointTitle && checkPointTitle?.length > 0 && allowedEdit) {
+                              <span role="button" class="close-icon-typeahead badge" (click)="checkPointTitle=''">
+                                  <i class="bi bi-x-lg"></i>
+                              </span>
+                            }
+                          <button type="button"
+                              [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                              [disabled]="!(allowedEdit && checkPointId)"
+                              (click)="addTitleLanguageCheckPointAction()"><i class="bi bi-translate"></i>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Next Word Title ({{ maxTitleLength - (nextWordTitle?.length ?? 0)}})</label>
+                        <div class="input-group">
+                          <input type="text"
+                            [name]="'nextWordTitle'"
+                            [class]="'form-control form-control-sm  pe-4'"
+                            [disabled]="!(allowedEdit)"
+                            [(ngModel)]="nextWordTitle"
+                            [maxlength]="maxTitleLength"
+                            [placeholder]="'Next Word Title'"/>
+                          @if(nextWordTitle && nextWordTitle?.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-typeahead badge" (click)="nextWordTitle=''">
+                                <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                          <button type="button"
+                            [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                            [disabled]="!(allowedEdit && checkPointId)"
+                            (click)="addTitleLanguageNextWordAction()"><i class="bi bi-translate"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <br>
+                    <div class="row">
+                      <div class="col-sm-12 col-md-6 my-1">
+                        <label class="form-label">Check Point Icon Url ({{ maxUrlLength - (iconUrl?.length ?? 0)}})</label>
+                        <div class="position-relative">
+                            <input type="text"
+                                [name]="'iconUrl'"
+                                [class]="'form-control form-control-sm  pe-4'"
+                                [disabled]="!(allowedEdit)"
+                                [(ngModel)]="iconUrl"
+                                [placeholder]="'Icon Url'"
+                                [maxlength]="maxUrlLength"
+                                [class.is-invalid]="submitted && f.form.controls['iconUrl']?.errors"/>
+                            @if(iconUrl && iconUrl.length > 0 && allowedEdit) {
+                              <span role="button" class="close-icon-input-text badge" (click)="iconUrl=''">
+                                <i class="bi bi-x-lg"></i>
+                              </span>
+                            }
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <hr>
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Notification</label>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Notification Title ({{ maxTitleLength - (notificationTitle?.length ?? 0) }})</label>
+                        <div class="input-group">
+                          <input type="text"
+                            [name]="'notificationTitle'"
+                            [class]="'form-control form-control-sm pe-4'"
+                            [disabled]="!(allowedEdit)"
+                            [(ngModel)]="notificationTitle"
+                            [maxlength]="maxTitleLength"
+                            [placeholder]="'Notification Title'"/>
+                          @if(notificationTitle && notificationTitle?.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-typeahead badge" (click)="notificationTitle=''">
+                                <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                          <button type="button"
+                              [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                              [disabled]="!(allowedEdit && checkPointId)"
+                              (click)="addTitleLanguageCheckPointNotificationAction()"><i class="bi bi-translate"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label for="form-label">Notification Message ({{ maxTitleLength - (notificationMessage?.length ?? 0) }})</label>
+                        <div class="input-group">
+                          <input type="text"
+                            [name]="'notificationMessage'"
+                            [class]="'form-control form-control-sm pe-4'"
+                            [disabled]="!(allowedEdit)"
+                            [(ngModel)]="notificationMessage"
+                            [maxlength]="maxTitleLength"
+                            [placeholder]="'Notification Message'"/>
+                          @if(notificationMessage && notificationMessage?.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-typeahead badge" (click)="notificationMessage=''">
+                                <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                          <button type="button"
+                              [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                              [disabled]="!(allowedEdit && checkPointId)"
+                              (click)="addTitleLanguageCheckPointNotificationMessageAction()"><i class="bi bi-translate"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <br>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label for="form-label">Notification Status</label>
+                          <div class="form-check">
+                            <input id="pushNotificationStatus"
+                                type="checkbox"
+                                class="form-check-input"
+                                [disabled]="!(allowedEdit)"
+                                name="notification status"
+                                [(ngModel)]="pushNotificationStatus">
+                            <label for="pushNotificationStatus" class="form-label">Push Notification</label>
+                          </div>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Status</label>
+                      <div class="col-sm-6 col-md-3 my-1">
+                          <div>
+                              <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                              <input type="datetime-local" class="form-control form-control-sm"
+                                  [disabled]="!(allowedEdit)" name="active at"
+                                  [(ngModel)]="activeAt"
+                                  required
+                                  [class.is-invalid]="submitted && f.form.controls['active at']?.errors">
+                          </div>
+                      </div>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                          <div>
+                              <label class="form-label">Expired Date</label>
+                              <input type="datetime-local"
+                                  class="form-control form-control-sm"
+                                  [disabled]="!(allowedEdit)"
+                                  name="expire at"
+                                  [(ngModel)]="expireAt">
+                          </div>
+                      </div>
+                    </div>
+
+                    <br>
+                    <div class="row">
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Check Point Status</label>
+                        <div class="form-check">
+                          <input id="checkPointStatus"
+                            type="checkbox"
+                            [class]="'form-check-input'"
+                            [name]="'enableStatus'"
+                            [disabled]="!(allowedEdit)"
+                            [(ngModel)]="enableStatus">
+                          <label for="checkPointStatus" class="form-label">{{ enableStatus ? 'Enabled' : 'Disabled' }}</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-template>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-body">
+          <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card m-3" *ngIf="checkPointId">
+      <div class="card-header">
+        <div class="row">
+          <div class="col-6 col-md-9 d-flex align-items-center">
+            <h5 class="my-0">Operation</h5>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-sm-6 my-1">
+            <div class="col-sm-12 mb-3">
+              <table>
+                <tbody>
+                  <tr>
+                    <td class="pr-3">Created By</td>
+                    <td class="pr-3">:&nbsp;{{ (checkpointData?.createdBy) ? checkpointData?.createdBy?.username : 'N/A' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="pr-3">Created Date</td>
+                    <td class="pr-3">:&nbsp;{{ (checkpointData?.createdAt) ? (checkpointData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="pr-3">Updated By</td>
+                    <td class="pr-3">:&nbsp;{{ (checkpointData?.updatedBy) ? checkpointData?.updatedBy?.username : 'N/A' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="pr-3">Updated Date</td>
+                    <td class="pr-3">:&nbsp;{{ (checkpointData?.updatedAt) ? (checkpointData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

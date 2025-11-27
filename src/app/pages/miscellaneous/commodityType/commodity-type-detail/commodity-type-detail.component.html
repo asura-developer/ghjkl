@@ -1,0 +1,178 @@
+<div class="app-content">
+
+    <content-header [functionStatus]="2"
+        [operationStatus]="operationStatus"
+        [id]="commodityTypeId ?? null"
+        [saved]="saved"
+        [title]="'Commodity Type Detail'"
+        [newFunctionCode]="'NEWCMT'"
+        [unlockFunctionCode]="'UNLCMT'"
+        [copyFunctionCode]="'CPYCMT'"
+        [saveFunctionCode]="'SAVCMT'"
+        [printFunctionCode]="'PRNCMT'"
+        [deleteFunctionCode]="'DTLCMT'"
+        [importFunctionCode]="'IMPCMT'"
+        [exportFunctionCode]="'EXPCMT'"
+        (newAction)="newAction($event)"
+        (saveAction)="saveAction($event)"
+        (unlockAction)="unlockAction($event)">
+    </content-header>
+
+    <div class="container-xl">
+        <div class="card m-3">
+            <form #f="ngForm">
+                <div class="card-header align-items-center d-flex">
+                    <!-- <div class="card-title mb-0 flex-grow-1">
+                        <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                            <i class="bi bi-list-check"></i>
+                        </button>
+                        <span>&nbsp;&nbsp;</span>
+                    </div> -->
+                    <div class="flex-shrink-0">
+                        <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                            (navChange)="navItemIndexChanged($event)"
+                            class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+                            <li [ngbNavItem]="1">
+                                <a ngbNavLink><span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                                    <span class="d-none d-sm-block">Data</span>
+                                </a>
+                                <ng-template ngbNavContent>
+                                    <div class="row">
+                                        <label class="form-label h6 text-primary my-2">General Information</label>
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <label class="form-label">Commodity Type Code <span class="text-danger">*</span> ({{ maxCodeLength - (commodityTypeCode?.length ?? 0) }})</label>
+                                            <div class="position-relative">
+                                                <input type="text"
+                                                    appInputValidator
+                                                    [validationType]="'code'"
+                                                    [name]="'commodityTypeCode'"
+                                                    [class]="'form-control form-control-sm pe-4'"
+                                                    [disabled]="!(notAllowEdit)"
+                                                    [(ngModel)]="commodityTypeCode"
+                                                    [placeholder]="'Commodity type code'"
+                                                    [class.is-invalid]="submitted && f.form.controls['commodityTypeCode']?.errors" required/>
+                                                @if(commodityTypeCode && commodityTypeCode.length > 0 && notAllowEdit) {
+                                                    <span role="button" class="close-icon-input-text badge" (click)="commodityTypeCode=''">
+                                                        <i class="bi bi-x-lg"></i>
+                                                    </span>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <label class="form-label">Commodity Type Title <span class="text-danger">*</span>  ({{ maxTitleLength - (commodityTypeTitle?.length ?? 0)}})</label>
+                                            <div class="input-group">
+                                                <input type="text"
+                                                    [name]="'commodityTypeTitle'"
+                                                    [class]="'form-control form-control-sm pe-4'"
+                                                    [disabled]="!(allowedEdit)"
+                                                    [(ngModel)]="commodityTypeTitle"
+                                                    [placeholder]="'Commodity type title'"
+                                                    [maxlength]="maxTitleLength"
+                                                    [class.is-invalid]="submitted && f.form.controls['commodityTypeTitle']?.errors" required/>
+                                                @if(commodityTypeTitle && commodityTypeTitle.length > 0 && allowedEdit) {
+                                                    <span role="button" class="close-icon-typeahead badge" (click)="commodityTypeTitle=''">
+                                                        <i class="bi bi-x-lg"></i>
+                                                    </span>
+                                                }
+                                                <button type="button"
+                                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                    [disabled]="!(allowedEdit && commodityTypeId)"
+                                                    (click)="addTitleLanguageAction()"><i class="bi bi-translate"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr>
+                                    <div class="row">
+                                        <label class="form-label h6 text-primary my-2">Status</label>
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <div>
+                                                <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                                                <input type="datetime-local" class="form-control form-control-sm"
+                                                    [disabled]="!(allowedEdit)" name="active at"
+                                                    [(ngModel)]="activeAt"
+                                                    required
+                                                    [class.is-invalid]="submitted && f.form.controls['active at']?.errors">
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <div>
+                                                <label class="form-label">Expired Date</label>
+                                                <input type="datetime-local"
+                                                    class="form-control form-control-sm"
+                                                    [disabled]="!(allowedEdit)"
+                                                    name="expire at"
+                                                    [(ngModel)]="expireAt">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <br>
+                                    <div class="row">
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <label class="form-label">Commodity Type Status</label>
+                                            <div class="form-check">
+                                                <input id="enableStatus"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    [disabled]="!(allowedEdit)"
+                                                    name="enable status"
+                                                    [(ngModel)]="enableStatus">
+                                                <label for="enableStatus" class="form-label">{{ enableStatus ? 'Enabled' : 'Disabled' }}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card m-3" *ngIf="commodityTypeId">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-6 col-md-9 d-flex align-items-center">
+                        <h5 class="my-0">Operation</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-6 my-1">
+                        <div class="col-sm-12 mb-3">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="pr-3">Created By</td>
+                                        <td class="pr-3">:&nbsp;{{ (commodityTypeData?.createdBy) ? commodityTypeData?.createdBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Created Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (commodityTypeData?.createdAt) ? (commodityTypeData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated By</td>
+                                        <td class="pr-3">:&nbsp;{{ (commodityTypeData?.updatedBy) ? commodityTypeData?.updatedBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (commodityTypeData?.updatedAt) ? (commodityTypeData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

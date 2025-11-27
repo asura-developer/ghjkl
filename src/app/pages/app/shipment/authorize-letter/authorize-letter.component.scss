@@ -1,0 +1,104 @@
+@font-face {
+  font-family: 'Moul';
+  src: url('/assets/fonts/Moul-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Battambang';
+  src: url('/assets/fonts/Battambang-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+.kh-font {
+  font-family: 'Moul', serif !important;
+}
+
+.battambang-thin {
+  font-family: 'Battambang', system-ui !important;
+  font-weight: 400;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 12px;
+  font-family: 'Arial', sans-serif;
+}
+
+.quotation-container {
+  width: 100%;
+
+  padding: 10mm 10mm 10mm 15mm;
+
+  break-after: page;
+  page-break-after: always; /* for legacy browsers */
+}
+
+.signature-section{
+  padding-top: 40mm;
+}
+
+.col-width-10 {
+  width: 10%;
+}
+.col-width-5 {
+  width: 5%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  /* Ensure table headers repeat on each page */
+}
+thead {
+  display: table-header-group;
+}
+tfoot {
+  display: table-footer-group;
+}
+
+table, th, td {
+  padding-left: 3px;
+  padding-right: 3px;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.remark-list {
+  list-style-type: disc;
+  color: #333;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+.remark-list li {
+  line-height: 1.6;
+}
+
+.page-break {
+  break-after: page;
+  page-break-after: always;
+}
+
+.cell-height td, .cell-height th {
+  height: 30px; /* or your desired height */
+}
+
+
+@media print {
+  .page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+  .quotation-container {
+    break-after: page;
+    page-break-after: always;
+  }
+}

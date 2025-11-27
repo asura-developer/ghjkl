@@ -1,0 +1,22 @@
+
+<app-layout-tabs 
+    (tabOrderChanged)="tabOrderChanged($event)"
+    (tabChanged)="tabChanged($event)" 
+    (tabClose)="tabClose($event)"
+    (tabCloseOther)="tabCloseOther($event)"
+    (tabCloseToRight)="tabCloseToRight($event)"
+    (tabCloseAll)="tabCloseAll($event)">
+
+    @for (tabMenuItem of tabMenuItems; track tabMenuItem.id;) {
+        <app-layout-tab
+            [id]="tabMenuItem.id"
+            [code]="tabMenuItem.code"
+            [active]="tabMenuItem.isActive ?? false"  
+            [title]="tabMenuItem.title" 
+            [isCloseable]="tabMenuItem.isCloseable ?? false">
+            <div class="mt-3">
+                <app-layout-tab-container [tabMenuItem]="tabMenuItem"></app-layout-tab-container>
+            </div>
+        </app-layout-tab>
+    }
+</app-layout-tabs>

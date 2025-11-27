@@ -1,0 +1,330 @@
+<div class="app-content">
+
+    <content-header [functionStatus]="2"
+        [operationStatus]="operationStatus"
+        [id]="salesmanId ?? null"
+        [saved]="saved"
+        [title]="'Salesman Detail'"
+        [newFunctionCode]=" 'NEWSLM'"
+        [unlockFunctionCode]="'UNLSLM'"
+        [copyFunctionCode]="'CPYSLM'"
+        [saveFunctionCode]="'SAVSLM'"
+        [printFunctionCode]="'PRNSLM'"
+        [deleteFunctionCode]="'DTLSLM'"
+        [importFunctionCode]="'IMPSLM'"
+        [exportFunctionCode]="'EXPSLM'"
+        (newAction)="newAction($event)"
+        (saveAction)="saveAction($event)"
+        (unlockAction)="unlockAction($event)">
+    </content-header>
+
+    <div class="container-xl">
+        <div class="card m-3">
+            <form #f="ngForm">
+                <div class="card-header align-items-center d-flex">
+                <!-- <div class="card-title mb-0 flex-grow-1">
+                    <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                    <i class="bi bi-list-check"></i>
+                    </button>
+                    <span>&nbsp;&nbsp;</span>
+                </div> -->
+
+                <div class="flex-shrink-0">
+                    <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                        (navChange)="navItemIndexChanged($event)"
+                        class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+                        <li [ngbNavItem]="1">
+                            <a ngbNavLink>
+                                <span class="d-block d-sm-none"><i class="fas fa-home"></i></span>
+                                <span class="d-none d-sm-block">Data</span>
+                            </a>
+                            <ng-template ngbNavContent>
+                                <div class="custom-dropdown-typeahead">
+                                    <ng-template #rtCompanyBranch let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.branchCode" [term]="t"></ngb-highlight>
+                                        <ngb-highlight [result]="r.branchTitle ? ((r.branchCode ? ', ' : '') + r.branchTitle) : null" [term]="t"></ngb-highlight>
+                                    </ng-template>
+
+                                    <ng-template #rtSalesmanType let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.salesmanTypeCode" [term]="t"></ngb-highlight>
+                                        <ngb-highlight [result]="r.salesmanTypeTitle ? ((r.salesmanTypeCode? ', ' : '') + r.salesmanTypeTitle) : null" [term]="t"></ngb-highlight>
+                                    </ng-template>
+
+                                    <ng-template #rtCompanyUser let-r="result" let-t="term">
+                                        <ngb-highlight [result]="r.accountNumber" [term]="t"></ngb-highlight>
+                                        <ngb-highlight [result]="r.username? ((r.accountNumber? ', ' : '') + r.username) : null" [term]="t"></ngb-highlight>
+                                    </ng-template>
+
+                                    <div class="row">
+                                        <label class="form-label text-primary h6 my-1">General Information</label>
+
+                                        <div class="row">
+                                            <div class="col-sm-3 my-1">
+                                                <label class="form-label">Account Number</label>
+                                                <input type="text" class="form-control form-control-sm"
+                                                    [readOnly]="true"
+                                                    [disabled]="true"
+                                                    [name]="'accountNumber'"
+                                                    [(ngModel)]="accountNumber"
+                                                    [placeholder]="'Auto'"
+                                                    [class.is-invalid]="submitted && f.form.controls['accountNumber']?.errors" required/>
+                                            </div>
+
+                                            <div class="col-sm-3 my-1">
+                                                <label class="form-label">Salesman Type <span class="text-danger">*</span></label>
+                                                <div class="input-group">
+                                                    <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                                        @if (salesmanTypeTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-person-gear"></i> }
+                                                    </button>
+                                                    <input type="text"
+                                                        class="form-control form-control-sm pe-4"
+                                                        name="{{ 'salesman type' }}"
+                                                        placeholder = "Salesman Type"
+                                                        [ngModel]="salesmanType && salesmanType.salesmanTypeTitle ? salesmanType.salesmanTypeTitle : null"
+                                                        [ngbTypeahead]="typeAheadSetSalesmanType"
+                                                        [resultTemplate]="rtSalesmanType"
+                                                        [readOnly]="false"
+                                                        [editable]="true"
+                                                        [disabled]="!(allowedEdit)"
+                                                        (selectItem)="selectItemSalesmanTypeChanged($event)"
+                                                        (focusout)="focusoutSalesmanType()"
+                                                        [class.is-invalid]="submitted && f.form.controls['salesman type']?.errors" required/>
+                                                    @if(salesmanType && salesmanType.salesmanTypeId && allowedEdit) {
+                                                        <span role="button" class="close-icon-typeahead badge" (click)="resetSalesmanTypeSelection()">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                    <button type="button"
+                                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                        [disabled]="!(allowedEdit)"
+                                                        (click)="buttonSelectSalesmanTypeClicked()"
+                                                        [tabIndex]="'-1'">
+                                                        <i class="bi bi-three-dots-vertical"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-3 my-1">
+                                                <label class="form-label">Company User<span class="text-danger">*</span></label>
+                                                <div class="input-group">
+                                                    <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                                        @if (companyUserTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-person"></i> }
+                                                    </button>
+                                                    <input type="text"
+                                                        class="form-control form-control-sm pe-4"
+                                                        name="{{ 'company user' }}"
+                                                        placeholder = "Company User"
+                                                        [ngModel]="companyUser && companyUser.username ? companyUser.username : null"
+                                                        [ngbTypeahead]="typeAheadSetCompanyUser"
+                                                        [resultTemplate]="rtCompanyUser"
+                                                        [readOnly]="false"
+                                                        [editable]="true"
+                                                        [disabled]="!(allowedEdit)"
+                                                        (selectItem)="selectItemCompanyUserChanged($event)"
+                                                        (focusout)="focusoutCompanyUser()"
+                                                        required
+                                                        [class.is-invalid]="submitted && f.form.controls['company user']?.errors" />
+                                                    @if(companyUser && companyUser.userAuthId && allowedEdit) {
+                                                        <span role="button" class="close-icon-typeahead badge" (click)="resetCompanyUserSelection()">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                    <button type="button"
+                                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                        [disabled]="!(allowedEdit)"
+                                                        (click)="buttonSelectCompanyUserClicked()"
+                                                        [tabIndex]="'-1'">
+                                                        <i class="bi bi-three-dots-vertical"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr>
+                                    <div class="row">
+                                        <label class="form-label text-primary h6 my-1">Personal Information</label>
+
+                                        <div class="col-sm-3 my-1">
+                                            <label class="form-label">First Name</label>
+                                            <input type="text"
+                                                appInputValidator
+                                                [validationType]="'disabled'"
+                                                [class]="'form-control form-control-sm'"
+                                                [name]="'firstName'"
+                                                [(ngModel)]="firstName"
+                                                [placeholder]="'First name'"
+                                                [value]="userAuth?.firstName ? userAuth?.firstName : ''" disabled />
+                                        </div>
+
+                                        <div class="col-sm-3 my-1">
+                                            <label class="form-label">Last Name</label>
+                                            <input type="text"
+                                                appInputValidator
+                                                [validationType]="'disabled'"
+                                                [class]="'form-control form-control-sm'"
+                                                [name]="'lastName'"
+                                                [(ngModel)]="lastName"
+                                                [placeholder]="'Last name'"
+                                                [value]="userAuth?.lastName ? userAuth?.lastName : ''" disabled/>
+                                        </div>
+
+                                        <div class="col-sm-3 my-1">
+                                            <label class="form-label">Full Name</label>
+                                            <input type="text"
+                                                appInputValidator
+                                                [validationType]="'disabled'"
+                                                [class]="'form-control form-control-sm'"
+                                                [name]="'fullName'"
+                                                [(ngModel)]="fullName"
+                                                [placeholder]="'Full name'"
+                                                [value]="userAuth?.fullName ? userAuth?.fullName : ''" disabled/>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-sm-3 my-1">
+                                            <label class="form-label">Gender</label>
+                                            <input type="text"
+                                                appInputValidator
+                                                [validationType]="'disabled'"
+                                                [class]="'form-control form-control-sm'"
+                                                [name]="'gender'"
+                                                [(ngModel)]="gender"
+                                                [placeholder]="'Gender'"
+                                                [value]="userAuth?.gender?.length > 0 ? userAuth.gender?.toLowerCase() === 'm' || userAuth?.gender?.toLowerCase() === 'male' ? 'Male' : 'Female' : ''" disabled/>
+                                        </div>
+
+                                        <div class="col-sm-3 my-1">
+                                            <label class="form-label">Contact Phone</label>
+                                            <input type="text"
+                                                appInputValidator
+                                                [validationType]="'disabled'"
+                                                [class]="'form-control form-control-sm'"
+                                                [name]="'conactPhone'"
+                                                [(ngModel)]="fullName"
+                                                [placeholder]="'Contact Phone'"
+                                                [value]="userAuth?.contactPhone ? userAuth?.contactPhone : ''" disabled/>
+                                        </div>
+                                    </div>
+
+                                    <hr>
+                                    <div class="row">
+                                        <label class="form-label h6 text-primary my-2">Status</label>
+
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                                            <input type="datetime-local" class="form-control form-control-sm"
+                                                [disabled]="!(allowedEdit)" name="active at"
+                                                [(ngModel)]="activeAt"
+                                                [class.is-invalid]="submitted && f.form.controls['active at']?.errors" required/>
+                                        </div>
+
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <label class="form-label">Expired Date</label>
+                                            <input type="datetime-local"
+                                                [name]="'expireAt'"
+                                                [class]="'form-control form-control-sm'"
+                                                [disabled]="!(allowedEdit)"
+                                                [(ngModel)]="expireAt">
+                                        </div>
+                                    </div>
+
+                                    <br>
+                                    <div class="row">
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <label class="form-label">Salesman Status</label>
+                                            <div class="form-check">
+                                                <input id="enableSalesmanStatus"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    [name]="'enableSalesmanStatus'"
+                                                    [disabled]="!(allowedEdit)"
+                                                    [(ngModel)]="enableStatus">
+                                                <label for="enableSalesmanStatus" class="form-label">{{ enableStatus ? 'Enabled' : 'Disabled' }}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </li>
+
+                        <li [ngbNavItem]="2" *ngIf="salesmanId && visibleSalesTeam">
+                            <a ngbNavLink>
+                                <span class="d-block d-sm-none"><i class="bi bi-people-fill"></i></span>
+                                <span class="d-none d-sm-block">Sales Team</span>
+                            </a>
+                            <ng-template ngbNavContent>
+                                <div class="custom-dropdown-typeahead">
+                                    <div class="row">
+                                        <label class="form-label text-primary h6 my-1">Team List</label>
+
+                                        <div class="col-12 my-1">
+                                          <one-grid
+                                            [ngStyle]="{ height }"
+                                            [defaultColumnDef]="defaultColumnDef"
+                                            [columnDefs]="salesTeamColumnDefs"
+                                            [rowSelection]="'single'"
+                                            [context]="context"
+                                            [rowData]="salesTeamGridData"
+                                            (onGridReady)="onSalesmanTeamsGridReady($event)">
+                                          </one-grid>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </li>
+                    </ul>
+                </div>
+
+                </div>
+                <!-- end card header -->
+
+                <!-- card-body -->
+                <div class="card-body">
+                    <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+                </div>
+                <!-- end card-body -->
+            </form>
+        </div>
+
+        <div class="card m-3" *ngIf="salesmanId">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-6 col-md-9 d-flex align-items-center">
+                        <h5 class="my-0">Operation</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-6 my-1">
+                        <div class="col-sm-12 mb-3">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="pr-3">Created By</td>
+                                        <td class="pr-3">:&nbsp;{{ (salesmanData?.createdBy) ? salesmanData?.createdBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Created Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (salesmanData?.createdAt) ? (salesmanData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated By</td>
+                                        <td class="pr-3">:&nbsp;{{ (salesmanData?.updatedBy) ? salesmanData?.updatedBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (salesmanData?.updatedAt) ? (salesmanData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

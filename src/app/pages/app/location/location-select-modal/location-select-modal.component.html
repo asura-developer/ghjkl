@@ -1,0 +1,123 @@
+<div class="p-3">
+    <!-- Modal Header -->
+    <div class="modal-header justify-content-center">
+        <h5 class="modal-title mt-0">Select Location</h5>
+        <button type="button" class="btn btn-close btn-outline-secondary"
+            (click)="modal.close('close from x button')"></button>
+    </div>
+
+    <div class="card my-3">
+        <!-- Card Header (Search & Checkbox) -->
+        <div class="card-header">
+            <div class="row">
+                <div class="col-sm-12 my-1">
+                    <div class="input-group">
+                        <span class="input-group-checkbox">
+                            <input class="form-check-input mt-0" type="checkbox"
+                                name="locationSuggestion"
+                                [checked]="notSuggestionStatus"
+                                (change)="locationSuggestionChanged($event)"
+                            />
+                        </span>
+
+                        <input type="text" class="form-control form-control-sm"
+                            id="search"
+                            name="search"
+                            [(ngModel)]="search"
+                            (keydown)="searchKeyPressed($event)"
+                            (input)="onFilterSearchChanged()"
+                            placeholder="Search..."
+                            aria-label="Search locations" />
+
+                        <button type="button"
+                            class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                            (click)="searchAction()"
+                            aria-label="Search locations">
+                            <i class="bi bi-search"></i>
+                            <span class="visually-hidden">Search</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <!-- Selected Location Display -->
+            <div class="location-container">
+                <ng-container *ngIf="selectedLocation">
+                    <ng-container *ngFor="let part of selectedLocation.split(' / '); let i = index">
+                        <span class="location-part" (click)="filterByLocation(i)">{{ part }}</span>
+                        <span *ngIf="i < selectedLocation.split(' / ').length - 1" class="separator">></span>
+                    </ng-container>
+                </ng-container>
+            </div>
+            <!-- Dynamic Grid Based on Current Step -->
+            <div *ngIf="notSuggestionStatus">
+                <ng-container *ngFor="let step of locationSteps; let i = index">
+                    <div *ngIf="currentStep === i + 1">
+                        <ag-grid-angular
+                            [ngStyle]="{'height': height}"
+                            class="ag-theme-alpine"
+                            [context]="context"
+                            [columnDefs]="columnDefsMap[step]"
+                            [defaultColDef]="defaultColDef"
+                            [suppressRowClickSelection]="true"
+                            [suppressCutToClipboard]="true"
+                            [enableRangeSelection]="true"
+                            [rowData]="rowDataMap[step]"
+                            [rowSelection]="'single'"
+                            (selectionChanged)="onSelectionChanged($event)"
+                            (gridReady)="onGridReady($event)">
+                        </ag-grid-angular>
+
+                        <grid-pagination
+                            [total]="total"
+                            [currentPage]="currentPage"
+                            [lastPage]="lastPage"
+                            [perPage]="perPage"
+                            [firstRowIndex]="firstRowIndex"
+                            [lastRowIndex]="lastRowIndex"
+                            (goToFirst)="goToFirst($event)"
+                            (goToPrevious)="goToPrevious($event)"
+                            (goToNext)="goToNext($event)"
+                            (goToLast)="goToLast($event)"
+                            (pageSizeChange)="pageSizeChanged($event)">
+                        </grid-pagination>
+                    </div>
+                </ng-container>
+            </div>
+
+            <!-- Location Suggestions Grid -->
+            <div *ngIf="!notSuggestionStatus">
+                <ag-grid-angular
+                    [ngStyle]="{'height': height}"
+                    class="ag-theme-alpine"
+                    [context]="context"
+                    [columnDefs]="locationSuggestionColumnDefs"
+                    [defaultColDef]="defaultColDef"
+                    [suppressRowClickSelection]="true"
+                    [suppressCutToClipboard]="true"
+                    [enableRangeSelection]="true"
+                    [rowData]="locationSuggestionRowData"
+                    [rowSelection]="'single'"
+                    (selectionChanged)="onSelectionChanged($event)"
+                    (gridReady)="onGridReady($event)">
+                </ag-grid-angular>
+
+                <grid-pagination
+                    [total]="total"
+                    [currentPage]="currentPage"
+                    [lastPage]="lastPage"
+                    [perPage]="perPage"
+                    [firstRowIndex]="firstRowIndex"
+                    [lastRowIndex]="lastRowIndex"
+                    (goToFirst)="goToFirst($event)"
+                    (goToPrevious)="goToPrevious($event)"
+                    (goToNext)="goToNext($event)"
+                    (goToLast)="goToLast($event)"
+                    (pageSizeChange)="pageSizeChanged($event)">
+                </grid-pagination>
+            </div>
+        </div>
+    </div>
+</div>

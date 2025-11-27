@@ -1,0 +1,173 @@
+<div class="app-content">
+  <content-header
+    [functionStatus]="2"
+    [operationStatus]="operationStatus"
+    [id]="statementAmountId ?? null"
+    [saved]="saved"
+    [title]="'Shipment Statement Detail'"
+    [newFunctionCode]="allowedEdit ?'NEWCHP' : ''"
+    [unlockFunctionCode]="allowedEdit ? 'UNLCHP':''"
+    [copyFunctionCode]=" allowedEdit ? 'CPYCHP' : ''"
+    [saveFunctionCode]=" allowedEdit ? 'SAVCHP' : ''"
+    [printFunctionCode]="allowedEdit ? 'PRNCHP':''"
+    [deleteFunctionCode]="allowedEdit ? 'DTLCHP' : ''"
+    [importFunctionCode]=" allowedEdit ? 'IMPCHP' : ''"
+    [exportFunctionCode]="allowedEdit ? 'EXPCHP' : ''"
+    (newAction)="newAction($event)"
+    (saveAction)="saveAction($event)"
+    (unlockAction)="unlockAction($event)">
+  </content-header>
+
+  <div class="container-xl">
+    <div class="card m-3">
+      <div class="card-body">
+        <h5 class="card-title">Summary</h5>
+        <table>
+          <tbody>
+          <tr>
+            <td class="pr-3">Tracking Number</td>
+            <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData.data?.shipmentData?.shipmentTrackingNumber ?? 'N/A' }}</td>
+          </tr>
+          <tr>
+            <td class="pr-3">MBL Number</td>
+            <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData?.data?.shipmentData?.mblNumber ?? 'N/A' }}</td>
+          </tr>
+          <tr>
+            <td class="pr-3">HBL Number</td>
+            <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData?.data?.shipmentData?.hblNumber ?? 'N/A' }}</td>
+          </tr>
+          <tr>
+            <td class="pr-3">Customer Name</td>
+            <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData?.data?.shipmentData?.customer?.customerName ?? 'N/A' }}
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card m-3">
+      <form #f="ngForm">
+        <div class="card-header align-items-center d-flex">
+          <!-- <div class="card-title mb-0 flex-grow-1">
+              <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                  <i class="bi bi-list-check"></i>
+              </button>
+              <span>&nbsp;&nbsp;</span>
+          </div> -->
+
+          <div class="flex-shrink-0">
+            <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                (navChange)="navItemIndexChanged($event)"
+                class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+              <li [ngbNavItem]="1">
+                <a ngbNavLink>
+                                    <span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">Data</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead">
+                    <div class="row">
+
+                      <div class="col-sm-6 col-md-6 my-1">
+                        <div class="position-relative">
+                          <input #quotationInput type="text"
+                                 [class]="'form-control form-control-md pe-4'"
+                                 [name]="'masterQuoteNumber'"
+                                 [placeholder]="'Enter quotation number'"
+                                 [disabled]="!(allowedEdit) || mainData?.data?.shipmentData?.quotation?.masterQuoteId"
+                                 [(ngModel)]="masterQuoteNumber"
+                                 [maxlength]="maxBillNumberLength"
+                                 [class.is-invalid]="submitted && f.form.controls['masterQuoteNumber']?.errors"
+                                 (keydown.enter)="onQuotationNumberEnter()" />
+                        </div>
+                      </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Statement Amount</label>
+                      <div class="row">
+
+                        <div class="d-flex align-items-center justify-content-end gap-2 my-2">
+<!--                          <button type="button"-->
+<!--                                  [disabled]="this.mainData?.data?.shipmentData?.quotation?.masterQuoteId || !allowedEdit"-->
+<!--                                  class="btn btn-primary btn-sm"-->
+<!--                                  (click)="addQuotationAmount()">-->
+<!--                            Add Quotation-->
+<!--                          </button>-->
+                          <button type="button"
+                                  class="btn btn-primary btn-sm" [disabled]="!allowedEdit"
+                                  (click)="addStatementAmountAction()">
+                            Add
+                          </button>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <one-grid
+                          [ngStyle]="{ 'height': height }"
+                          [defaultColumnDef]="defaultColumnDef"
+                          [columnDefs]="columnStatementAmountDefs"
+                          [allowedEdit]="allowedEdit"
+                          [submitted]="submitted"
+                          [rowSelection]="'single'"
+                          [context]="context"
+                          [rowData]="rowStatementData"
+                          [rowNumber]="true"
+                          (onRowOption)="modalSelectionChangeAction($event)"
+                          (onRowDelete)="rowActionDeleted($event)"
+                          (onGridReady)="onGridStatementReady($event)">
+                        </one-grid>
+                      </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Reimbursement Amount</label>
+                      <div class="row">
+                        <div class="d-flex align-items-center justify-content-end my-2">
+                          <button type="button"
+                                  class="btn btn-primary btn-sm" [disabled]="!allowedEdit"
+                                  (click)="addReimbursementAmountAction()">
+                            Add
+                          </button>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <one-grid
+                          [ngStyle]="{ 'height': height }"
+                          [defaultColumnDef]="defaultColumnDef"
+                          [columnDefs]="columnReimburseAmountDefs"
+                          [allowedEdit]="allowedEdit"
+                          [submitted]="submitted"
+                          [rowSelection]="'single'"
+                          [context]="context"
+                          [rowData]="rowReimbursementData"
+                          (onRowOption)="modalSelectionChangeAction($event)"
+                          (onRowDelete)="rowActionDeleted($event)"
+                          (onGridReady)="onGridReimbursementReady($event)">
+                        </one-grid>
+                      </div>
+
+                    </div>
+                  </div>
+                </ng-template>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-body">
+          <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card m-3" *ngIf="statementAmountId">
+      <div class="card-header">
+        <div class="row">
+          <div class="col-6 col-md-9 d-flex align-items-center">
+            <h5 class="my-0">Operation</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

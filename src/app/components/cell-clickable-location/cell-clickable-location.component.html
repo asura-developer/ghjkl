@@ -1,0 +1,31 @@
+@if (params.locationStatus === 1) {
+  <div class="cell-actions">
+    <span
+      class="location"
+      [ngClass]="{'disabled': params.data?.nextLocationStatus === 0}"
+      (click)="invokeLocationClick($event)"
+      title="Go to next location"
+    >
+      {{ params.value }}
+    </span>
+  </div>
+} @else {
+  <div class="cell-actions">
+    <span
+      class="ellipsis"
+      (click)="invokeEllipsisClick($event)"
+      title="Back to previous location"
+    >
+      ...
+    </span>
+    <span class="divider">></span>
+    <span
+      class="location"
+      [ngClass]="{'disabled': params.data?.nextLocationStatus === 0}"
+      (click)="invokeLocationClick($event)"
+      title="Go to next location"
+    >
+      {{ params.value }}
+    </span>
+  </div>
+}

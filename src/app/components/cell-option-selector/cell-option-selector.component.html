@@ -1,0 +1,15 @@
+<div class="d-flex align-items-center h-100 nested-field">
+  <div class="input-group rounded-0">
+    <select
+      class="form-select form-select-sm rounded-0"
+      [disabled]="!(params.data.allowedEdit && options.length > 0)"
+      name="{{ 'cell' + params.colDef.field + '' + params.rowIndex }}"
+      [(ngModel)]="selectedOption"
+      (ngModelChange)="invokeSelectionChanged($event)"
+      [class.is-invalid]="params.data.submitted && (params.data.allowedEdit) && params.data.f.form.controls['cell' + params.colDef.field + '' + params.data.referenceId]?.errors">
+
+      <!-- Render options dynamically -->
+      <option *ngFor="let option of options" [value]="option.value">{{ option.text }}</option>
+    </select>
+  </div>
+</div>

@@ -1,0 +1,112 @@
+<div class="d-flex align-items-center h-100">
+  <!-- Main Action Button -->
+  <button *ngIf="!(params.disabled_action_status === 1)"
+          [disabled]="false"
+          type="button"
+          class="btn btn-outline-primary btn-xs me-1"
+          (click)="invokeRowActionSelected()">
+    <i class="bi bi-list-ul"></i>
+  </button>
+
+  <!-- Goto Detail -->
+  <button *ngIf="params.goto_detail_status === 1"
+          type="button"
+          class="btn btn-outline-primary btn-xs me-1"
+          [disabled]="!(params.data?.allowedEdit)"
+          (click)="invokeRowActionGotoDetail()">
+    <i class="bi bi-list-ul"></i>
+  </button>
+
+  <!-- Location -->
+  <button *ngIf="params.location_status === 1"
+          [disabled]="false"
+          type="button"
+          class="btn btn-outline-primary btn-xs me-1"
+          (click)="invokeRowActionLocation()">
+    <i class="bi bi-geo-alt"></i>
+  </button>
+
+  <!-- Add New -->
+  <button *ngIf="params.add_new_status === 1"
+          [disabled]="!(params.data?.allowedEdit)"
+          type="button"
+          class="btn btn-outline-success btn-xs me-1"
+          (click)="invokeRowActionAddNew()">
+    <i class="bi bi-plus"></i>
+  </button>
+
+  <!-- Copy -->
+  <button *ngIf="params.copy_status === 1"
+          [disabled]="false"
+          type="button"
+          class="btn btn-outline-primary btn-xs me-1"
+          (click)="invokeRowActionCopy()">
+    <i class="bi bi-files"></i>
+  </button>
+
+  <!-- Test Device -->
+  <button *ngIf="params.show_ddc_device_test === 1"
+          type="button"
+          class="btn btn-outline-primary btn-xs me-1"
+          (click)="invokeRowActionTestDevice()">
+    <i class="fas fa-cloud"></i>
+  </button>
+
+  <!-- Primary Status -->
+  <button *ngIf="params.primary_status === 1"
+          type="button"
+          [ngClass]="{
+                'btn-primary': params.data?.primaryStatus === 1,
+                'btn-outline-primary': params.data?.primaryStatus === 0 || params.data?.primaryStatus === null
+              }"
+          class="btn btn-xs me-1"
+          [disabled]="!(params.data?.allowedEdit)"
+          (click)="invokeRowActionSetPrimary()">
+    <i [class]="params.data?.primaryStatus === 1 ? 'bi bi-check' : 'bi bi-dash'"></i>
+  </button>
+
+  <!-- Document -->
+  <button *ngIf="params.document_status === 1"
+          [disabled]="false"
+          type="button"
+          class="btn btn-outline-primary btn-xs me-1"
+          (click)="invokeRowActionDocument()">
+    <i class="bi bi-file-earmark-medical"></i>
+  </button>
+
+  <!-- View -->
+  <button *ngIf="params.view_status === 1"
+          [disabled]="false"
+          type="button"
+          class="btn btn-outline-primary btn-xs me-1"
+          (click)="invokeRowActionView()">
+    <i class="bi bi-eye"></i>
+  </button>
+
+  <!-- Delete (with permission) -->
+  <button *ngIf="params.delete_permission_status === 1"
+          [disabled]="!(params.data?.allowedEdit && params.data?.allowedDelete)"
+          type="button"
+          class="btn btn-outline-danger btn-xs me-1"
+          (click)="invokeRowActionDeleted()">
+    <i class="bi bi-trash"></i>
+  </button>
+
+  <!-- Delete (regular) -->
+  <button *ngIf="params.deleted_status === 1"
+          [disabled]="!(params.data?.allowedEdit)"
+          type="button"
+          class="btn btn-outline-danger btn-xs me-1"
+          (click)="invokeRowActionDeleted()">
+    <i class="bi bi-trash"></i>
+  </button>
+
+  <!-- Goto List -->
+  <button *ngIf="params.goto_list_status === 1"
+          [disabled]="false"
+          type="button"
+          class="btn btn-outline-primary btn-xs me-1"
+          (click)="invokeRowActionGotoList()">
+    <i class="bi bi-chevron-right"></i>
+  </button>
+</div>

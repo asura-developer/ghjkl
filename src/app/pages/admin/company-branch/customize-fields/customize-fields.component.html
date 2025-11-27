@@ -1,0 +1,86 @@
+<div class="p-3">
+    <div class="modal-header justify-content-center">
+        <h5 class="modal-title mt-0">Advance Filter</h5>
+        <button type="button" class="btn btn-close btn-outline-secondary" (click)="close()"></button>
+    </div>
+
+    <div class="card my-3">
+        <div class="modal-header">
+            <h6 class="modal-title">Customize Fields</h6>
+        </div>
+        <div class="modal-body">
+            <form [formGroup]="customizeFieldsForm" (ngSubmit)="save()">
+                <div class="form-group">
+                    <h6>Company</h6>
+                    <div class="row">
+                        <div class="col">
+                            <input type="checkbox" class="form-check-input form-checkbox-lg" id="company" [formControlName]="'company'">
+                            <label class="form-check-label" for="company">Comapany</label>
+                        </div>
+                        <div class="col">
+                            <input type="checkbox" class="form-check-input form-checkbox-lg" id="subCompany" [formControlName]="'subCompany'">
+                            <label class="form-check-label" for="subCompany">Sub Company</label>
+                        </div>
+                        <div class="col">
+                            <input type="checkbox" class="form-check-input form-checkbox-lg" id="companyBranchType" [formControlName]="'companyBranchType'">
+                            <label class="form-check-label" for="companyBranchType">Branch Type</label>
+                        </div>
+                        <div class="col">
+                            <!-- <input type="checkbox" class="form-check-input form-checkbox-lg" id="companyBranchType" [formControlName]="'companyBranchType'">
+                            <label class="form-check-label" for="companyBranchType">Branch Title</label> -->
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="form-group">
+                    <h6>Branch</h6>
+                    <div class="row">
+                        <div class="col">
+                            <input type="checkbox" class="form-check-input form-checkbox-lg" id="branchId" [formControlName]="'branchId'">
+                            <label class="form-check-label" for="branchId">Branch ID</label>
+                        </div>
+                        <div class="col">
+                            <input type="checkbox" class="form-check-input form-checkbox-lg" id="branchCode" [formControlName]="'branchCode'">
+                            <label class="form-check-label" for="branchCode">Branch Code</label>
+                        </div>
+                        <div class="col">
+                            <input type="checkbox" class="form-check-input form-checkbox-lg" id="branchTitle" [formControlName]="'branchTitle'">
+                            <label class="form-check-label" for="branchTitle">Branch Title</label>
+                        </div>
+                        <div class="col">
+                            <!-- <input type="checkbox" class="form-check-input form-checkbox-lg" id="branchTitle" [formControlName]="'branchTitle'">
+                            <label class="form-check-label" for="branchTitle">Branch Title</label> -->
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="form-group">
+                    <h6>Operation Branch</h6>
+                    <div class="row">
+                        <div class="col">
+                            <input type="checkbox" class="form-check-input form-checkbox-lg" id="createdInfo" [formControlName]="'createdInfo'">
+                            <label class="form-check-label" for="createdInfo">createdInfo</label>
+                        </div>
+                        <div class="col">
+                            <input type="checkbox" class="form-check-input form-checkbox-lg" id="updatedInfo" [formControlName]="'updatedInfo'">
+                            <label class="form-check-label" for="updatedInfo">updatedInfo</label>
+                        </div>
+                        <div class="col">
+                            <input type="checkbox" class="form-check-input form-checkbox-lg" id="activeStatus" [formControlName]="'activeStatus'">
+                            <label class="form-check-label" for="activeStatus">activeStatus</label>
+                        </div>
+                        <div class="col">
+                            <input type="checkbox" class="form-check-input form-checkbox-lg" id="enableStatus" [formControlName]="'enableStatus'">
+                            <label class="form-check-label" for="enableStatus">enableStatus</label>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" (click)="close()">Close</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

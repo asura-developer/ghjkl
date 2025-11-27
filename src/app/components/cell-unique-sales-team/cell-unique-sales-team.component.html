@@ -1,0 +1,7 @@
+<span *ngIf="showIcon; else noIcon">
+  {{ value }} <i class="fas fa-exclamation-triangle" style="color: orange;"></i>
+  <small style="color: orange;">&nbsp; Already exist in team: <b>{{ salesTeam?.salesTeamTitle }}</b></small>
+</span>
+<ng-template #noIcon>
+  <span>{{ value }}</span>
+</ng-template>

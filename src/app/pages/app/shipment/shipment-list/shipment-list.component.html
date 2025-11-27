@@ -1,0 +1,391 @@
+<div class="app-content">
+  <content-header
+    [functionStatus]="1"
+    [title]="'Shipment List'"
+    [newFunctionCode]="'NEWSHP'"
+    [unlockFunctionCode]="'UNLSHP'"
+    [copyFunctionCode]="'CPYSHP'"
+    [saveFunctionCode]="'SAVSHP'"
+    [printFunctionCode]="'PRNSHP'"
+    [deleteFunctionCode]="'DTLSHP'"
+    [importFunctionCode]="'IMPSHP'"
+    [exportFunctionCode]="'EXPSHP'"
+    (newAction)="newAction($event)"
+    (printAction)="printAction($event)">
+  </content-header>
+
+  <div class="card m-3 z-index-0">
+    <div class="card-header">
+      <div class="row">
+        <div class="col-6 col-md-9 d-flex align-items-center">
+          <button type="button" class="btn btn-primary btn-sm" (click)="openFilterContent(content)"
+                  [attr.aria-expanded]="!isCollapsed" aria-controls="collapseExample">
+            <i class="bi bi-list-check"></i>
+          </button>
+        </div>
+        <div class="col-6 col-md-3 app-search px-2 py-0">
+          <div class="position-relative">
+            <input type="text" class="form-control" [(ngModel)]="search" (keypress)="searchKeyPressed($event)"
+                   placeholder="{{ '_search' | translate }}...">
+            <button type="button" class="btn btn-soft-link waves-effect" (click)="searchAction()">
+              <i class="fas fa-search" style="color: #949494;"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="row position-relative">
+        <ng-container *ngIf="!isMobileScreen">
+          <div *ngTemplateOutlet="filterContent"></div>
+        </ng-container>
+
+        <ng-template #content let-offcanvas>
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Shipment Filter</h5>
+            <button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss()"></button>
+          </div>
+          <div class="offcanvas-body pt-0">
+            <ng-container *ngTemplateOutlet="filterContent"></ng-container>
+          </div>
+        </ng-template>
+
+        <ng-template #filterContent>
+          <div class="custom-ngb-collapse" [class.position-absolute]="!isMobileScreen">
+            <div class="custom-dropdown-typeahead">
+              <ng-template #rtCustomer let-r="result" let-t="term">
+                <ngb-highlight [result]="r.accountNumber" [term]="t"></ngb-highlight>
+                <ngb-highlight
+                  [result]="r.customerName ? ((r.accountNumber ? ', ' : '') + r.customerName) : null"
+                  [term]="t"></ngb-highlight>
+              </ng-template>
+
+              <ng-template #rtCompanyAgent let-r="result" let-t="term">
+                <ngb-highlight [result]="r.agentCode" [term]="t"></ngb-highlight>
+                <ngb-highlight
+                  [result]="r.agentName ? ((r.agentCode ? ', ' : '') + r.agentName) : null"
+                  [term]="t"></ngb-highlight>
+              </ng-template>
+
+              <ng-template #rtShipmentService let-r="result" let-t="term">
+                <ngb-highlight [result]="r.shipmentServiceCode" [term]="t"></ngb-highlight>
+                <ngb-highlight
+                  [result]="r.shipmentServiceTitle ? ((r.shipmentServiceCode ? ', ' : '') + r.shipmentServiceTitle) : null"
+                  [term]="t"></ngb-highlight>
+              </ng-template>
+
+
+              <div class="cs-scrollbar-none" [ngStyle]="!isMobileScreen && { 'height': height, 'overflow': 'auto', 'margin-left': '12px' }">
+                <div ngbAccordion #accordion="ngbAccordion">
+                  <div class="custom-ngb-accorddion-item" ngbAccordionItem="generalPanel" [collapsed]="false">
+                    <h2 ngbAccordionHeader>
+                      <button ngbAccordionButton>General</button>
+                    </h2>
+                    <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                      <div class="p-2" ngbAccordionBody>
+                        <ng-template>
+                          <div class="my-1">
+                            <label class="form-label">Customer</label>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                <i class="bi bi-person"></i>
+                              </button>
+                              <input type="text"
+                                     class="form-control form-control-sm pe-4"
+                                     name="{{ 'customer' }}"
+                                     [ngModel]="customer && customer.customerName ? customer.customerName : null"
+                                     [ngbTypeahead]="typeaheadSetCustomer"
+                                     [resultTemplate]="rtCustomer"
+                                     [readOnly]="false"
+                                     [editable]="true"
+                                     (selectItem)="selectItemCustomerChanged($event)"
+                                     (focusout)="focusoutCustomer()"
+                                     placeholder="Customer"/>
+                              @if (customer && customer.customerId) {
+                                <span role="button" class="close-icon-typeahead badge"
+                                      (click)="resetCustomerSelection()">
+                                                                                              <i class="bi bi-x-lg"></i>
+                                                                                          </span>
+                              }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      [disabled]="(notAllowEdit)"
+                                      (click)="buttonSelectCustomerClicked()">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <!--                          <div class="my-1">-->
+                          <!--                            <label class="form-label">Agent</label>-->
+                          <!--                            <div class="input-group">-->
+                          <!--                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">-->
+                          <!--                                <i class="bi bi-person"></i>-->
+                          <!--                              </button>-->
+                          <!--                              <input type="text"-->
+                          <!--                                     class="form-control form-control-sm pe-4"-->
+                          <!--                                     name="{{ 'agent' }}"-->
+                          <!--                                     [ngModel]="agent && agent.agentName ? agent.agentName : null"-->
+                          <!--                                     [ngbTypeahead]="typeaheadSetAgent"-->
+                          <!--                                     [resultTemplate]="rtCompanyAgent"-->
+                          <!--                                     [readOnly]="false"-->
+                          <!--                                     [editable]="true"-->
+                          <!--                                     (selectItem)="selectItemAgentChanged($event)"-->
+                          <!--                                     (focusout)="focusoutAgent()"-->
+                          <!--                                     placeholder="agent"/>-->
+                          <!--                              @if (agent && agent.agentId) {-->
+                          <!--                                <span role="button" class="close-icon-typeahead badge" (click)="resetAgentSelection()">-->
+                          <!--                                                                                              <i class="bi bi-x-lg"></i>-->
+                          <!--                                                                                          </span>-->
+                          <!--                              }-->
+                          <!--                              <button type="button"-->
+                          <!--                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"-->
+                          <!--                                      [disabled]="(notAllowEdit)"-->
+                          <!--                                      (click)="buttonSelectAgentClicked()">-->
+                          <!--                                <i class="bi bi-three-dots-vertical"></i>-->
+                          <!--                              </button>-->
+                          <!--                            </div>-->
+                          <!--                          </div>-->
+                          <div class="my-1">
+                            <label class="form-label">Shipment Service</label>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                <i class="bi bi-person"></i>
+                              </button>
+                              <input type="text"
+                                     class="form-control form-control-sm pe-4"
+                                     name="{{ 'shippingService' }}"
+                                     [ngModel]="shippingService && shippingService.shippingServiceTitle ? shippingService.shippingServiceTitle : null"
+                                     [ngbTypeahead]="typeaheadSetShippingService"
+                                     [resultTemplate]="rtShipmentService"
+                                     [readOnly]="false"
+                                     [editable]="true"
+                                     (selectItem)="selectItemShipmentServiceChanged($event)"
+                                     (focusout)="focusoutShipmentService()"
+                                     placeholder="Shipment Service"/>
+                              @if (shippingService && shippingService.shippingServiceId) {
+                                <!-- <span role="button" class="close-icon-typeahead badge"
+                                      (click)="resetShippingServiceelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span> -->
+                              }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      [disabled]="(notAllowEdit)"
+                                      (click)="buttonSelectShipmentServiceClicked()">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="my-1">
+                            <label class="form-label">MBL Number ({{ mblNumbers.length ?? 0 }})</label>
+                            <div class="form-control form-control-sm d-flex overflow-auto cs-scrollbar-none px-1">
+                              @if (mblNumbers && mblNumbers.length > 0) {
+                                <ul class="d-flex list-unstyled m-0 p-0">
+                                  @for (mblNumber of mblNumbers; track mblNumber) {
+                                    <li class="d-flex bg-light rounded px-1 me-1 cs-white-space-nowrap">
+                                      <a class="text-body" href="javascript:void(0);">{{ mblNumber }}</a>
+                                      <span role="button" class="tab-close ps-1"
+                                            (click)="removeMblNumberTag(mblNumber)">
+                                                                                <i class="bi bi-x"></i>
+                                                                            </span>
+                                    </li>
+                                  }
+                                </ul>
+                              }
+                              <input type="text"
+                                     name="{{ 'mblNumber' }}"
+                                     class="border-0 cs-input-tag-width"
+                                     [disabled]="(notAllowEdit)"
+                                     [(ngModel)]="mblNumber"
+                                     (keydown)="addMblNumberTag($event)"
+                                     (paste)="pasteMblNumberTag($event)"
+                                     [placeholder]="mblNumbers.length > 0 ? '' : 'MBL Number'"/>
+                            </div>
+                          </div>
+                          <div class="my-1">
+                            <label class="form-label">HBL NUmber ({{ hblNumbers.length ?? 0 }})</label>
+                            <div class="form-control form-control-sm d-flex overflow-auto cs-scrollbar-none px-1">
+                              @if (hblNumbers && hblNumbers.length > 0) {
+                                <ul class="d-flex list-unstyled m-0 p-0">
+                                  @for (hblNumber of hblNumbers; track hblNumber) {
+                                    <li class="d-flex bg-light rounded px-1 me-1 cs-white-space-nowrap">
+                                      <a class="text-body" href="javascript:void(0);">{{ hblNumber }}</a>
+                                      <span role="button" class="tab-close ps-1"
+                                            (click)="removeHblNumberTag(hblNumber)">
+                                                                                <i class="bi bi-x"></i>
+                                                                            </span>
+                                    </li>
+                                  }
+                                </ul>
+                              }
+                              <input type="text"
+                                     name="{{ 'hblNumber' }}"
+                                     class="border-0 cs-input-tag-width"
+                                     [disabled]="(notAllowEdit)"
+                                     [(ngModel)]="hblNumber"
+                                     (keydown)="addHblNumberTag($event)"
+                                     (paste)="pasteHblNumberTag($event)"
+                                     [placeholder]="hblNumbers.length > 0 ? '' : 'HBL Number'"/>
+                            </div>
+                          </div>
+                          <div class="my-1">
+                            <label class="form-label">Job Number ({{ jobNumbers.length ?? 0 }})</label>
+                            <div class="form-control form-control-sm d-flex overflow-auto cs-scrollbar-none px-1">
+                              @if (jobNumbers && jobNumbers.length > 0) {
+                                <ul class="d-flex list-unstyled m-0 p-0">
+                                  @for (jobNumber of jobNumbers; track jobNumber) {
+                                    <li class="d-flex bg-light rounded px-1 me-1 cs-white-space-nowrap">
+                                      <a class="text-body" href="javascript:void(0);">{{ jobNumber }}</a>
+                                      <span role="button" class="tab-close ps-1"
+                                            (click)="removeJobNumberTag(jobNumber)">
+                                                                                <i class="bi bi-x"></i>
+                                                                            </span>
+                                    </li>
+                                  }
+                                </ul>
+                              }
+                              <input type="text"
+                                     name="{{ 'jobNumber' }}"
+                                     class="border-0 cs-input-tag-width"
+                                     [disabled]="(notAllowEdit)"
+                                     [(ngModel)]="jobNumber"
+                                     (keydown)="addJobNumberTag($event)"
+                                     (paste)="pasteJobNumberTag($event)"
+                                     [placeholder]="jobNumbers.length > 0 ? '' : 'Job Number'"/>
+                            </div>
+                          </div>
+                          <div class="my-1">
+                            <label class="form-label">BL/Code ({{ blCodes.length ?? 0 }})</label>
+                            <div class="form-control form-control-sm d-flex overflow-auto cs-scrollbar-none px-1">
+                              @if (blCodes && blCodes.length > 0) {
+                                <ul class="d-flex list-unstyled m-0 p-0">
+                                  @for (blCode of blCodes; track blCode) {
+                                    <li class="d-flex bg-light rounded px-1 me-1 cs-white-space-nowrap">
+                                      <a class="text-body" href="javascript:void(0);">{{ blCode }}</a>
+                                      <span role="button" class="tab-close ps-1"
+                                            (click)="removeBlCodeTag(blCode)">
+                                                                                <i class="bi bi-x"></i>
+                                                                            </span>
+                                    </li>
+                                  }
+                                </ul>
+                              }
+                              <input type="text"
+                                     name="{{ 'blCode' }}"
+                                     class="border-0 cs-input-tag-width"
+                                     [disabled]="(notAllowEdit)"
+                                     [(ngModel)]="blCode"
+                                     (keydown)="addBlCodeTag($event)"
+                                     (paste)="pasteBlCodeTag($event)"
+                                     [placeholder]="blCodes.length > 0 ? '' : 'BL/Code'"/>
+                            </div>
+                          </div>
+                          <div class="my-1">
+                            <label class="form-label">Invoice Packing Number ({{ invoicePackingNumbers.length ?? 0 }})</label>
+                            <div class="form-control form-control-sm d-flex overflow-auto cs-scrollbar-none px-1">
+                              @if (invoicePackingNumbers && invoicePackingNumbers.length > 0) {
+                                <ul class="d-flex list-unstyled m-0 p-0">
+                                  @for (invoicePackingNumber of invoicePackingNumbers; track invoicePackingNumber) {
+                                    <li class="d-flex bg-light rounded px-1 me-1 cs-white-space-nowrap">
+                                      <a class="text-body" href="javascript:void(0);">{{ invoicePackingNumber }}</a>
+                                      <span role="button" class="tab-close ps-1"
+                                            (click)="removeInvoicePackingNumberTag(invoicePackingNumber)">
+                                                                                <i class="bi bi-x"></i>
+                                                                            </span>
+                                    </li>
+                                  }
+                                </ul>
+                              }
+                              <input type="text"
+                                     name="{{ 'invoicePackingNumber' }}"
+                                     class="border-0 cs-input-tag-width"
+                                     [disabled]="(notAllowEdit)"
+                                     [(ngModel)]="invoicePackingNumber"
+                                     (keydown)="addInvoicePackingNumberTag($event)"
+                                     (paste)="pasteInvoicePackingNumberTag($event)"
+                                     [placeholder]="invoicePackingNumbers.length > 0 ? '' : 'Invoice Packing Number'"/>
+                            </div>
+                          </div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="custom-ngb-accorddion-item" ngbAccordionItem="createDatePanel" [collapsed]="true">
+                    <h2 ngbAccordionHeader>
+                      <button ngbAccordionButton>Create Date</button>
+                    </h2>
+                    <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                      <div class="p-2" ngbAccordionBody>
+                        <ng-template>
+                          <div class="my-1">
+                            <div>
+                              <label class="form-label">From Date</label>
+                              <input type="datetime-local"
+                                     [name]="'createdFromAt'"
+                                     [class]="'form-control form-control-sm'"
+                                     [(ngModel)]="createdFromAt">
+                            </div>
+                          </div>
+                          <div class="my-1">
+                            <div>
+                              <label class="form-label">To Date</label>
+                              <input type="datetime-local"
+                                     [name]="'createdToAt'"
+                                     [class]="'form-control form-control-sm'"
+                                     [(ngModel)]="createdToAt">
+                            </div>
+                          </div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  [ngClass]="isMobileScreen ? 'w-100': 'accordion-filter-bg position-sticky bottom-0 z-index-10 w-100'">
+                  <div class="btn-group w-100 mt-3">
+                    <button type="button" class="btn btn-primary btn-sm" (click)="searchAction()"><i
+                      class="bi bi-search align-middle"></i>&nbsp;Search
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" (click)="resetAction()"><i
+                      class="bi bi-x align-middle"></i>&nbsp;Reset
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+
+        <div [class.cs-content-filter-active]="!isCollapsed && !isMobileScreen" class="col cs-content-filter">
+          <one-grid
+            [ngStyle]="{ height }"
+            [defaultColumnDef]="defaultColumnDef"
+            [columnDefs]="columnDefs"
+            [rowSelection]="'multiple'"
+            [context]="context"
+            [rowData]="rowData"
+            [pagination]="true"
+            [paginate]="paginate"
+            (onRowGotoDetail)="rowActionSelected($event)"
+            (goToFirst)="goToFirst($event)"
+            (goToLast)="goToLast($event)"
+            (goToPrevious)="goToPrevious($event)"
+            (goToNext)="goToNext($event)"
+            (pageSizeChange)="pageSizeChanged($event)"
+            (onGridReady)="onGridReady($event)">
+          </one-grid>
+          <!--          <app-base-table-component-->
+          <!--            [columns]="columnCustomerAddressesDefs"-->
+          <!--            [rows]="customerAddresses"-->
+          <!--            [context]="context"-->
+          <!--            (selectionChanged)="onSelectionChanged($event)">-->
+          <!--          </app-base-table-component>-->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

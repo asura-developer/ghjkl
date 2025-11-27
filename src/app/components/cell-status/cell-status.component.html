@@ -1,0 +1,9 @@
+<div class="d-flex align-items-center h-100" style="display: none;">
+    <label class="form-label">{{ '' }}</label>
+    <input type="checkbox" class="form-check-input d-none"
+        [disabled]="!(params.data.allowedEdit && params.data.selected === 1)"
+        name="{{ 'cell' + params.colDef.field + '' + params.rowIndex }}"
+        [(ngModel)]="status"
+        (ngModelChange)="invokeCellStatusSelected($event)"
+        [class.is-invalid]="params.data.submitted && (params.data.allowedEdit && params.data.selected == 1) && params.data.f.form.controls['cell' + params.colDef.field + '' + params.rowIndex]?.errors">
+</div>

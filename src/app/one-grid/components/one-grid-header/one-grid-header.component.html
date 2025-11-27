@@ -1,0 +1,45 @@
+<div class="one-grid-header">
+    <div class="one-grid-header-viewport">
+        <div class="one-header-row" [style.transform]="scrollLeft | cssTranslateHorizontal">
+            <ng-container *ngTemplateOutlet="headerColumns; context: { columns: columnDefs }"></ng-container>
+        </div>
+    </div>
+</div>
+
+<!-- Header Cell Template -->
+<ng-template #headerColumns let-columns="columns">
+    @for (column of columns; let rowIndex = $index; track column.field) {
+        <div class="one-grid-header-column"
+            [attr.data-index]="rowIndex"
+            [style.minWidth.px]="column.minWidth"
+            [style.maxWidth.px]="column.maxWidth">
+            <div class="one-grid-header-cell">
+                <span class="one-grid-header-cell-group">
+                    @if (column && column.sortable) {
+                        <div class="one-grid-header-menu-button one-cell-margin-right" (click)="onHeaderMenuSortClick(column.field)">
+                            @if ((column.field | columnSortState:api.sortModel) === 'asc') { 
+                                <i class="bi bi-sort-alpha-down"></i>
+                            } @else if ((column.field | columnSortState:api.sortModel) === 'desc') {
+                                <i class="bi bi-sort-alpha-up-alt"></i>
+                            } @else {
+                                <i class="bi bi-sort-up"></i>
+                            }
+                        </div>
+                    }
+                    @if (column?.headerCheckboxSelection) {
+                        <one-grid-checkbox-header
+                            [api]="api"
+                            [allowedEdit]="allowedEdit"
+                        />
+                    }
+                    {{ column?.headerName ?? '' }}
+                </span>
+                @if (column && !column.suppressHeaderMenuButton) {
+                    <div class="one-grid-header-menu-button" (click)="onHeaderMenuOptionClick(column)">
+                        <i class="bi bi-three-dots-vertical"></i>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</ng-template>

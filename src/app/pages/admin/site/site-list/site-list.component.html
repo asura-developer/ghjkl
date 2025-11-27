@@ -1,0 +1,278 @@
+<div class="app-content">
+    <content-header
+        [functionStatus]="1"
+        [title]="'Site List'"
+        [newFunctionCode]="'NEWSIT'"
+        [unlockFunctionCode]="'UNLSIT'"
+        [copyFunctionCode]="'CPYSIT'"
+        [saveFunctionCode]="'SAVSIT'"
+        [printFunctionCode]="'PRNSIT'"
+        [deleteFunctionCode]="'DTLSIT'"
+        [importFunctionCode]="'IMPSIT'"
+        [exportFunctionCode]="'EXPSIT'"
+        (newAction)="newAction($event)">
+    </content-header>
+
+    <div class="card m-3 z-index-0">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-6 col-md-9 d-flex align-items-center">
+                    <button type="button" class="btn btn-primary btn-sm" (click)="openFilterContent(content)" [attr.aria-expanded]="!isCollapsed" aria-controls="collapseExample">
+                        <i class="bi bi-list-check"></i>
+                    </button>
+                </div>
+                <div class="col-6 col-md-3 app-search px-2 py-0">
+                    <div class="position-relative">
+                        <input type="text" class="form-control" [(ngModel)]="search" (keypress)="searchKeyPressed($event)" placeholder="{{ '_search' | translate }}...">
+                        <button type="button" class="btn btn-soft-link waves-effect" (click)="searchAction()">
+                            <i class="fas fa-search" style="color: #949494;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="row position-relative">
+                <ng-container *ngIf="!isMobileScreen">
+                    <div *ngTemplateOutlet="filterContent"></div>
+                </ng-container>
+
+                <ng-template #content let-offcanvas>
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title">Site Filter</h5>
+                        <button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss()"></button>
+                    </div>
+                    <div class="offcanvas-body pt-0">
+                        <ng-container *ngTemplateOutlet="filterContent"></ng-container>
+                    </div>
+                </ng-template>
+
+                <ng-template #filterContent>
+                    <div class="custom-ngb-collapse" [class.position-absolute]="!isMobileScreen">
+                        <div class="custom-dropdown-typeahead">
+                            <ng-template #rtSubCompany let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.subCompanyCode" [term]="t"></ngb-highlight>
+                                <ngb-highlight [result]="r.subCompanyTitle ? ((r.subCompanyCode ? ', ' : '') + r.subCompanyTitle) : null" [term]="t"></ngb-highlight>
+                            </ng-template>
+
+                            <ng-template #rtCompanyBranch let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.branchTypeCode" [term]="t"></ngb-highlight>
+                                <ngb-highlight [result]="r.branchTitle ? ((r.branchTypeCode ? ', ' : '') + r.branchTitle) : null" [term]="t"></ngb-highlight>
+                            </ng-template>
+
+                            <ng-template #rtCompanySiteType let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.systemSiteTypeCode" [term]="t"></ngb-highlight>
+                                <ngb-highlight [result]="r.siteTypeTitle ? ((r.systemSiteTypeCode ? ', ' : '') + r.siteTypeTitle) : null" [term]="t"></ngb-highlight>
+                            </ng-template>
+
+                            <div [ngStyle]="!isMobileScreen && { 'height': height, 'overflow': 'auto', 'margin-left': '12px' }">
+                                <div ngbAccordion #accordion="ngbAccordion">
+                                    <div class="custom-ngb-accorddion-item" ngbAccordionItem="generalPanel" [collapsed]="false">
+                                        <h2 ngbAccordionHeader>
+                                            <button ngbAccordionButton>General</button>
+                                        </h2>
+                                        <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                                            <div class="p-2" ngbAccordionBody>
+                                                <ng-template>
+                                                    <div class="my-1">
+                                                        <label class="form-label">Company</label>
+                                                        <div class="input-group">
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                                                @if (subCompanyTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-building"></i> }
+                                                            </button>
+                                                            <input type="text"
+                                                                class="form-control form-control-sm pe-4"
+                                                                [name]="'subCompany'"
+                                                                [ngModel]="subCompany && subCompany.subCompanyTitle ? subCompany.subCompanyTitle : null"
+                                                                [ngbTypeahead]="typeAheadSetSubCompany"
+                                                                [resultTemplate]="rtSubCompany"
+                                                                [readOnly]="false"
+                                                                [editable]="true"
+                                                                (selectItem)="selectItemSubCompanyChanged($event)"
+                                                                (focusout)="focusoutSubCompany()"
+                                                                placeholder = "Company"/>
+                                                            @if(subCompany && subCompany.subCompanyId) {
+                                                                <span role="button" class="close-icon-typeahead badge" (click)="resetSubCompanySelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2"
+                                                                [disabled]="(notAllowEdit)"
+                                                                (click)="buttonSelectSubCompanyClicked()">
+                                                                <i class="bi bi-three-dots-vertical"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="my-1">
+                                                        <label class="form-label">Branch<span class="text-danger">*</span></label>
+                                                        <div class="input-group">
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                                                @if (branchTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-diagram-2"></i> }
+                                                            </button>
+                                                            <input type="text"
+                                                                class="form-control form-control-sm pe-4"
+                                                                name="{{ 'company branch' }}"
+                                                                [ngModel]="branch && branch.branchTitle ? branch.branchTitle : null"
+                                                                [ngbTypeahead]="typeaheadSetBranch"
+                                                                [resultTemplate]="rtCompanyBranch"
+                                                                [readOnly]="false"
+                                                                [editable]="true"
+                                                                (selectItem)="selectItemBranchChanged($event)"
+                                                                (focusout)="focusoutCompanyBranch()"
+                                                                placeholder = "Branch"/>
+                                                            @if(branch && branch.branchId) {
+                                                                <span role="button" class="close-icon-typeahead badge" (click)="resetBranchSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                            <button type="button"
+                                                                class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                                                                [disabled]="(notAllowEdit)"
+                                                                (click)="buttonSelectBranchClicked()">
+                                                                <i class="bi bi-three-dots-vertical"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="my-1">
+                                                        <label class="form-label">Site Type<span class="text-danger">*</span></label>
+
+                                                        <div class="input-group">
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                                                @if (companySiteTypeTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-geo"></i> }
+                                                            </button>
+                                                            <input type="text"
+                                                                [class]="'form-control form-control-sm pe-4'"
+                                                                [name]="'companySiteType'"
+                                                                [ngModel]="companySiteType && companySiteType.siteTypeTitle ? companySiteType.siteTypeTitle : null"
+                                                                [ngbTypeahead]="typeaheadSetCompanySiteType"
+                                                                [resultTemplate]="rtCompanySiteType"
+                                                                [readOnly]="false"
+                                                                [readOnly]="false"
+                                                                [editable]="true"
+                                                                (selectItem)="selectItemCompanySiteTypeChanged($event)"
+                                                                (focusout)="focusoutCompanySiteType()"
+                                                                [placeholder] = "'Site type'"/>
+                                                            @if(companySiteType && companySiteType.companySiteTypeId) {
+                                                                <span role="button" class="close-icon-typeahead badge" (click)="resetCompanySiteTypeSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                            <button type="button"
+                                                                [tabindex]="-1"
+                                                                class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                                                                [disabled]="(notAllowEdit)"
+                                                                (click)="buttonSelectCompanySiteTypeClicked()">
+                                                                <i class="bi bi-three-dots-vertical"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="my-1">
+                                                        <label class="form-label">Site Code ({{ siteCodes.length ?? 0 }})</label>
+                                                        <div class="form-control form-control-sm d-flex overflow-auto cs-scrollbar-none px-1">
+                                                            @if (siteCodes && siteCodes.length > 0) {
+                                                                <ul class="d-flex list-unstyled m-0 p-0">
+                                                                    @for (commodityCode of siteCodes; track commodityCode) {
+                                                                        <li class="d-flex bg-light rounded px-1 me-1 cs-white-space-nowrap">
+                                                                            <a class="text-body" href="javascript:void(0);">{{commodityCode}}</a>
+                                                                            <span role="button" class="tab-close ps-1" (click)="removeCommodityCodeTag(commodityCode)">
+                                                                                <i class="bi bi-x"></i>
+                                                                            </span>
+                                                                        </li>
+                                                                    }
+                                                                </ul>
+                                                            }
+                                                            <input type="text"
+                                                                name="{{ 'commodityTypeCode' }}"
+                                                                class="border-0 cs-input-tag-width"
+                                                                [disabled]="(notAllowEdit)"
+                                                                [(ngModel)]="siteCode"
+                                                                (keydown)="addCommodityCodeTag($event)"
+                                                                (paste)="pasteCommodityCodeTag($event)"
+                                                                [placeholder]="siteCodes.length > 0 ? '' : 'Site code'"/>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="my-1">
+                                                        <label class="form-label">Site Title</label>
+                                                        <input type="text"
+                                                            name="{{ 'siteTitle' }}"
+                                                            class="form-control form-control-sm"
+                                                            placeholder="Site title"
+                                                            [disabled]="false"
+                                                            [(ngModel)]="siteTitle">
+                                                    </div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="custom-ngb-accorddion-item" ngbAccordionItem="statusPanel" [collapsed]="true">
+                                        <h2 ngbAccordionHeader>
+                                            <button ngbAccordionButton>Status</button>
+                                        </h2>
+                                        <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                                            <div class="p-2" ngbAccordionBody>
+                                                <ng-template>
+                                                    <div class="my-1">
+                                                        <label class="form-label">Active Status</label>
+                                                        <div class="input-group">
+                                                            <select name="{{ 'active status' }}"
+                                                                class="form-select form-select-sm"
+                                                                [disabled]="false"
+                                                                [(ngModel)]="activeStatus"
+                                                                (ngModelChange)="onActiveStatusSelectionChanged($event)">
+                                                                <option *ngFor="let active of activeStatusOption" [value]="active.value">{{active.text}}</option>
+                                                            </select>
+                                                            <select class="form-select form-select-sm"
+                                                                name="{{ 'enable status' }}"
+                                                                [disabled]="false"
+                                                                [(ngModel)]="enableStatus"
+                                                                (ngModelChange)="onEnableStatusSelectionChanged($event)">
+                                                                <option *ngFor="let enable of enableStatusOption" [value]="enable.value">{{enable.text}}</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div [ngClass]="isMobileScreen ? 'w-100': 'accordion-filter-bg position-sticky bottom-0 z-index-10 w-100'">
+                                    <div class="btn-group w-100 mt-3">
+                                        <button type="button" class="btn btn-primary btn-sm" (click)="searchAction()"><i class="bi bi-search align-middle"></i>&nbsp;Search</button>
+                                        <button type="button" class="btn btn-primary btn-sm" (click)="resetAction()"><i class="bi bi-x align-middle"></i>&nbsp;Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+
+                <div [class.cs-content-filter-active]="!isCollapsed && !isMobileScreen" class="col cs-content-filter">
+                  <one-grid
+                    [ngStyle]="{ height }"
+                    [defaultColumnDef]="defaultColumnDef"
+                    [columnDefs]="columnDefs"
+                    [rowSelection]="'multiple'"
+                    [context]="context"
+                    [rowData]="rowData"
+                    [pagination]="true"
+                    [paginate]="paginate"
+                    (onRowGotoDetail)="rowActionSelected($event)"
+                    (goToFirst)="goToFirst($event)"
+                    (goToLast)="goToLast($event)"
+                    (goToPrevious)="goToPrevious($event)"
+                    (goToNext)="goToNext($event)"
+                    (pageSizeChange)="pageSizeChanged($event)"
+                    (onGridReady)="onGridReady($event)">
+                  </one-grid>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

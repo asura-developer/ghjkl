@@ -1,0 +1,243 @@
+<div class="app-content">
+
+    <content-header
+        [functionStatus]="2"
+        [operationStatus]="operationStatus"
+        [id]="companySystemRoleId ?? null"
+        [saved]="saved" [title]="'System Role Detail'"
+        [newFunctionCode]="'NEWSSR'"
+        [unlockFunctionCode]="'UNLSSR'"
+        [copyFunctionCode]="'CPYSSR'"
+        [saveFunctionCode]="'SAVSSR'"
+        [printFunctionCode]="'PRNSSR'"
+        [deleteFunctionCode]="'DTLSSR'"
+        [importFunctionCode]="'IMPSSR'"
+        [exportFunctionCode]="'EXPSSR'"
+        (newAction)="newAction($event)"
+        (saveAction)="saveAction($event)"
+        (unlockAction)="unlockAction($event)">
+    </content-header>
+
+    <div class="container-xl">
+        <div class="card m-3">
+            <form #f="ngForm">
+                <div class="card-header align-items-center d-flex">
+                    <!-- <div class="card-title mb-0 flex-grow-1">
+                        <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                            <i class="bi bi-list-check"></i>
+                        </button>
+                        <span>&nbsp;&nbsp;</span>
+                    </div> -->
+                    <div class="flex-shrink-0">
+                        <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                            (navChange)="navItemIndexChanged($event)"
+                            class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+                            <li [ngbNavItem]="1">
+                                <a ngbNavLink><span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                                    <span class="d-none d-sm-block">Data</span>
+                                </a>
+
+                                <ng-template ngbNavContent>
+                                    <div class="row">
+                                        <label class="form-label h6 text-primary my-1">General Information</label>
+
+                                        <div class="col-sm-12 col-md-3 my-1">
+                                            <label class="form-label">Role Code <span class="text-danger">*</span> ({{ maxCodeLength - (companySystemRoleCode?.length ?? 0)}})</label>
+                                            <div class="position-relative">
+                                                <input type="text"
+                                                    appInputValidator
+                                                    [validationType]="'code'"
+                                                    [name]="'systemRoleCode'"
+                                                    [class]="'form-control form-control-sm pe-4'"
+                                                    [disabled]="!(notAllowedEdit)"
+                                                    [(ngModel)]="companySystemRoleCode"
+                                                    [placeholder]="'Role code'"
+                                                    [class.is-invalid]="submitted && f.form.controls['systemRoleCode']?.errors" required/>
+                                                @if(companySystemRoleCode && companySystemRoleCode?.length > 0 && notAllowedEdit) {
+                                                    <span role="button" class="close-icon-input-text badge" (click)="companySystemRoleCode=''">
+                                                        <i class="bi bi-x-lg"></i>
+                                                    </span>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <label class="form-label">Role Title <span class="text-danger">*</span> ({{ maxTitleLength - (roleTitle?.length ?? 0)}})</label>
+                                            <div class="input-group">
+                                                <input type="text"
+                                                    class="form-control form-control-sm pe-4"
+                                                    [disabled]="!(allowedEdit)"
+                                                    name="{{ 'role title' }}"
+                                                    [(ngModel)]="roleTitle"
+                                                    [placeholder]="'Role title'"
+                                                    [maxlength]="maxTitleLength"
+                                                    [class.is-invalid]="submitted && f.form.controls['role title']?.errors" required/>
+                                                @if(roleTitle && roleTitle?.length > 0 && allowedEdit) {
+                                                    <span role="button" class="close-icon-typeahead badge" (click)="roleTitle=''">
+                                                        <i class="bi bi-x-lg"></i>
+                                                    </span>
+                                                }
+                                                <button type="button"
+                                                    [tabIndex]="-1"
+                                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                    [disabled]="!(allowedEdit && companySystemRoleId)"
+                                                    (click)="addTitleLanguageAction()"><i class="bi bi-translate"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr>
+                                    <div class="row">
+                                        <label class="form-label h6 text-primary my-1">Enable & Disable Status</label>
+
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <div>
+                                                <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                                                <input type="datetime-local"
+                                                    class="form-control form-control-sm"
+                                                    name="active at"
+                                                    [disabled]="!(allowedEdit)"
+                                                    [(ngModel)]="activeAt" required
+                                                    [class.is-invalid]="submitted && f.form.controls['active at']?.errors">
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <div>
+                                                <label class="form-label">Expired Date</label>
+                                                <input type="datetime-local"
+                                                    class="form-control form-control-sm"
+                                                    name="expire at"
+                                                    [disabled]="!(allowedEdit)"
+                                                    [(ngModel)]="expireAt">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <br>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-3 my-1">
+                                            <label class="form-label">System Role Status</label>
+                                            <div class="form-check mb-3">
+                                                <input id="systemRole"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    [disabled]="!(allowedEdit)"
+                                                    name="enable status"
+                                                    [(ngModel)]="enableStatus">
+                                                <label for="systemRole" class="form-check-label">{{ enableStatus ? 'Enable' : 'Disabled' }}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </li>
+                            <li [ngbNavItem]="2">
+                                <a ngbNavLink>
+                                    <span class="d-block d-sm-none"><i class="bi bi-gear-fill"></i></span>
+                                    <span class="d-none d-sm-block">Group & Function</span>
+                                </a>
+
+                                <ng-template ngbNavContent>
+                                    <div class="row">
+                                        <div class="col-sm-12 mb-2">
+                                            <div class="input-group">
+                                                <input type="text"
+                                                    name="search"
+                                                    class="form-control form-control-sm"
+                                                    [placeholder]="'Search...'"
+                                                    [(ngModel)]="search"
+                                                    (input)="onSearchValueChanged()"/>
+                                                <button type="button"
+                                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                    [disabled]="!(allowedEdit)"
+                                                    (click)="openSystemModuleModal()">
+                                                    <i class="bi bi-three-dots-vertical"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-4 pe-md-0">
+                                            <one-grid
+                                                [ngStyle]="{ 'height': height }"
+                                                [defaultColumnDef]="defaultColumnDef"
+                                                [columnDefs]="moduleColumnDefs"
+                                                [allowedEdit]="allowedEdit"
+                                                [submitted]="submitted"
+                                                [rowSelection]="'single'"
+                                                [context]="context"
+                                                [rowData]="rowModuleData"
+                                                (onRowDelete)="rowActionDeleted($event)"
+                                                (onRowGotoList)="onModuleSelectionChanged($event)"
+                                                (onGridReady)="onModuleGridReady($event)">
+                                            </one-grid>
+                                        </div>
+
+                                        <div class="col-sm-12 col-md-8">
+                                            <one-grid
+                                                [ngStyle]="{ 'height': height }"
+                                                [defaultColumnDef]="defaultColumnDef"
+                                                [columnDefs]="functionColumnDefs"
+                                                [allowedEdit]="allowedEdit"
+                                                [submitted]="submitted"
+                                                [rowSelection]="'multiple'"
+                                                [context]="context"
+                                                [rowData]="rowFunctionData"
+                                                (selectionChanged)="onFunctionSelectionChanged($event)"
+                                                (onGridReady)="onFunctionGridReady($event)">
+                                            </one-grid>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card m-3" *ngIf="companySystemRoleId">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-6 col-md-9 d-flex align-items-center">
+                        <h5 class="my-0">Operation</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-6 my-1">
+                        <div class="col-sm-12 mb-3">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="pr-3">Created By</td>
+                                        <td class="pr-3">:&nbsp;{{ companySystemRoleData?.createdBy?.username ?? 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Created Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (companySystemRoleData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') ?? 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated By</td>
+                                        <td class="pr-3">:&nbsp;{{ companySystemRoleData?.updatedBy?.username ?? 'N/A' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (companySystemRoleData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') ?? 'N/A' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

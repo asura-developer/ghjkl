@@ -1,0 +1,303 @@
+<div class="app-content">
+  <content-header
+    [functionStatus]="2"
+    [operationStatus]="operationStatus"
+    [id]="cash_advance_voucher_id ?? null"
+    [saved]="saved"
+    [title]="'Shipment Checkpoint Detail'"
+    [newFunctionCode]="!cash_advance_voucher_id ?'NEWCHP' : ''"
+    [unlockFunctionCode]="!cash_advance_voucher_id ? 'UNLCHP':''"
+    [copyFunctionCode]=" !cash_advance_voucher_id ? 'CPYCHP' : ''"
+    [saveFunctionCode]=" !cash_advance_voucher_id ? 'SAVCHP' : ''"
+    [printFunctionCode]="!cash_advance_voucher_id ? 'PRNCHP':''"
+    [deleteFunctionCode]="!cash_advance_voucher_id ? 'DTLCHP' : ''"
+    [importFunctionCode]=" !cash_advance_voucher_id ? 'IMPCHP' : ''"
+    [exportFunctionCode]="!cash_advance_voucher_id ? 'EXPCHP' : ''"
+    (newAction)="newAction($event)"
+    (saveAction)="saveAction($event)"
+    (unlockAction)="unlockAction($event)">
+  </content-header>
+
+  <div class="container-xl">
+    <div class="card m-3">
+      <div class="card-body">
+        <h5 class="card-title">Summary</h5>
+        <table>
+          <tbody>
+          <tr>
+            <td class="pr-3">Tracking Number</td>
+            <td class="pr-3">
+              &nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData.data?.shipmentData?.shipmentTrackingNumber ?? 'N/A' }}
+            </td>
+          </tr>
+          <tr>
+            <td class="pr-3">MBL Number</td>
+            <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData?.data?.shipmentData?.mblNumber ?? 'N/A' }}</td>
+          </tr>
+          <tr>
+            <td class="pr-3">HBL Number</td>
+            <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData?.data?.shipmentData?.hblNumber ?? 'N/A' }}</td>
+          </tr>
+          <tr>
+            <td class="pr-3">Customer Name</td>
+            <td class="pr-3">
+              &nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData?.data?.shipmentData?.customer?.customerName ?? 'N/A' }}
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card m-3">
+      <form #f="ngForm">
+        <div class="card-header align-items-center d-flex">
+          <!-- <div class="card-title mb-0 flex-grow-1">
+              <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                  <i class="bi bi-list-check"></i>
+              </button>
+              <span>&nbsp;&nbsp;</span>
+          </div> -->
+
+          <div class="flex-shrink-0">
+            <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                (navChange)="navItemIndexChanged($event)"
+                class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+              <li [ngbNavItem]="1">
+                <a ngbNavLink>
+                                    <span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">Data</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead">
+
+                    <ng-template #rtAgent let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.agentCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.agentName ? ((r.agentCode ? ', ' : '') + r.agentName) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <ng-template #rtConsigneeLocation let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.locationTitle" [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <ng-template #rtUserAuth let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.contactPhone" [term]="t"></ngb-highlight>
+                      <ngb-highlight [result]="r.username ? ((r.contactPhone ? ', ' : '') + r.username) : null"
+                                     [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Advance Voucher</label>
+                      <!--                      CAV number Section-->
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label" for="cav_number">Cav Number</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 id="cav_number"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'cav_number'"
+                                 [disabled]="true"
+                                 [(ngModel)]="cav_number"
+                                 [placeholder]="'Auto Generated'"
+                          />
+                        </div>
+                      </div>
+                      <!--                      Advance Title Section-->
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label" for="advance_title">Advance Title
+                          ({{ maxBillNumberLength - (advance_title?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 id="advance_title"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'advance_title'"
+                                 [placeholder]="'Advance Title'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="advance_title"
+                                 [maxlength]="maxBillNumberLength"
+                                 [class.is-invalid]="submitted && f.form.controls['advance_title']?.errors"/>
+                          @if (advance_title && advance_title.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="advance_title=''">
+                              <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                        </div>
+                      </div>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label" for="advance_title">Advance Amount</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 id="amount"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'amount'"
+                                 [placeholder]="'0.00'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="amount"
+                                 [maxlength]="maxBillNumberLength"
+                                 [class.is-invalid]="submitted && f.form.controls['amount']?.errors"/>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </ng-template>
+              </li>
+              <li [ngbNavItem]="2">
+                <a ngbNavLink>
+                                    <span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">Clear Advance</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead">
+                    <ng-template #rtCheckPoint let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.checkPointCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.checkPointTitle ? ((r.checkPointCode ? ', ' : '') + r.checkPointTitle) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <ng-template #rtCompanySite let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.siteCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight [result]="r.siteTitle ? ((r.siteCode ? ', ' : '') + r.siteTitle) : null"
+                                     [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <ng-template #rtUserAuth let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.contactPhone" [term]="t"></ngb-highlight>
+                      <ngb-highlight [result]="r.username ? ((r.contactPhone ? ', ' : '') + r.username) : null"
+                                     [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Clear Advance Voucher</label>
+                      <div class="row">
+                        <one-grid
+                          [ngStyle]="{ 'height': 400 + 'px' }"
+                          [defaultColumnDef]="defaultColumnDef"
+                          [columnDefs]="columnDefs"
+                          [allowedEdit]="allowedEdit"
+                          [submitted]="submitted"
+                          [rowSelection]="'multiple'"
+                          [context]="context"
+                          [rowData]="rowData"
+                          [rowNumber]="true"
+                          [masterDetail]="true"
+                          [detailRowHeight]="detailRowHeight"
+                          [detailCellRendererParams]="detailCellRendererParams"
+                          [groupDefaultExpanded]="groupDefaultExpanded"
+                          (onRowOption)="onModalSelectionChanged($event)"
+                          (onRowAddNew)="onAddNewAction($event)"
+                          (onRowDelete)="onDeleteAction($event)"
+                          (expansionChanged)="onExpansionChanged($event)"
+                          (onGridReady)="onGridReady($event)">
+                        </one-grid>
+                      </div>
+                    </div>
+                  </div>
+                </ng-template>
+              </li>
+              <li [ngbNavItem]="3">
+                <a ngbNavLink>
+                                    <span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">Refund</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead">
+                    <ng-template #rtCheckPoint let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.checkPointCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.checkPointTitle ? ((r.checkPointCode ? ', ' : '') + r.checkPointTitle) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <ng-template #rtCompanySite let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.siteCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight [result]="r.siteTitle ? ((r.siteCode ? ', ' : '') + r.siteTitle) : null"
+                                     [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <ng-template #rtUserAuth let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.contactPhone" [term]="t"></ngb-highlight>
+                      <ngb-highlight [result]="r.username ? ((r.contactPhone ? ', ' : '') + r.username) : null"
+                                     [term]="t"></ngb-highlight>
+                    </ng-template>
+
+
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Clear Advance Voucher Refund</label>
+                      <div class="d-flex justify-content-end mb-2">
+                        <div class="col-6 col-md-3 text-start">
+                        </div>
+                        <div class="d-flex align-items-center text-end">
+                                                  <button type="button"
+                                                          [class]="'btn btn-primary btn-sm px-2 me-1'"
+                                                          (click)="addRefundAction()">
+                                                    <i class="bi bi-plus-lg"></i>
+                                                  </button>
+                        </div>
+
+                      </div>
+                      <one-grid
+                        [ngStyle]="{ height }"
+                        [defaultColumnDef]="defaultColumnDef"
+                        [columnDefs]="RefundColumnDefs"
+                        [context]="context"
+                        [rowData]="rowRefundData"
+                        (onGridReady)="onRefundGridReady($event)">
+                      </one-grid>
+
+                    </div>
+                  </div>
+                </ng-template>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-body">
+          <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card m-3" *ngIf="cash_advance_voucher_id">
+      <div class="card-header">
+        <div class="row">
+          <div class="col-6 col-md-9 d-flex align-items-center">
+            <h5 class="my-0">Operation</h5>
+          </div>
+        </div>
+      </div>
+<!--            <div class="card-body">-->
+<!--              <div class="row">-->
+<!--                <div class="col-sm-6 my-1">-->
+<!--                  <div class="col-sm-12 mb-3">-->
+<!--                    <table>-->
+<!--                      <tbody>-->
+<!--                      <tr>-->
+<!--                        <td class="pr-3">Created By</td>-->
+<!--                        <td class="pr-3">:&nbsp;{{ (customerApproachStatusFileManagerData?.createdBy) ? customerApproachStatusFileManagerData?.createdBy?.username : 'N/A' }}</td>-->
+<!--                      </tr>-->
+<!--                      <tr>-->
+<!--                        <td class="pr-3">Created Date</td>-->
+<!--                        <td class="pr-3">:&nbsp;{{ (customerApproachStatusFileManagerData?.createdAt) ? (customerApproachStatusFileManagerData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>-->
+<!--                      </tr>-->
+<!--                      <tr>-->
+<!--                        <td class="pr-3">Updated By</td>-->
+<!--                        <td class="pr-3">:&nbsp;{{ (customerApproachStatusFileManagerData?.updatedBy) ? customerApproachStatusFileManagerData?.updatedBy?.username : 'N/A' }}</td>-->
+<!--                      </tr>-->
+<!--                      <tr>-->
+<!--                        <td class="pr-3">Updated Date</td>-->
+<!--                        <td class="pr-3">:&nbsp;{{ (customerApproachStatusFileManagerData?.updatedAt) ? (customerApproachStatusFileManagerData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>-->
+<!--                      </tr>-->
+<!--                      </tbody>-->
+<!--                    </table>-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+    </div>
+  </div>
+</div>

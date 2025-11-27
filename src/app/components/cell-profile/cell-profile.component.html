@@ -1,0 +1,9 @@
+<div class="d-flex align-items-center " style="display: none;">
+  <div class="profile-cell ">
+    <img [src]="thumbnailUrl || './../assets/images/users/user-profile.png'" alt="Profile Image" class="profile-image" />
+    <div class="profile-info">
+      <div class="profile-name">{{ fullName?.length > 19 ? fullName.slice(0, 19) + '...' : fullName || 'Unknown' }}</div>
+      <div class="profile-position">{{ positionTitle?.length > 25 ? positionTitle.slice(0, 25) + '...' : positionTitle || 'No Position' }}</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,228 @@
+<div class="app-content">
+
+    <content-header
+        [functionStatus]="1"
+        [title]="'Province List'"
+        [newFunctionCode]="'NEWPRV'"
+        [unlockFunctionCode]="'UNLPRV'"
+        [copyFunctionCode]="'CPYPRV'"
+        [saveFunctionCode]="'SAVPRV'"
+        [printFunctionCode]="'PRNPRV'"
+        [deleteFunctionCode]="'DTLPRV'"
+        [importFunctionCode]="'IMPPRV'"
+        [exportFunctionCode]="'EXPPRV'"
+        (newAction)="newAction($event)">
+    </content-header>
+
+    <div class="card m-3 z-index-0">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-6 col-md-9 d-flex align-items-center">
+                    <button type="button" class="btn btn-primary btn-sm" (click)="openFilterContent(content)" [attr.aria-expanded]="!isCollapsed" aria-controls="collapseExample">
+                        <i class="bi bi-list-check"></i>
+                    </button>
+                </div>
+                <div class="col-6 col-md-3 app-search px-2 py-0">
+                    <div class="position-relative">
+                        <input type="text" class="form-control" [(ngModel)]="search" (keypress)="searchKeyPressed($event)" placeholder="{{ '_search' | translate }}...">
+                        <button type="button" class="btn btn-soft-link waves-effect" (click)="searchAction()">
+                            <i class="fas fa-search" style="color: #949494;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="row position-relative">
+                <ng-container *ngIf="!isMobileScreen">
+                    <div *ngTemplateOutlet="filterContent"></div>
+                </ng-container>
+
+                <ng-template #content let-offcanvas>
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title">Province Filter</h5>
+                        <button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss()"></button>
+                    </div>
+                    <div class="offcanvas-body pt-0">
+                        <ng-container *ngTemplateOutlet="filterContent"></ng-container>
+                    </div>
+                </ng-template>
+
+                <ng-template #filterContent>
+                    <div class="custom-ngb-collapse" [class.position-absolute]="!isMobileScreen">
+                        <div class="custom-dropdown-typeahead">
+                            <ng-template #rtCountry let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.countryShortCode" [term]="t"></ngb-highlight>
+                                <ngb-highlight [result]="r.countryTitle ? ((r.countryShortCode ? ', ' : '') + r.countryTitle) : null" [term]="t"></ngb-highlight>
+                            </ng-template>
+
+                            <div [ngStyle]="!isMobileScreen && { 'height': height, 'overflow': 'auto', 'margin-left': '12px' }">
+                                <div ngbAccordion #accordion="ngbAccordion">
+                                    <div class="custom-ngb-accorddion-item" ngbAccordionItem="generalPanel" [collapsed]="false">
+                                        <h2 ngbAccordionHeader>
+                                            <button ngbAccordionButton>General</button>
+                                        </h2>
+                                        <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                                            <div class="p-2" ngbAccordionBody>
+                                                <ng-template>
+                                                    <div class="my-1">
+                                                        <label class="form-label">Country</label>
+                                                        <div class="input-group">
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                                                <i class="bi bi-geo-alt"></i>
+                                                            </button>
+                                                            <input type="text"
+                                                                class="form-control form-control-sm pe-4"
+                                                                name="{{ 'country' }}"
+                                                                [ngModel]="country && country.countryTitle ? country.countryTitle : null"
+                                                                [ngbTypeahead]="typeaheadSetCountry"
+                                                                [resultTemplate]="rtCountry"
+                                                                (selectItem)="selectItemCountryChanged($event)"
+                                                                (focusout)="focusoutCountry()"
+                                                                placeholder = "Country"/>
+                                                            @if(country && country.countryId) {
+                                                                <span role="button" class="close-icon-typeahead badge" (click)="resetCountrySelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                            <button type="button"
+                                                                [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                                (click)="buttonSelectCountryClicked()">
+                                                                <i class="bi bi-three-dots-vertical"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="my-1">
+                                                        <label class="form-label">Province Code ({{ provinceCodes.length ?? 0 }})</label>
+                                                        <div class="form-control form-control-sm d-flex overflow-auto cs-scrollbar-none px-1">
+                                                            @if (provinceCodes && provinceCodes.length > 0) {
+                                                                <ul class="d-flex list-unstyled m-0 p-0">
+                                                                    @for (provinceCode of provinceCodes; track provinceCode) {
+                                                                        <li class="d-flex bg-light rounded px-1 me-1 cs-white-space-nowrap">
+                                                                            <a class="text-body" href="javascript:void(0);">{{provinceCode}}</a>
+                                                                            <span role="button" class="tab-close ps-1" (click)="removeProvinceCodeTag(provinceCode)">
+                                                                                <i class="bi bi-x"></i>
+                                                                            </span>
+                                                                        </li>
+                                                                    }
+                                                                </ul>
+                                                            }
+                                                            <input type="text"
+                                                                name="{{ 'provinceCode' }}"
+                                                                class="border-0 cs-input-tag-width"
+                                                                [disabled]="(notAllowEdit)"
+                                                                [(ngModel)]="provinceCode"
+                                                                (keydown)="addProvinceCodeTag($event)"
+                                                                (paste)="pasteProvinceCodeTag($event)"
+                                                                [placeholder]="provinceCodes.length > 0 ? '' : 'Province code'"/>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="my-1">
+                                                        <label class="form-label">Province Short Code ({{ provinceShortCodes.length ?? 0 }})</label>
+                                                        <div class="form-control form-control-sm d-flex overflow-auto cs-scrollbar-none px-1">
+                                                            @if (provinceShortCodes && provinceShortCodes.length > 0) {
+                                                                <ul class="d-flex list-unstyled m-0 p-0">
+                                                                    @for (provinceShortCode of provinceShortCodes; track provinceShortCode) {
+                                                                        <li class="d-flex bg-light rounded px-1 me-1 cs-white-space-nowrap">
+                                                                            <a class="text-body" href="javascript:void(0);">{{provinceShortCode}}</a>
+                                                                            <span role="button" class="tab-close ps-1" (click)="removeProvinceShortCodeTag(provinceShortCode)">
+                                                                                <i class="bi bi-x"></i>
+                                                                            </span>
+                                                                        </li>
+                                                                    }
+                                                                </ul>
+                                                            }
+                                                            <input type="text"
+                                                                name="{{ 'provinceShortCode' }}"
+                                                                class="border-0 cs-input-tag-width"
+                                                                [disabled]="(notAllowEdit)"
+                                                                [(ngModel)]="provinceShortCode"
+                                                                (keydown)="addProvinceShortCodeTag($event)"
+                                                                (paste)="pasteProvinceShortCodeTag($event)"
+                                                                [placeholder]="provinceShortCodes.length > 0 ? '' : 'Province short code'"/>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="my-1">
+                                                        <label class="form-label">Province Title</label>
+                                                        <input type="text"
+                                                            name="{{ 'provinceTitle' }}"
+                                                            class="form-control form-control-sm"
+                                                            placeholder="Province title"
+                                                            [disabled]="false"
+                                                            [(ngModel)]="provinceTitle">
+                                                    </div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="custom-ngb-accorddion-item" ngbAccordionItem="statusPanel" [collapsed]="true">
+                                        <h2 ngbAccordionHeader>
+                                            <button ngbAccordionButton>Status</button>
+                                        </h2>
+                                        <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                                            <div class="p-2" ngbAccordionBody>
+                                                <ng-template>
+                                                    <div class="my-1">
+                                                        <label class="form-label">Active Status</label>
+                                                        <div class="input-group">
+                                                            <select name="{{ 'active status' }}"
+                                                                class="form-select form-select-sm"
+                                                                [disabled]="false"
+                                                                [(ngModel)]="activeStatus"
+                                                                (ngModelChange)="onActiveStatusSelectionChanged($event)">
+                                                                <option *ngFor="let active of activeStatusOption" [value]="active.value">{{active.text}}</option>
+                                                            </select>
+                                                            <select class="form-select form-select-sm"
+                                                                name="{{ 'enable status' }}"
+                                                                [disabled]="false"
+                                                                [(ngModel)]="enableStatus"
+                                                                (ngModelChange)="onEnableStatusSelectionChanged($event)">
+                                                                <option *ngFor="let enable of enableStatusOption" [value]="enable.value">{{enable.text}}</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div [ngClass]="isMobileScreen ? 'w-100': 'accordion-filter-bg position-sticky bottom-0 z-index-10 w-100'">
+                                    <div class="btn-group w-100 mt-3">
+                                        <button type="button" class="btn btn-primary btn-sm" (click)="searchAction()"><i class="bi bi-search align-middle"></i>&nbsp;Search</button>
+                                        <button type="button" class="btn btn-primary btn-sm" (click)="resetAction()"><i class="bi bi-x align-middle"></i>&nbsp;Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+
+                <div [class.cs-content-filter-active]="!isCollapsed && !isMobileScreen" class="col cs-content-filter">
+                  <one-grid
+                    [ngStyle]="{ 'height': height }"
+                    [defaultColumnDef]="defaultColumnDef"
+                    [columnDefs]="columnDefs"
+                    [rowSelection]="'multiple'"
+                    [context]="context"
+                    [rowData]="rowData"
+                    [pagination]="true"
+                    [paginate]="paginate"
+                    (onRowGotoDetail)="rowActionSelected($event)"
+                    (goToFirst)="goToFirst($event)"
+                    (goToLast)="goToLast($event)"
+                    (goToPrevious)="goToPrevious($event)"
+                    (goToNext)="goToNext($event)"
+                    (pageSizeChange)="pageSizeChanged($event)"
+                    (onGridReady)="onGridReady($event)">
+                  </one-grid>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

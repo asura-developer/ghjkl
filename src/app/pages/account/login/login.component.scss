@@ -1,0 +1,34 @@
+// .login-container {
+//     background-image: url('/assets/images/industrial-port-container.jpg');
+//     background-size: cover;
+//     background-position: center;
+
+//     .card {
+//         box-shadow: 0 1rem 3rem rgba(77, 84, 124, 0.09);
+//     }
+// }
+
+.login-container {
+    position: relative;
+
+    .card {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 1;
+        opacity: 0.9;
+    }
+}
+
+.login-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/assets/images/industrial-port-container.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    z-index: 0;
+}

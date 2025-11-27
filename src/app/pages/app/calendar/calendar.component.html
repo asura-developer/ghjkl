@@ -1,0 +1,111 @@
+
+<div class="app-main-content">
+  <div class="content-header">
+    <h5 class="text-body ps-3 pt-3 pe-3 mb-0">{{ '_calendar' | translate }}</h5>
+    <hr class="mb-0">
+  </div>
+
+  <div class="row">
+    <div class="col-sm-12" >
+      <div class="card rounded-0">
+        <div class="card-body">
+          <div class="container-xl">
+            <full-calendar [options]="calendarOptions" [style.height]="height" ></full-calendar>
+          </div>
+        </div>
+      </div>
+
+
+      <ng-template #modalShow let-modal>
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-title">Add New Event</h5>
+          <button type="button" class="btn-close" (click)="closeEventModal()"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form (ngSubmit)="saveEvent()" [formGroup]="formData">
+            <div class="row">
+              <div class="col-12">
+                <div class="mb-2">
+                  <label class="control-label">Event Name</label>
+                  <input class="form-control form-control-sm" placeholder="Enter event name" type="text" name="title" formControlName="title" [ngClass]="{ 'is-invalid': submitted && form.title.errors }" />
+                  @if(submitted && form.title.errors){
+                  <div class="invalid-feedback">
+                    @if(form.title.errors.required){
+                    <span>This value is required.</span>
+                    }
+                  </div>}
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="mb-2">
+                  <label class="control-label">Category</label>
+                  <select class="form-control form-control-sm" name="category" formControlName="category" [ngClass]="{'is-invalid': submitted && form.category.errors}">
+                    @for (option of category; track $index) {
+                    <option value="{{ option.value }}">
+                      {{ option.name }}
+                    </option>
+                    }
+                  </select>
+                  @if(submitted && form.category.errors){
+                  <div class="invalid-feedback">
+                    @if(form.category.errors.required){
+                    <div>This value is required</div>}
+                  </div>}
+                </div>
+              </div>
+            </div>
+            <div class="text-end mt-2">
+              <button type="button" style="width: 100px;" class="btn btn-sm btn-secondary me-1" (click)="closeEventModal()">Close</button>
+              <button type="submit" style="width: 100px;" class="btn btn-sm btn-primary" id="btn-save-event">Save</button>
+            </div>
+          </form>
+        </div>
+      </ng-template>
+
+
+      <ng-template #editmodalShow let-modal>
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Event</h5>
+          <button type="button" class="btn-close" aria-hidden="true" (click)="modal.dismiss('Cross click')"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form [formGroup]="formEditData" (ngSubmit)="editEventSave()">
+            <input type="hidden" name="eventid" id="eventid">
+            <div class="row">
+              <div class="col-12">
+                <div class="mb-2">
+                  <label class="control-label">Event name</label>
+                  <input class="form-control form-control-sm" placeholder="Insert Event Name" type="text" name="editTitle" formControlName="editTitle" />
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-12">
+                <div class="mb-2">
+                  <label class="control-label">Event category</label>
+                  <select class="form-control form-control-sm" name="ecategory" formControlName="editCategory" required>
+                    @for (option of category; track $index) {
+                    <option value="{{ option.value }}">
+                      {{ option.name }}
+                    </option>
+                    }
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-2">
+              <div class="col-3">
+                <button type="button" style="width: 80px;" class="btn btn-sm btn-danger delete-event ms-1" (click)="confirm()">Delete</button>
+              </div>
+              <div class="col-9 d-flex justify-content-end text-end">
+                <button type="button" style="width: 80px;" class="btn btn-sm btn-secondary" (click)="modal.dismiss('Close')">Close</button>
+                <button type="submit" style="width: 80px;" class="btn btn-sm btn-primary ms-1">Save</button>
+                <button type="submit" style="width: 80px;" class="btn btn-sm btn-primary ms-1" id="edit-event-btn">Update</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

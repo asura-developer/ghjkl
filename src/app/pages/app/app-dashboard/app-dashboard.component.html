@@ -1,0 +1,22 @@
+<div class="app-main-content">
+    <div class="content-header">
+        <h5 class="text-body ps-3 pt-3 pe-3 mb-0">Dashboard</h5>
+        <hr class="mb-0">
+    </div>
+    <div class="row mx-2">
+        <div class="col-sm-12 col-md-6 my-3">
+            <div class="card" [style.height]="height">
+                <div class="card-body">
+                    <app-stacked-line-chart></app-stacked-line-chart>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-6 my-3">
+            <div class="card" [style.height]="height">
+                <div class="card-body">
+                    <app-bar-label-rotation-chart></app-bar-label-rotation-chart>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

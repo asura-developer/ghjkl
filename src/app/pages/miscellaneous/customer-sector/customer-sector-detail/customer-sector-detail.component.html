@@ -1,0 +1,173 @@
+<div class="app-content">
+
+  <content-header
+      [functionStatus]="2"
+      [operationStatus]="operationStatus"
+      [id]="customerSectorId ?? null"
+      [saved]="saved"
+      [title]="'Customer Sector Detail'"
+      [newFunctionCode]="'NEWCSE'"
+      [unlockFunctionCode]="'UNLCSE'"
+      [copyFunctionCode]="'CPYCSE'"
+      [saveFunctionCode]="'SAVCSE'"
+      [printFunctionCode]="'PRNCSE'"
+      [deleteFunctionCode]="'DTLCSE'"
+      [importFunctionCode]="'IMPCSE'"
+      [exportFunctionCode]="'EXPCSE'"
+      (newAction)="newAction($event)"
+      (saveAction)="saveAction($event)"
+      (unlockAction)="unlockAction($event)">
+  </content-header>
+
+  <div class="container-xl">
+      <div class="card m-3">
+          <form #f="ngForm">
+              <div class="card-header align-items-center d-flex">
+                  <div class="flex-shrink-0">
+                      <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                          (navChange)="navItemIndexChanged($event)"
+                          class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+                          <li [ngbNavItem]="1">
+                              <a ngbNavLink><span class="d-block d-sm-none">
+                                      <i class="fas fa-home"></i></span>
+                                  <span class="d-none d-sm-block">Data</span>
+                              </a>
+                              <ng-template ngbNavContent>
+                                  <div class="row">
+                                      <label class="form-label h6 text-primary my-2">General Information</label>
+                                      <div class="col-sm-6 col-md-3 my-1">
+                                          <label class="form-label">Customer Sector Code <span class="text-danger">*</span> ({{ maxCodeLength - (customerSectorCode?.length ?? 0) }})</label>
+                                          <div class="position-relative">
+                                              <input type="text"
+                                                  appInputValidator
+                                                  [validationType]="'code'"
+                                                  [name]="'customerSectorCode'"
+                                                  [class]="'form-control form-control-sm pe-4'"
+                                                  [disabled]="!(notAllowEdit)"
+                                                  [(ngModel)]="customerSectorCode"
+                                                  [placeholder]="'Customer sector code'"
+                                                  [class.is-invalid]="submitted && f.form.controls['customerSectorCode']?.errors" required/>
+                                              @if(customerSectorCode && customerSectorCode.length > 0 && notAllowEdit) {
+                                                  <span role="button" class="close-icon-input-text badge" (click)="customerSectorCode=''">
+                                                      <i class="bi bi-x-lg"></i>
+                                                  </span>
+                                              }
+                                          </div>
+                                      </div>
+
+                                      <div class="col-sm-6 col-md-3 my-1">
+                                          <label class="form-label">Customer Sector Title <span class="text-danger">*</span>  ({{ maxTitleLength - (customerSectorTitle?.length ?? 0)}})</label>
+                                          <div class="input-group">
+                                              <input type="text"
+                                                  [name]="'customerSectorTitle'"
+                                                  [class]="'form-control form-control-sm pe-4'"
+                                                  [disabled]="!(allowedEdit)"
+                                                  [(ngModel)]="customerSectorTitle"
+                                                  [placeholder]="'Customer sector title'"
+                                                  [maxlength]="maxTitleLength"
+                                                  [class.is-invalid]="submitted && f.form.controls['customerSectorTitle']?.errors" required/>
+                                              @if(customerSectorTitle && customerSectorTitle.length > 0 && allowedEdit) {
+                                                  <span role="button" class="close-icon-typeahead badge" (click)="customerSectorTitle=''">
+                                                      <i class="bi bi-x-lg"></i>
+                                                  </span>
+                                              }
+                                              <button type="button"
+                                                  [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                  [disabled]="!(allowedEdit && customerSectorId)"
+                                                  (click)="addTitleLanguageAction()"><i class="bi bi-translate"></i>
+                                              </button>
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <hr>
+                                  <div class="row">
+                                      <label class="form-label h6 text-primary my-2">Status</label>
+                                      <div class="col-sm-6 col-md-3 my-1">
+                                          <div>
+                                              <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                                              <input type="datetime-local" class="form-control form-control-sm"
+                                                  [disabled]="!(allowedEdit)" name="active at"
+                                                  [(ngModel)]="activeAt"
+                                                  required
+                                                  [class.is-invalid]="submitted && f.form.controls['active at']?.errors">
+                                          </div>
+                                      </div>
+
+                                      <div class="col-sm-6 col-md-3 my-1">
+                                          <div>
+                                              <label class="form-label">Expired Date</label>
+                                              <input type="datetime-local"
+                                                  class="form-control form-control-sm"
+                                                  [disabled]="!(allowedEdit)"
+                                                  name="expire at"
+                                                  [(ngModel)]="expireAt">
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <br>
+                                  <div class="row">
+                                      <div class="col-sm-6 col-md-3 my-1">
+                                          <label class="form-label">Customer Sector Status</label>
+                                          <div class="form-check">
+                                              <input id="enableStatus"
+                                                  type="checkbox"
+                                                  class="form-check-input"
+                                                  [disabled]="!(allowedEdit)"
+                                                  name="enable status"
+                                                  [(ngModel)]="enableStatus">
+                                              <label for="enableStatus" class="form-label">{{ enableStatus ? 'Enabled' : 'Disabled' }}</label>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </ng-template>
+                          </li>
+                      </ul>
+                  </div>
+              </div>
+              <div class="card-body">
+                  <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+              </div>
+          </form>
+      </div>
+
+      <div class="card m-3" *ngIf="customerSectorId">
+          <div class="card-header">
+              <div class="row">
+                  <div class="col-6 col-md-9 d-flex align-items-center">
+                      <h5 class="my-0">Operation</h5>
+                  </div>
+              </div>
+          </div>
+          <div class="card-body">
+              <div class="row">
+                  <div class="col-sm-6 my-1">
+                      <div class="col-sm-12 mb-3">
+                          <table>
+                              <tbody>
+                                  <tr>
+                                      <td class="pr-3">Created By</td>
+                                      <td class="pr-3">:&nbsp;{{ (customerSectorData?.createdBy) ? customerSectorData?.createdBy?.username : 'N/A' }}</td>
+                                  </tr>
+                                  <tr>
+                                      <td class="pr-3">Created Date</td>
+                                      <td class="pr-3">:&nbsp;{{ (customerSectorData?.createdAt) ? (customerSectorData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                  </tr>
+                                  <tr>
+                                      <td class="pr-3">Updated By</td>
+                                      <td class="pr-3">:&nbsp;{{ (customerSectorData?.updatedBy) ? customerSectorData?.updatedBy?.username : 'N/A' }}</td>
+                                  </tr>
+                                  <tr>
+                                      <td class="pr-3">Updated Date</td>
+                                      <td class="pr-3">:&nbsp;{{ (customerSectorData?.updatedAt) ? (customerSectorData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                  </tr>
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>

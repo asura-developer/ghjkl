@@ -1,0 +1,12 @@
+<div class="d-flex align-items-center">
+    <div class="input-group input-group-sm nested-field">
+        <label class="form-label">{{ '' }}</label>
+        <input type="datetime-local"
+            [class]="'form-control form-control-sm'"
+            [disabled]="!(params.data?.allowedEdit && params.data.selected === 1)"
+            [name]="!(suffix?.length > 0) ? 'cell' + params.colDef.field + '' + params.rowIndex : 'cell' + params.colDef.field + '' + params.rowIndex + '' + params.suffix"
+            [(ngModel)]="value"
+            (ngModelChange)="invokeDateTimeChanged($event)"
+            [class.is-invalid]="params.data?.submitted && (params.data.allowedEdit && params.data.selected === 1) && params.data.f.form.controls[!(suffix.length > 0) ? ('cell' + params.colDef.field + '' + params.rowIndex) : ('cell' + params.colDef.field + '' + params.rowIndex + '' + suffix)]?.errors">
+    </div>
+</div>

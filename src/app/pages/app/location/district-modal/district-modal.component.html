@@ -1,0 +1,47 @@
+<div class="p-3">
+    <div class="modal-header justify-content-center">
+        <h5 class="modal-title mt-0">District</h5>
+        <button type="button" class="btn btn-close btn-outline-secondary" (click)="modal.close('close from x button')"></button>
+    </div>
+    <div class="card my-3">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-6 col-md-9 d-flex align-items-center">
+                    <button type="button"
+                        class="btn btn-primary btn-sm"
+                        [disabled]="!(multipleSelected && rowDataSelected && rowDataSelected.length > 0)"
+                        (click)="rowsActionSelected()"
+                        aria-controls="collapseExample">
+                        <i class="bi bi-list-check"></i>
+                    </button>
+                </div>
+                <div class="col-6 col-md-3 app-search px-2 py-0">
+                    <div class="position-relative">
+                        <input type="text"
+                            class="form-control"
+                            [(ngModel)]="search"
+                            (keypress)="searchKeyPressed($event)"
+                            placeholder="Search...">
+                        <button type="button"
+                            class="btn btn-soft-link waves-effect"
+                            (click)="searchAction()">
+                            <i class="fas fa-search" style="color: #949494;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+          <one-grid
+            [ngStyle]="{ height }"
+            [defaultColumnDef]="defaultColumnDef"
+            [columnDefs]="multipleSelected ? multipleSelectColumnDefs : columnDefs"
+            [rowSelection]="multipleSelected ? 'multiple' : 'single'"
+            [context]="context"
+            [rowData]="rowData"
+            (onRowGotoDetail)="rowActionSelected($event)"
+            (onGridReady)="onGridReady($event)">
+          </one-grid>
+        </div>
+    </div>
+</div>

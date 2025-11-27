@@ -1,0 +1,92 @@
+@if (params.status === 1) {
+  <div class="d-flex align-items-center h-100 nested-field">
+    <label class="form-label"></label>
+    <div class="input-group rounded-0">
+      <!-- Start Input -->
+      <input
+        [type]="params.type ?? 'text'"
+        class="form-control form-control-sm rounded-0 text-end"
+        appInputValidator
+        [validationType]="params.type === 'number' ? 'number' : 'title'"
+        [placeholder]="params.placeholderStart ?? 'Start'"
+        [disabled]="!(params.data.allowedEdit && params.data.selected === 1)"
+        [name]="'cell' + params.colDef.field + params.data.referenceId"
+        [(ngModel)]="value.start"
+        (ngModelChange)="invokeInputValueChanged($event, 'start')"
+        [class.is-invalid]="params.data.submitted && params.data.allowedEdit && params.data.f.form.controls['cell' + params.colDef.field + params.data.referenceId]?.errors"
+      />
+      <!-- Middle Input -->
+      <input
+        [type]="params.type ?? 'text'"
+        class="form-control form-control-sm rounded-0 border text-end"
+        appInputValidator
+        [validationType]="params.type === 'number' ? 'number' : 'title'"
+        [placeholder]="params.placeholderMiddle ?? 'middle'"
+        [disabled]="!(params.data.allowedEdit && params.data.selected === 1)"
+        [name]="'cell' + params.colDef.field + params.data.referenceId"
+        [(ngModel)]="value.middle"
+        (ngModelChange)="invokeInputValueChanged($event, 'middle')"
+        [class.is-invalid]="params.data.submitted && params.data.allowedEdit && params.data.f.form.controls['cell' + params.colDef.field + params.data.referenceId]?.errors"
+      />
+      <!-- End Input -->
+      <input
+        [type]="params.type ?? 'text'"
+        class="form-control form-control-sm rounded-0 text-end"
+        appInputValidator
+        [validationType]="params.type === 'number' ? 'number' : 'title'"
+        [placeholder]="params.placeholderEnd ?? 'End'"
+        [disabled]="!(params.data.allowedEdit && params.data.selected === 1)"
+        [name]="'cell' + params.colDef.field + params.data.referenceId"
+        [(ngModel)]="value.end"
+        (ngModelChange)="invokeInputValueChanged($event, 'end')"
+        [class.is-invalid]="params.data.submitted && params.data.allowedEdit && params.data.f.form.controls['cell' + params.colDef.field + params.data.referenceId]?.errors"
+      />
+    </div>
+  </div>
+} @else {
+  <div class="d-flex align-items-center h-100 nested-field">
+    <label class="form-label"></label>
+    <div class="input-group rounded-0">
+      <!-- Start Input -->
+      <input [type]="'text'" class="form-control form-control-sm rounded-0"
+             appInputValidator
+             [validationType]="params.type === 'number' ? 'number' : 'title'"
+             [placeholder]="params.placeholderStart ?? 'Start'"
+             [disabled]="!(params.data.allowedEdit && params.data.selected === 1)"
+             name="{{ 'cell' + params.colDef.field + '' + params.data.referenceId }}"
+             [(ngModel)]="value.start"
+             (ngModelChange)="invokeInputValueChanged($event, 'start')"
+             [class.is-invalid]="params.data.submitted && params.data.allowedEdit && params.data.f.form.controls['cell' + params.colDef.field + '' + params.data.referenceId]?.errors"
+      />
+
+      <!-- End Input -->
+      <input [type]="'text'" class="form-control form-control-sm rounded-0"
+               appInputValidator
+               [validationType]="params.type === 'number' ? 'number' : 'title'"
+             [placeholder]="params.placeholderEnd ?? 'End'"
+             [disabled]="!(params.data.allowedEdit && params.data.selected === 1)"
+             name="{{ 'cell' + params.colDef.field + '' + params.data.referenceId }}"
+             [(ngModel)]="value.end"
+             (ngModelChange)="invokeInputValueChanged($event, 'end')"
+             [class.is-invalid]="params.data.submitted && params.data.allowedEdit && params.data.f.form.controls['cell' + params.colDef.field + '' + params.data.referenceId]?.errors"
+      />
+
+      <button type="button" *ngIf="value.unit && params.currency_status !== 1"
+              [class]="'btn btn-primary btn-sm waves-effect waves-light px-1 rounded-0'"
+              [disabled]="true"
+      >
+        {{ value.unit }}
+      </button>
+
+      <button type="button" *ngIf="params.currency_status == 1"
+              [class]="'btn btn-primary btn-sm waves-effect waves-light px-1 rounded-0'"
+              [disabled]="!(params.data.allowedEdit && params.data.selected === 1)"
+              (click)="buttonSelectCurrencyClicked()"
+      >
+        {{ params.data.currency?.currencyCode }}
+      </button>
+
+    </div>
+
+  </div>
+}

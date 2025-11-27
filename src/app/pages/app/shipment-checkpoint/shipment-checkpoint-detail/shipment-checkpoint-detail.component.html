@@ -1,0 +1,343 @@
+<div class="app-content">
+  <content-header
+    [functionStatus]="2"
+    [operationStatus]="operationStatus"
+    [id]="shipmentCheckPointId ?? null"
+    [saved]="saved"
+    [title]="'Shipment Checkpoint Detail'"
+    [newFunctionCode]="!shipmentCheckPointId ?'NEWCHP' : ''"
+    [unlockFunctionCode]="!shipmentCheckPointId ? 'UNLCHP':''"
+    [copyFunctionCode]=" !shipmentCheckPointId ? 'CPYCHP' : ''"
+    [saveFunctionCode]=" !shipmentCheckPointId ? 'SAVCHP' : ''"
+    [printFunctionCode]="!shipmentCheckPointId ? 'PRNCHP':''"
+    [deleteFunctionCode]="!shipmentCheckPointId ? 'DTLCHP' : ''"
+    [importFunctionCode]=" !shipmentCheckPointId ? 'IMPCHP' : ''"
+    [exportFunctionCode]="!shipmentCheckPointId ? 'EXPCHP' : ''"
+    (newAction)="newAction($event)"
+    (saveAction)="saveAction($event)"
+    (unlockAction)="unlockAction($event)">
+  </content-header>
+
+  <div class="container-xl">
+    <div class="card m-3">
+      <div class="card-body">
+        <h5 class="card-title">Summary</h5>
+        <table>
+          <tbody>
+          <tr>
+            <td class="pr-3">Tracking Number</td>
+            <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData.data?.shipmentData?.shipmentTrackingNumber ?? 'N/A' }}</td>
+          </tr>
+          <tr>
+            <td class="pr-3">MBL Number</td>
+            <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData?.data?.shipmentData?.mblNumber ?? 'N/A' }}</td>
+          </tr>
+          <tr>
+            <td class="pr-3">HBL Number</td>
+            <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData?.data?.shipmentData?.hblNumber ?? 'N/A' }}</td>
+          </tr>
+          <tr>
+            <td class="pr-3">Customer Name</td>
+            <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData?.data?.shipmentData?.customer?.customerName ?? 'N/A' }}
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card m-3">
+      <form #f="ngForm">
+        <div class="card-header align-items-center d-flex">
+          <!-- <div class="card-title mb-0 flex-grow-1">
+              <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                  <i class="bi bi-list-check"></i>
+              </button>
+              <span>&nbsp;&nbsp;</span>
+          </div> -->
+
+          <div class="flex-shrink-0">
+            <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                (navChange)="navItemIndexChanged($event)"
+                class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+              <li [ngbNavItem]="1">
+                <a ngbNavLink>
+                                    <span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">Data</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead">
+                    <ng-template #rtCheckPoint let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.checkPointCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.checkPointTitle ? ((r.checkPointCode ? ', ' : '') + r.checkPointTitle) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <ng-template #rtCompanySite let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.siteCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight [result]="r.siteTitle ? ((r.siteCode ? ', ' : '') + r.siteTitle) : null"
+                                     [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <ng-template #rtUserAuth let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.contactPhone" [term]="t"></ngb-highlight>
+                      <ngb-highlight [result]="r.username ? ((r.contactPhone ? ', ' : '') + r.username) : null"
+                                     [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Cargo Check Point</label>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Check Point <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                          <!--                          <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">-->
+                          <!--                            <i class="bi bi-person"></i>-->
+                          <!--                          </button>-->
+                          <input type="text" [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'checkPoint'"
+                                 [ngModel]="checkPoint && checkPoint.checkPointTitle ? checkPoint.checkPointTitle : null"
+                                 [ngbTypeahead]="typeaheadSetCheckPoint"
+                                 [resultTemplate]="rtCheckPoint"
+                                 [readOnly]="false"
+                                 [editable]="!(allowedEdit)"
+                                 [disabled]="!(allowedEdit)"
+                                 (selectItem)="selectItemCheckPointChanged($event)"
+                                 (focusout)="focusoutCheckPoint()"
+                                 [placeholder]="'Check Point'"
+                                 [class.is-invalid]="submitted && f.form.controls['checkPoint']?.errors" required/>
+                          @if (checkPoint && checkPoint.checkPointId && allowedEdit) {
+                            <span role="button" class="close-icon-typeahead badge"
+                                  (click)="resetCompanyCustomerSelection()">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                          }
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                  [disabled]="!(allowedEdit)"
+                                  (click)="buttonSelectCheckPointClicked()"
+                                  [tabIndex]="'-1'">
+                            <i class="bi bi-three-dots-vertical"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Check Point By <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                          <button type="button" class="btn btn-primary btn-sm px-2" [tabIndex]="'-1'"
+                                  (click)="autoCompleteContactPersonAndContactPhoneByUserAuth()"
+                          >
+                            <i class="bi bi-person"></i>
+                          </button>
+                          <input type="text" [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'useAuth'"
+                                 [ngModel]="userAuth && userAuth.username ? userAuth.username : null"
+                                 [ngbTypeahead]="typeaheadSetUserAuth"
+                                 [resultTemplate]="rtUserAuth"
+                                 [readOnly]="false"
+                                 [editable]="!(allowedEdit)"
+                                 [disabled]="true"
+                                 (selectItem)="selectItemUserAuthChanged($event)"
+                                 (focusout)="focusoutUserAuth()"
+                                 [placeholder]="'Check Point'"
+
+                                 [class.is-invalid]="submitted && f.form.controls['useAuth']?.errors" required/>
+                          <!--                          @if (userAuth && userAuth.userAuthId && allowedEdit) {-->
+                          <!--                            <span role="button" class="close-icon-typeahead badge"-->
+                          <!--                                  (click)="resetUserAuthSelection()">-->
+                          <!--                                                                <i class="bi bi-x-lg"></i>-->
+                          <!--                                                            </span>-->
+                          <!--                          }-->
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                  [disabled]="true"
+                                  (click)="buttonSelectUserAuthClicked()"
+                                  [tabIndex]="'-1'">
+                            <i class="bi bi-three-dots-vertical"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Contact Person <span class="text-danger">*</span></label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'contactPerson'"
+                                 [placeholder]="'Contact Person'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="contactPerson"
+                                 [maxlength]="maxPhoneLength"
+                                 [class.is-invalid]="submitted && f.form.controls['contactPerson']?.errors" required/>
+                          @if (contactPerson && contactPerson.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="contactPerson=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                        </div>
+                      </div>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Contact Phone <span class="text-danger">*</span></label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'contactPhone'"
+                                 [placeholder]="'Contact Phone'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="contactPhone"
+                                 [maxlength]="maxPhoneLength"
+                                 [class.is-invalid]="submitted && f.form.controls['contactPhone']?.errors" required/>
+                          @if (contactPhone && contactPhone.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="contactPhone=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                        </div>
+                      </div>
+
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Site@if (siteChecked) {
+                          <span class="text-danger">*</span>
+                        }</label>
+                        <div class="input-group">
+                          <div class="input-group-text px-2 pt-0 pb-1">
+                            <input
+                              type="checkbox"
+                              name="siteCheckBox"
+                              [disabled]="!allowedEdit"
+                              [(ngModel)]="siteChecked"
+                              (ngModelChange)="onSiteCheckBoxChanged($event)"
+                              class="form-check-input mt-1"
+                            />
+                          </div>
+                          <button type="button" class="btn btn-primary btn-sm px-2" [tabIndex]="'-1'"
+                                  (click)="autoCompleteContactPersonAndContactPhone()">
+                            <i class="bi bi-person"></i>
+                          </button>
+                          <input type="text" [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'site'"
+                                 [ngModel]="site && site.siteTitle ? site.siteTitle : null"
+                                 [ngbTypeahead]="typeaheadSetSite"
+                                 [resultTemplate]="rtCompanySite"
+                                 [readOnly]="false"
+                                 [editable]="!(allowedEdit)"
+                                 [disabled]="!(allowedEdit)"
+                                 (selectItem)="selectItemSiteChanged($event)"
+                                 (focusout)="focusoutSite()"
+                                 [placeholder]="'Site'"
+                                 [required]="siteChecked"
+                                 [class.is-invalid]="submitted && f.form.controls['site']?.errors"
+                          />
+                          @if (site && site.siteId && allowedEdit) {
+                            <span role="button" class="close-icon-typeahead badge"
+                                  (click)="resetSiteSelection()">
+                                    <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                  [disabled]="!(allowedEdit)"
+                                  (click)="buttonSelectSiteClicked()"
+                                  [tabIndex]="'-1'">
+                            <i class="bi bi-three-dots-vertical"></i>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Remark</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'remark'"
+                                 [placeholder]="'Remark'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="remark"
+                                 [maxlength]="maxDescriptionLength"
+                                 [class.is-invalid]="submitted && f.form.controls['remark']?.errors"/>
+                          @if (remark && remark.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="remark=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                        </div>
+                      </div>
+
+                      @if (hasSystemAuthority('CMDCHP')) {
+                        <div
+                          class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">Operation Type</label>
+                          <select
+                            class="form-select form-select-sm"
+                            [(ngModel)]="operationType"
+                            [disabled]="!allowedEdit"
+                            name="operationType"
+                            (change)="onOperationTypeChange($event)">
+                            <option value="currentDateTime">Current Date Time</option>
+                            <option value="customize">Customize</option>
+                          </select>
+                        </div>
+                      }
+                      <div class="col-sm-6 col-md-3 my-1" *ngIf="operationType === 'customize'">
+                        <label class="form-label">Check Point Date</label>
+                        <input type="datetime-local"
+                               [name]="'checkPointDate'"
+                               [class]="'form-control form-control-sm'"
+                               [disabled]="!(allowedEdit)"
+                               [(ngModel)]="checkPointDate"
+                               [class.is-invalid]="submitted && f.form.controls['checkPointDate']?.errors" required/>
+                      </div>
+
+                    </div>
+                  </div>
+                </ng-template>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-body">
+          <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card m-3" *ngIf="shipmentCheckPointId">
+      <div class="card-header">
+        <div class="row">
+          <div class="col-6 col-md-9 d-flex align-items-center">
+            <h5 class="my-0">Operation</h5>
+          </div>
+        </div>
+      </div>
+      <!--      <div class="card-body">-->
+      <!--        <div class="row">-->
+      <!--          <div class="col-sm-6 my-1">-->
+      <!--            <div class="col-sm-12 mb-3">-->
+      <!--              <table>-->
+      <!--                <tbody>-->
+      <!--                <tr>-->
+      <!--                  <td class="pr-3">Created By</td>-->
+      <!--                  <td class="pr-3">:&nbsp;{{ (customerApproachStatusFileManagerData?.createdBy) ? customerApproachStatusFileManagerData?.createdBy?.username : 'N/A' }}</td>-->
+      <!--                </tr>-->
+      <!--                <tr>-->
+      <!--                  <td class="pr-3">Created Date</td>-->
+      <!--                  <td class="pr-3">:&nbsp;{{ (customerApproachStatusFileManagerData?.createdAt) ? (customerApproachStatusFileManagerData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>-->
+      <!--                </tr>-->
+      <!--                <tr>-->
+      <!--                  <td class="pr-3">Updated By</td>-->
+      <!--                  <td class="pr-3">:&nbsp;{{ (customerApproachStatusFileManagerData?.updatedBy) ? customerApproachStatusFileManagerData?.updatedBy?.username : 'N/A' }}</td>-->
+      <!--                </tr>-->
+      <!--                <tr>-->
+      <!--                  <td class="pr-3">Updated Date</td>-->
+      <!--                  <td class="pr-3">:&nbsp;{{ (customerApproachStatusFileManagerData?.updatedAt) ? (customerApproachStatusFileManagerData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>-->
+      <!--                </tr>-->
+      <!--                </tbody>-->
+      <!--              </table>-->
+      <!--            </div>-->
+      <!--          </div>-->
+      <!--        </div>-->
+      <!--      </div>-->
+    </div>
+  </div>
+</div>

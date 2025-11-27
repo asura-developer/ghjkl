@@ -1,0 +1,310 @@
+<div class="app-content">
+
+  <content-header [functionStatus]="2"
+                  [operationStatus]="operationStatus"
+                  [id]="salesTeamId ?? null"
+                  [saved]="saved"
+                  [title]="'Sales Team Detail'"
+                  [newFunctionCode]=" 'NEWSLT'"
+                  [unlockFunctionCode]="'UNLSLT'"
+                  [copyFunctionCode]="'CPYSLT'"
+                  [saveFunctionCode]="'SAVSLT'"
+                  [printFunctionCode]="'PRNSLT'"
+                  [deleteFunctionCode]="'DTLSLT'"
+                  [importFunctionCode]="'IMPSLT'"
+                  [exportFunctionCode]="'EXPSLT'"
+                  (newAction)="newAction($event)"
+                  (saveAction)="saveAction($event)"
+                  (unlockAction)="unlockAction($event)">
+  </content-header>
+
+  <div class="container-xl">
+    <div class="card m-3">
+      <form #f="ngForm">
+        <div class="card-header align-items-center d-flex">
+          <!-- <div class="card-title mb-0 flex-grow-1">
+            <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+              <i class="bi bi-list-check"></i>
+            </button>
+            <span>&nbsp;&nbsp;</span>
+          </div> -->
+
+          <div class="flex-shrink-0">
+            <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                (navChange)="navItemIndexChanged($event)"
+                class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+              <li [ngbNavItem]="1">
+                <a ngbNavLink><span class="d-block d-sm-none">
+                    <i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">Data</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead">
+
+                    <ng-template #rtSalesGroup let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.salesGroupCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.salesGroupTitle ? ((r.salesGroupCode ? ', ' : '') + r.salesGroupTitle) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">General Information</label>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Sales Group <span class="text-danger">*</span></label>
+
+                        <div class="input-group">
+                          <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                            @if (salesGroupTypeaheadSearching) {
+                              <i class="bx bx-loader bx-spin font-size-12 align-middle"></i>
+                            } @else {
+                              <i class="bi bi-diagram-3"></i>
+                            }
+                          </button>
+                          <input type="text"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'salesGroup'"
+                                 [ngModel]="salesGroup && salesGroup.salesGroupTitle ? salesGroup.salesGroupTitle : null"
+                                 [ngbTypeahead]="typeaheadSetSalesGroup"
+                                 [resultTemplate]="rtSalesGroup"
+                                 [readOnly]="false"
+                                 [editable]="true"
+                                 [disabled]="!(allowedEdit)"
+                                 (selectItem)="selectItemSalesGroupChanged($event)"
+                                 (focusout)="focusoutSalesGroup()"
+                                 [placeholder]="'Sales Group'"
+                                 [class.is-invalid]="submitted && f.form.controls['salesGroup']?.errors" required/>
+                          @if (salesGroup && salesGroup.salesGroupId && allowedEdit) {
+                            <span role="button" class="close-icon-typeahead badge" (click)="resetSalesGroupSelection()">
+                                  <i class="bi bi-x-lg"></i>
+                              </span>
+                          }
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                  [disabled]="!(allowedEdit)"
+                                  (click)="buttonSelectSalesGroupClicked()"
+                                  [tabIndex]="'-1'">
+                            <i class="bi bi-three-dots-vertical"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label" for="form-label">Sales Team Code<span class="text-danger">*</span>
+                          ({{ maxCodeLength - (salesTeamCode?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 appInputValidator
+                                 [validationType]="'code'"
+                                 [name]="'salesTeamCode'"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [disabled]="!(notAllowEdit)"
+                                 [(ngModel)]="salesTeamCode"
+                                 [placeholder]="'Sales Team Code'"
+                                 [class.is-invalid]="submitted && f.form.controls['salesTeamCode']?.errors" required/>
+                          @if (salesTeamCode && salesTeamCode.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="salesTeamCode=''">
+                                <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                        </div>
+                      </div>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Sales Team Title <span class="text-danger">*</span>
+                          ({{ maxTitleLength - (salesTeamTitle?.length ?? 0) }})</label>
+                        <div class="input-group">
+                          <input type="text"
+                                 [name]="'salesTeamTitle'"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="salesTeamTitle"
+                                 [placeholder]="'Sales Team Title'"
+                                 [maxlength]="maxTitleLength"
+                                 [class.is-invalid]="submitted && f.form.controls['salesTeamTitle']?.errors" required/>
+                          @if (salesTeamTitle && salesTeamTitle.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-typeahead badge" (click)="salesTeamTitle=''">
+                                <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                  [disabled]="!(allowedEdit && salesTeamId)"
+                                  (click)="addTitleLanguageSalesTeamTitleAction()"><i class="bi bi-translate"></i>
+                          </button>
+                        </div>
+                      </div>
+
+                    </div>
+
+                    <hr>
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Status</label>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                        <input type="datetime-local" class="form-control form-control-sm"
+                               [disabled]="!(allowedEdit)" name="active at"
+                               [(ngModel)]="activeAt"
+                               [class.is-invalid]="submitted && f.form.controls['active at']?.errors" required/>
+                      </div>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Expired Date</label>
+                        <input type="datetime-local"
+                               [class]="'form-control form-control-sm'"
+                               [disabled]="!(allowedEdit)"
+                               [name]="'expireAt'"
+                               [(ngModel)]="expireAt">
+                      </div>
+                    </div>
+
+                    <br>
+                    <div class="row">
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Sales Team Status</label>
+                        <div class="form-check mb-3">
+                          <input id="enableSalesTeamStatus"
+                                 type="checkbox"
+                                 class="form-check-input"
+                                 [disabled]="!(allowedEdit)"
+                                 [name]="'enableSalesTeamStatus'"
+                                 [(ngModel)]="enableStatus">
+                          <label for="enableSalesTeamStatus"
+                                 class="form-check-label">{{ enableStatus ? 'Enabled' : 'Disabled' }}</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-template>
+              </li>
+
+              <li [ngbNavItem]="2">
+                <a ngbNavLink><span class="d-block d-sm-none">
+                  <i class="fas fa-users"></i></span>
+                  <span class="d-none d-sm-block">Members</span>
+                </a>
+
+                <ng-template ngbNavContent>
+                  <div class="row my-2 align-items-center">
+                    <div class="d-flex justify-content-between align-items-center w-100">
+                      <!-- <label class="form-label h6 text-primary my-2">Team Members</label> -->
+
+                      <div class="d-flex">
+                        <div class="form-check pe-3">
+                          <input class="form-check-input"
+                                 type="radio"
+                                 name="filterType"
+                                 id="all"
+                                 value="all"
+                                 (change)="onSalesmanTeamFilterChanged(null)"
+                                 [checked]="salesmanTeamFilterStatus === null">
+                          <label class="form-check-label" for="all">All</label>
+                        </div>
+                        <div class="form-check pe-3">
+                          <input class="form-check-input"
+                                 type="radio"
+                                 name="filterType"
+                                 id="active"
+                                 value="active"
+                                 (change)="onSalesmanTeamFilterChanged(1)"
+                                 [checked]="salesmanTeamFilterStatus === 1">
+                          <label class="form-check-label" for="active">Active</label>
+                        </div>
+                        <div class="form-check pe-3">
+                          <input class="form-check-input"
+                                 type="radio"
+                                 name="filterType"
+                                 id="inactive"
+                                 value="inactive"
+                                 (change)="onSalesmanTeamFilterChanged(0)"
+                                 [checked]="salesmanTeamFilterStatus === 0">
+                          <label class="form-check-label" for="inactive">Inactive</label>
+                        </div>
+                      </div>
+
+                      <button type="button"
+                              class="btn btn-primary btn-sm"
+                              [disabled]="!allowedEdit || !allowedAssignMember"
+                              (click)="addSalesmanMemberAction()">
+                        <i class="bi bi-plus-lg"></i> Add Member
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <one-grid
+                      [ngStyle]="{ height }"
+                      [defaultColumnDef]="defaultColumnDef"
+                      [columnDefs]="columnSalesmanTeamDefs"
+                      [allowedEdit]="allowedEdit"
+                      [submitted]="submitted"
+                      [rowSelection]="'single'"
+                      [context]="context"
+                      [rowData]="rowSalesmanTeamData"
+                      (onRowDelete)="rowActionDeleted( $event )"
+                      (onGridReady)="onSalesmanTeamsGridReady($event)">
+                    </one-grid>
+                  </div>
+                </ng-template>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card m-3" *ngIf="salesTeamId">
+      <div class="card-header">
+        <div class="row">
+          <div class="col-6 col-md-9 d-flex align-items-center">
+            <h5 class="my-0">Operation</h5>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-sm-6 my-1">
+            <div class="col-sm-12 mb-3">
+              <table>
+                <tbody>
+                <tr>
+                  <td class="pr-3">Created By</td>
+                  <td class="pr-3">
+                    :&nbsp;{{ (salesTeamData?.createdBy) ? salesTeamData?.createdBy?.username : 'N/A' }}
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pr-3">Created Date</td>
+                  <td class="pr-3">
+                    :&nbsp;{{ (salesTeamData?.createdAt) ? (salesTeamData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pr-3">Updated By</td>
+                  <td class="pr-3">
+                    :&nbsp;{{ (salesTeamData?.updatedBy) ? salesTeamData?.updatedBy?.username : 'N/A' }}
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pr-3">Updated Date</td>
+                  <td class="pr-3">
+                    :&nbsp;{{ (salesTeamData?.updatedAt) ? (salesTeamData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

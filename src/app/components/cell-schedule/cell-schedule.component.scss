@@ -1,0 +1,30 @@
+.gradient-background {
+  margin: 2px 0 3px;
+  background: linear-gradient(to bottom, #ffffff, #bfd8ff);
+  padding: 4px 8px;
+  border-radius: 0 0 3px 3px;
+  color: #1E2667;
+  width: 150px;
+}
+
+li::marker {
+  color: var(--marker-color, #000080)
+}
+
+// li:nth-child(1)::marker {
+//   color: #1E90FF; // DodgerBlue
+// }
+
+// li:nth-child(2)::marker {
+//   color: #3CB371; // MediumSeaGreen
+// }
+
+// li:nth-child(3)::marker {
+//   color: #20B2AA; // LightSeaGreen
+// }
+
+// li:nth-child(4)::marker {
+//   color: #0e6499; // LightSkyBlue
+// }
+
+/* Continue adding styles for more list items */

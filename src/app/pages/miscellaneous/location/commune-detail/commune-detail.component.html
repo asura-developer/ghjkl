@@ -1,0 +1,359 @@
+<div class="app-content">
+
+    <content-header
+        [functionStatus]="2"
+        [operationStatus]="operationStatus"
+        [id]="communeId ?? null"
+        [saved]="saved"
+        [title]="'Commune Detail'"
+        [newFunctionCode]="'NEWCOM'"
+        [unlockFunctionCode]="'UNLCOM'"
+        [copyFunctionCode]="'CPYCOM'"
+        [saveFunctionCode]="'SAVCOM'"
+        [printFunctionCode]="'PRNCOM'"
+        [deleteFunctionCode]="'DTLCOM'"
+        [importFunctionCode]="'IMPCOM'"
+        [exportFunctionCode]="'EXPCOM'"
+        (newAction)="newAction($event)"
+        (saveAction)="saveAction($event)"
+        (unlockAction)="unlockAction($event)">
+    </content-header>
+
+    <div class="container-xl">
+        <div class="card m-3">
+            <form #f="ngForm">
+                <div class="card-header align-items-center d-flex">
+                    <!-- <div class="card-title mb-0 flex-grow-1">
+                        <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                            <i class="bi bi-list-check"></i>
+                        </button>
+                        <span>&nbsp;&nbsp;</span>
+                    </div> -->
+                    
+                    <div class="flex-shrink-0">
+                        <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                            (navChange)="navItemIndexChanged($event)"
+                            class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+                            <li [ngbNavItem]="1">
+                                <a ngbNavLink><span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                                    <span class="d-none d-sm-block">Data</span>
+                                </a>
+                                <ng-template ngbNavContent>
+                                    <div class="custom-dropdown-typeahead">
+                                        <ng-template #rtCountry let-r="result" let-t="term">
+                                            <ngb-highlight [result]="r.countryShortCode" [term]="t"></ngb-highlight>
+                                            <ngb-highlight [result]="r.countryTitle ? ((r.countryShortCode ? ', ' : '') + r.countryTitle) : null" [term]="t"></ngb-highlight>
+                                        </ng-template>
+                                        <ng-template #rtProvince let-r="result" let-t="term">
+                                            <ngb-highlight [result]="r.provinceShortCode" [term]="t"></ngb-highlight>
+                                            <ngb-highlight [result]="r.provinceTitle ? ((r.provinceShortCode ? ', ' : '') + r.provinceTitle) : null" [term]="t"></ngb-highlight>
+                                        </ng-template>
+                                        <ng-template #rtDistrict let-r="result" let-t="term">
+                                            <ngb-highlight [result]="r.districtShortCode" [term]="t"></ngb-highlight>
+                                            <ngb-highlight [result]="r.districtTitle ? ((r.districtShortCode ? ', ' : '') + r.districtTitle) : null" [term]="t"></ngb-highlight>
+                                        </ng-template>
+
+                                        <div class="row">
+                                            <label class="form-label h6 text-primary my-2">Parent Information</label>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Country<span class="text-danger">*</span></label>
+                                                <div class="input-group">
+                                                    <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                                        <i class="bi bi-geo-alt"></i>
+                                                    </button>
+                                                    <input type="text"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [name]="'country'"
+                                                        [ngModel]="country && country.countryTitle ? country.countryTitle : null"
+                                                        [ngbTypeahead]="typeaheadSetCountry"
+                                                        [resultTemplate]="rtCountry"
+                                                        [readOnly]="false"
+                                                        [editable]="true"
+                                                        [disabled]="!(allowedEdit)"
+                                                        (selectItem)="selectItemCountryChanged($event)"
+                                                        (focusout)="focusoutCountry()"
+                                                        [placeholder]="'Country'"
+                                                        [class.is-invalid]="submitted && f.form.controls['country']?.errors" required/>
+                                                    @if(country && country.countryId && allowedEdit) {
+                                                        <span role="button" class="close-icon-typeahead badge" (click)="resetCountrySelection()">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                    <button type="button"
+                                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                        [disabled]="!(allowedEdit)"
+                                                        (click)="buttonSelectCountryClicked()"
+                                                        [tabIndex]="'-1'">
+                                                        <i class="bi bi-three-dots-vertical"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Province<span class="text-danger">*</span></label>
+                                                <div class="input-group">
+                                                    <button type="button" [tabindex]="-1" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                                        @if (provinceTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-geo-alt"></i> }
+                                                    </button>
+                                                    <input type="text"
+                                                        [name]="'province'"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [ngModel]="province && province.provinceTitle ? province.provinceTitle : null"
+                                                        [ngbTypeahead]="typeaheadSetProvince"
+                                                        [resultTemplate]="rtProvince"
+                                                        [readOnly]="false"
+                                                        [editable]="!(allowedEdit)"
+                                                        [disabled]="!((allowedEdit) && (country.countryId))"
+                                                        (selectItem)="selectItemProvinceChanged($event)"
+                                                        (focusout)="focusoutProvince()"
+                                                        [placeholder]="'Province'"
+                                                        [class.is-invalid]="submitted && f.form.controls['province']?.errors" required/>
+                                                    @if(province && province.provinceId && allowedEdit) {
+                                                        <span role="button" [tabindex]="-1" class="close-icon-typeahead badge" (click)="resetProvinceSelection()">
+                                                        <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                    <button type="button"
+                                                        [tabindex]="-1"
+                                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                        [disabled]="!((allowedEdit) && (country.countryId))"
+                                                        (click)="buttonSelectProvinceClicked()"
+                                                        [tabIndex]="'-1'">
+                                                        <i class="bi bi-three-dots-vertical"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">District<span class="text-danger">*</span></label>
+
+                                                <div class="input-group">
+                                                    <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                                        @if (districtTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-geo-alt"></i> }
+                                                    </button>
+                                                    <input type="text"
+                                                        [name]="'district'"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [ngModel]="district && district.districtTitle ? district.districtTitle : null"
+                                                        [ngbTypeahead]="typeaheadSetDistrict"
+                                                        [resultTemplate]="rtDistrict"
+                                                        [readOnly]="false"
+                                                        [editable]="!(allowedEdit)"
+                                                        [disabled]="!((allowedEdit) && (province.provinceId))"
+                                                        (selectItem)="selectItemDistrictChanged($event)"
+                                                        (focusout)="focusoutDistrict()"
+                                                        [placeholder]="'District'"
+                                                        [class.is-invalid]="submitted && f.form.controls['district']?.errors" required/>
+                                                    @if(district && district.districtId && allowedEdit) {
+                                                        <span role="button" [tabindex]="-1" class="close-icon-typeahead badge" (click)="resetDistrictSelection()">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                    <button type="button"
+                                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                        [disabled]="!((allowedEdit) && (province.provinceId))"
+                                                        (click)="buttonSelectDistrictClicked()"
+                                                        [tabIndex]="'-1'">
+                                                        <i class="bi bi-three-dots-vertical"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <hr>
+                                        <div class="row">
+                                            <label class="form-label h6 text-primary my-2">General Information</label>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Commune Code<span class="text-danger">*</span> ({{ maxCodeLength - (communeCode?.length ?? 0)}})</label>
+                                                <div class="position-relative">
+                                                    <input type="text"
+                                                        [name]="'communeCode'"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [disabled]="!(notAllowEdit)"
+                                                        [(ngModel)]="communeCode"
+                                                        [placeholder]="'Commune code'"
+                                                        [maxlength]="maxCodeLength"
+                                                        [class.is-invalid]="submitted && f.form.controls['communeCode']?.errors" required/>
+                                                    @if(communeCode && communeCode.length > 0 && notAllowEdit) {
+                                                        <span role="button" class="close-icon-input-text badge" (click)="communeCode=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Commune Short Code<span class="text-danger">*</span> ({{ maxCodeLength - (communeShortCode?.length ?? 0)}})</label>
+                                                <div class="position-relative">
+                                                    <input type="text"
+                                                        [name]="'communeShortCode'"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [disabled]="!(notAllowEdit)"
+                                                        [(ngModel)]="communeShortCode"
+                                                        [placeholder]="'Commune short code'"
+                                                        [maxlength]="maxCodeLength"
+                                                        [class.is-invalid]="submitted && f.form.controls['communeShortCode']?.errors" required/>
+                                                    @if(communeShortCode && communeShortCode.length > 0 && notAllowEdit) {
+                                                        <span role="button" class="close-icon-input-text badge" (click)="communeShortCode=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Commune Title<span class="text-danger">*</span> ({{ maxTitleLength - (communeTitle?.length ?? 0)}})</label>
+                                                <div class="input-group">
+                                                    <input type="text"
+                                                        [name]="'communeTitle'"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [disabled]="!(allowedEdit)"
+                                                        [(ngModel)]="communeTitle"
+                                                        [placeholder]="'Commune title'"
+                                                        [maxlength]="maxTitleLength"
+                                                        [class.is-invalid]="submitted && f.form.controls['communeTitle']?.errors" required/>
+                                                    @if(communeTitle && communeTitle.length > 0 && allowedEdit) {
+                                                        <span role="button" class="close-icon-typeahead badge" (click)="communeTitle=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                    <button type="button"
+                                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                        [disabled]="!(allowedEdit && communeId)"
+                                                        (click)="addTitleLanguageAction()"><i class="bi bi-translate"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Commune Title Native<span>({{ maxTitleLength - (communeTitleNative?.length ?? 0) }})</span></label>
+                                                <div class="position-relative">
+                                                    <input type="text"
+                                                        [name]="'communeTitleNative'"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [disabled]="!(allowedEdit)"
+                                                        [(ngModel)]="communeTitleNative"
+                                                        [placeholder]="'Title native'"
+                                                        [maxlength]="maxTitleLength"
+                                                        [class.is-invalid]="submitted && f.form.controls['communeTitleNative']?.errors"/>
+                                                    @if(communeTitleNative && communeTitleNative.length > 0 && allowedEdit) {
+                                                        <span role="button" class="close-icon-input-text badge" (click)="communeTitleNative=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Commune Title Google<span>({{ maxTitleLength - (communeTitleGoogle?.length ?? 0) }})</span></label>
+                                                <div class="position-relative">
+                                                    <input type="text"
+                                                        [name]="'communeTitleGoogle'"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [disabled]="!(allowedEdit)"
+                                                        [(ngModel)]="communeTitleGoogle"
+                                                        [placeholder]="'Title google'"
+                                                        [maxlength]="maxTitleLength"
+                                                        [class.is-invalid]="submitted && f.form.controls['communeTitleGoogle']?.errors"/>
+                                                    @if(communeTitleGoogle && communeTitleGoogle.length > 0 && allowedEdit) {
+                                                        <span role="button" class="close-icon-input-text badge" (click)="communeTitleGoogle=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <hr>
+                                        <div class="row">
+                                            <label class="form-label h6 text-primary my-2">Status</label>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                                                <input type="datetime-local"
+                                                    name="activeAt" 
+                                                    class="form-control form-control-sm remove-btn-clear"
+                                                    [disabled]="!(allowedEdit)"
+                                                    [(ngModel)]="activeAt"
+                                                    [class.is-invalid]="submitted && f.form.controls['activeAt']?.errors" required/>
+                                            </div>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Expired Date</label>
+                                                <input type="datetime-local"
+                                                    name="expireAt"
+                                                    class="form-control form-control-sm"
+                                                    [disabled]="!(allowedEdit)"
+                                                    [(ngModel)]="expireAt">
+                                            </div>
+                                        </div>
+
+                                        <br>
+                                        <div class="row">
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Commune Status</label>
+                                                <div class="form-check">
+                                                    <input id="enableStatus"
+                                                        type="checkbox"
+                                                        class="form-check-input"
+                                                        [disabled]="!(allowedEdit)"
+                                                        name="enableStatus"
+                                                        [(ngModel)]="enableStatus">
+                                                    <label for="enableStatus" class="form-label">{{ enableStatus ? 'Enabled' : 'Disabled' }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card m-3" *ngIf="communeId">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-6 col-md-9 d-flex align-items-center">
+                        <h5 class="my-0">Operation</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-6 my-1">
+                        <div class="col-sm-12 mb-3">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="pr-3">Created By</td>
+                                        <td class="pr-3">:&nbsp;{{ (communeData?.createdBy) ? communeData?.createdBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Created Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (communeData?.createdAt) ? (communeData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated By</td>
+                                        <td class="pr-3">:&nbsp;{{ (communeData?.updatedBy) ? communeData?.updatedBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (communeData?.updatedAt) ? (communeData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

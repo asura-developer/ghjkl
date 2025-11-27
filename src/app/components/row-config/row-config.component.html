@@ -1,0 +1,21 @@
+<div class="d-flex align-items-center h-100">
+
+    <button type="button" class="btn btn-outline-primary btn-xs me-1" (click)="invokeRowConfigDdcDeviceInterfaceModule()">
+       <!-- <i class="fas fa-tv"></i> -->
+       <i class="fas fa-network-wired"></i>
+    </button>
+
+    <button type="button" class="btn btn-outline-primary btn-xs me-1"  (click)="invokeRowConfigDdcDeviceModule()">
+       <!-- <i class="bi bi-device-hdd"></i> -->
+       <i class="fas fa-microchip"></i>
+    </button>
+
+    <button *ngIf="(params.data.controller && params.data.controller.ddc_device_module_id && params.data.controller.ddc_controller_id); else elseConfigMeter"
+      type="button" class="btn btn-outline-primary btn-xs me-1"  (click)="invokeRowConfigDdcMeter()">
+       <i class="bi bi-speedometer2"></i>
+    </button>
+    <ng-template #elseConfigMeter>
+         <button [disabled]="true" type="button" class="btn btn-outline-primary btn-xs me-1"><i class="bi bi-speedometer2"></i></button>
+   </ng-template>
+
+</div>

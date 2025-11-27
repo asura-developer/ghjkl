@@ -1,0 +1,199 @@
+<div class="app-content">
+
+    <content-header
+        [functionStatus]="2"
+        [operationStatus]="operationStatus"
+        [id]="customerApproachStatusFileManagerId ?? null"
+        [saved]="saved"
+        [title]="'Approach Status Document Detail'"
+        [newFunctionCode]=""
+        [unlockFunctionCode]="'UNLCSM'"
+        [copyFunctionCode]="'CPYCSM'"
+        [saveFunctionCode]="'SAVCSM'"
+        [printFunctionCode]="'PRNCSM'"
+        [deleteFunctionCode]="'DTLCSM'"
+        [importFunctionCode]="'IMPCSM'"
+        [exportFunctionCode]="'EXPCSM'"
+        (newAction)="newAction($event)"
+        (saveAction)="saveAction($event)"
+        (unlockAction)="unlockAction($event)">
+    </content-header>
+
+    <div class="container-xl">
+        <div class="card m-3">
+            <form #f="ngForm">
+                <div class="card-header align-items-center d-flex">
+                    <!-- <div class="card-title mb-0 flex-grow-1">
+                        <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                            <i class="bi bi-list-check"></i>
+                        </button>
+                        <span>&nbsp;&nbsp;</span>
+                    </div> -->
+                    
+                    <div class="flex-shrink-0">
+                        <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                            (navChange)="navItemIndexChanged($event)"
+                            class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+                            <li [ngbNavItem]="1">
+                                <a ngbNavLink>
+                                    <span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                                    <span class="d-none d-sm-block">Data</span>
+                                </a>
+                                <ng-template ngbNavContent>
+                                    <div class="custom-dropdown-typeahead">
+                                        <ng-template #rtCustomer let-r="result" let-t="term">
+                                            <ngb-highlight [result]="r.accountNumber" [term]="t"></ngb-highlight>
+                                            <ngb-highlight [result]="r.customerName ? ((r.accountNumber ? ', ' : '') + r.customerName) : null" [term]="t"></ngb-highlight>
+                                        </ng-template>
+                                        
+                                        <div class="row">
+                                            <label class="form-label h6 text-primary my-2">Genderal Information</label>
+                                            
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Customer</label>
+                                                <div class="input-group">
+                                                    <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                                        @if (customerTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-person"></i> }
+                                                    </button>
+                                                    <input type="text"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [name]="'customer'"
+                                                        [ngModel]="customer && customer.customerName ? customer.customerName : null"
+                                                        [ngbTypeahead]="typeaheadSetCustomer"
+                                                        [resultTemplate]="rtCustomer"
+                                                        [readOnly]="false"
+                                                        [editable]="notAllowEditCustomer"
+                                                        [disabled]="notAllowEditCustomer"
+                                                        (selectItem)="selectItemCustomerChanged($event)"
+                                                        (focusout)="focusoutCustomer()"
+                                                        [placeholder] = "'Customer'"/>
+                                                    @if(customer?.customerId && !notAllowEditCustomer && allowedEdit) {
+                                                        <span role="button" class="close-icon-typeahead badge" (click)="resetCustomerSelection()">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                    <button type="button"
+                                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                        [disabled]="notAllowEditCustomer"
+                                                        (click)="buttonSelectCustomerClicked()"
+                                                        [tabIndex]="'-1'">
+                                                        <i class="bi bi-three-dots-vertical"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <hr>
+                                        <div class="row">
+                                            <label class="form-label h6 text-primary">File Information</label>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">File Title<span class="text-danger">*</span> ({{ maxTitleLength - (fileTitle?.length ?? 0)}})</label>
+                                                <div class="input-group">
+                                                    <input type="text"
+                                                        [name]="'fileTitle'"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [disabled]="!(allowedEdit)"
+                                                        [(ngModel)]="fileTitle"
+                                                        [placeholder]="'File'"
+                                                        [maxlength]="maxTitleLength"
+                                                        [class.is-invalid]="submitted && f.form.controls['fileTitle']?.errors" required/>
+                                                    @if(fileTitle && fileTitle.length > 0 && allowedEdit) {
+                                                        <span role="button" class="close-icon-typeahead badge" (click)="fileTitle=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                    <button type="button"
+                                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                        [disabled]="!(allowedEdit && customerApproachStatusFileManagerId)"
+                                                        (click)="addTitleLanguageAction()"><i class="bi bi-translate"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">File</label>
+                                                <div class="input-group">
+                                                    <input type="text"
+                                                        [name]="'file'"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [value]="(fileManager?.fileTitle ? fileManager?.fileTitle + '.' : '') + (fileManager?.fileExtension ?? '')"
+                                                        [placeholder]="'File title'" disabled/>
+                                                    <button type="button"
+                                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                        [disabled]="!(allowedEdit && customerApproachStatusFileManagerId)"
+                                                        (click)="viewFileAction()">
+                                                        <i class="bi bi-eye"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-sm-12 col-md-6 my-1">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="fileDescription">File Description ({{ maxDescriptionLength - (fileDescription?.length ?? 0)}})</label>
+                                                    <textarea class="form-control form-control-sm textarea-resize-none h-100 p-1"
+                                                        [name]="'fileDescription'"
+                                                        [placeholder]="'File description'"
+                                                        [rows]="5"
+                                                        [(ngModel)]="fileDescription"
+                                                        [maxlength]="maxDescriptionLength"
+                                                        [disabled]="!(allowedEdit)"
+                                                        [class.is-invalid]="submitted && f.form.controls['fileDescription']?.errors">
+                                                    </textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card m-3" *ngIf="customerApproachStatusFileManagerId">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-6 col-md-9 d-flex align-items-center">
+                        <h5 class="my-0">Operation</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-6 my-1">
+                        <div class="col-sm-12 mb-3">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="pr-3">Created By</td>
+                                        <td class="pr-3">:&nbsp;{{ (customerApproachStatusFileManagerData?.createdBy) ? customerApproachStatusFileManagerData?.createdBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Created Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (customerApproachStatusFileManagerData?.createdAt) ? (customerApproachStatusFileManagerData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated By</td>
+                                        <td class="pr-3">:&nbsp;{{ (customerApproachStatusFileManagerData?.updatedBy) ? customerApproachStatusFileManagerData?.updatedBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (customerApproachStatusFileManagerData?.updatedAt) ? (customerApproachStatusFileManagerData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,118 @@
+@if ((cellRendererParams && node.leaf && !column?.autoGroupField && !(node.group && node.leafGroup)) || (column?.rowActionLevels?.includes(node.level) && column?.autoGroupField)) {
+    <div class="btn-action-container">
+        @if (cellRendererParams?.gotoDetailButtonStatus == 1) {
+            <button
+                type="button"
+                class="btn-action btn-action-primary"
+                (click)="invokeRowActionGotoDetail(node, column)">
+
+                <i class="bi bi-list-task"></i>
+            </button>
+        }
+        @if (cellRendererParams?.addNewButtonStatus == 1) {
+            <button
+                type="button"
+                class="btn-action btn-action-primary"
+                [class.disabled]="!allowedEdit"
+                (click)="invokeRowActionAddNew(node, column)">
+
+                <i class="bi bi-plus"></i>
+            </button>
+        }
+        @if (cellRendererParams?.invoiceButtonStatus == 1) {
+            <button
+                type="button"
+                class="btn-action btn-action-primary"
+                [class.disabled]="!allowedEdit"
+                (click)="invokeRowActionInvoice(node, column)">
+
+                <i class="bi bi-receipt"></i>
+            </button>
+        }
+        @if (cellRendererParams?.reimbursementButtonStatus == 1) {
+            <button
+                type="button"
+                class="btn-action btn-action-primary"
+                [class.disabled]="!allowedEdit"
+                (click)="invokeRowActionReimbursement(node, column)">
+
+                <i class="bi bi-cash-coin"></i>
+            </button>
+        }
+        @if (cellRendererParams?.viewButtonStatus == 1) {
+            <button
+                type="button"
+                class="btn-action btn-action-primary"
+                (click)="invokeRowActionView(node, column)">
+
+                <i class="bi bi-eye"></i>
+            </button>
+        }
+        @if (cellRendererParams?.locationButtonStatus == 1) {
+            <button
+                type="button"
+                class="btn-action btn-action-primary"
+                (click)="invokeRowActionLocation(node, column)">
+
+                <i class="bi bi-geo-alt"></i>
+            </button>
+        }
+        @if (cellRendererParams?.documentButtonStatus == 1) {
+            <button
+                type="button"
+                class="btn-action btn-action-primary"
+                (click)="invokeRowActionDocument(node, column)">
+
+                <i class="bi bi-file-earmark-text"></i>
+            </button>
+        }
+        @if (cellRendererParams?.copyButtonStatus == 1) {
+            <button
+                type="button"
+                class="btn-action btn-action-primary"
+                (click)="invokeRowActionCopy(node, column)">
+
+                <i class="bi bi-files"></i>
+            </button>
+        }
+        @if (cellRendererParams?.deleteButtonStatus == 1) {
+            <button
+                type="button"
+                class="btn-action btn-action-danger"
+                [class.disabled]="!allowedEdit"
+                (click)="invokeRowActionDelete(node, column)">
+
+                <i class="bi bi-trash3"></i>
+            </button>
+        }
+        @if (cellRendererParams?.gotoListButtonStatus === 1) {
+            <button
+                type="button"
+                class="btn-action btn-action-success"
+                (click)="invokeRowActionGotoList(node, column)">
+
+                <i class="bi bi-list-ul"></i>
+            </button>
+        }
+        @if (cellRendererParams?.optionButtonStatus === 1) {
+            <button
+                type="button"
+                class="btn-action btn-action-primary"
+                [class.disabled]="node | cellDisableResolver:column:context:allowedEdit"
+                (click)="invokeRowActionOption(node, column)">
+
+                <i class="bi bi-three-dots-vertical"></i>
+            </button>
+        }
+        @if (cellRendererParams?.languageButtonStatus === 1) {
+            <button
+                type="button"
+                class="btn-action btn-action-primary"
+                [class.disabled]="node | cellDisableResolver:column:context:allowedEdit"
+                (click)="invokeRowActionLanguage(node, column)">
+
+                <i class="bi bi-translate"></i>
+            </button>
+        }
+    </div>
+}

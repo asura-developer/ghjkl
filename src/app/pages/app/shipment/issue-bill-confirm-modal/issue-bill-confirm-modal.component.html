@@ -1,0 +1,33 @@
+<div class="p-3">
+  <div class="modal-header justify-content-center">
+    <h5 class="modal-title mt-0">Issued Bill</h5>
+    <button type="button"
+            class="btn btn-close btn-outline-secondary"
+            (click)="activeModal.close('close from x button')">
+    </button>
+  </div>
+
+  <div class="card my-3">
+    <form>
+      <!-- card body -->
+      <div class="card-body">
+        <div class="col-sm-6 col-md-3 my-1">
+          <div class="form-check mb-3">
+            <input id="confirm"
+                   type="checkbox"
+                   class="form-check-input"
+                   name="enable status"
+                   [(ngModel)]="confirmIssuedBill">
+            <label for="confirm"
+                   class="form-check-label">Confirm issue bill</label>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal" (click)="activeModal.close('close from x button')">Cancel</button>
+      <button type="submit"  class="btn btn-primary btn-sm" [disabled]="!confirmIssuedBill" (click)="save()">{{ 'Done' }}</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<div #oneGridRef class="one-grid" [style.paddingBottom.px]="pagination | gridPaddingNumber:40:0">
+    <!-- Headers -->
+    <one-grid-header
+        [api]="api"
+        [columnDefs]="oneColumnDefs"
+        [allowedEdit]="allowedEdit"
+        [scrollLeft]="bodyScrollLeft"
+    />
+
+    <!-- Body -->
+    <one-grid-body
+        [columnDefs]="oneColumnDefs"
+        [rowData]="rowData"
+        [getRowId]="getRowId"
+        [api]="api"
+        [cellRenderer]="cellRenderer"
+        [rowNumber]="rowNumber"
+        [pagination]="pagination"
+        [allowedEdit]="allowedEdit"
+        [submitted]="submitted"
+        [context]="context"
+        [treeData]="treeData"
+        [gridType]="gridType"
+        [masterDetail]="masterDetail"
+        [masterNode]="masterNode"
+        [detailRowHeight]="detailRowHeight"
+        [detailCellRendererParams]="detailCellRendererParams"
+        [treeDataChildrenField]="treeDataChildrenField"
+        [autoGroupColumnDef]="autoGroupColumnDef"
+        [groupDefaultExpanded]="groupDefaultExpanded"
+        (expansionChanged)="invokeExpansionChangedClick($event)"
+        (onRowGotoDetail)="invokeRowActionGotoDetail($event)"
+        (onRowAddNew)="invokeRowActionAddNew($event)"
+        (onRowInvoice)="invokeRowActionInvoice($event)"
+        (onRowReimbursement)="invokeRowActionReimbursement($event)"
+        (onRowView)="invokeRowActionView($event)"
+        (onRowLocation)="invokeRowActionLocation($event)"
+        (onRowDocument)="invokeRowActionDocument($event)"
+        (onRowCopy)="invokeRowActionCopy($event)"
+        (onRowDelete)="invokeRowActionDelete($event)"
+        (onRowGotoList)="invokeRowActionGotoList($event)"
+        (onRowOption)="invokeRowActionOption($event)"
+        (onRowLanguage)="invokeRowActionLanguage($event)"
+        (bodyScroll)="onBodyScroll($event)"
+    />
+    
+    <!-- Pagination -->
+    @if (pagination) {
+        <one-grid-pagination
+            [paginate]="paginate"
+            (goToFirst)="invokeGoToFirst()"
+            (goToLast)="invokeGoToLast()"
+            (goToPrevious)="invokeGoToPrevious()"
+            (goToNext)="invokeGoToNext()"
+            (pageSizeChange)="invokePageSizeChange($event)"
+        />
+    }
+</div>

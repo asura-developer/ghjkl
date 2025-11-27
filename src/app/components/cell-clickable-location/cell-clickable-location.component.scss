@@ -1,0 +1,35 @@
+.cell-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.ellipsis {
+  cursor: pointer;
+  color: #007aff;
+  font-weight: bold;
+}
+
+.divider {
+  color: #888;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+
+.location {
+  cursor: pointer;
+  color: #007aff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #0056b3;
+  }
+
+  &.disabled {
+    pointer-events: none;
+    color: #666;
+    cursor: not-allowed;
+  }
+}

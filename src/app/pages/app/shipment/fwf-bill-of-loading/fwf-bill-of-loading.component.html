@@ -1,0 +1,577 @@
+<ng-container *ngFor="let item of shipmentBillData">
+  <div id="fwf-bill-of-loading" class="print-container">
+    <div class="print-main-content">
+      <div class="print-header">
+        <div style="display: flex;">
+          <img src="assets/images/logos/fwf_logo.png" alt="LOGO" height="36">
+          <h5 class="ms-2 pt-3">FULL WELL AND NISSIN LOGISTICS Co.,LTD</h5>
+        </div>
+        <div class="pt-3">
+          <h5>BILL OF LADING</h5>
+        </div>
+      </div>
+      <table>
+        <colgroup>
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+        </colgroup>
+
+        <tbody>
+        <tr>
+          <td colspan="5" rowspan="2" class="col-height-60">
+            <div class="cell-data">
+              <small>SHIPPER</small>
+              <div>
+              <span *ngIf="item?.shipper; else defaultShipper">
+                <ng-container *ngFor="let line of item?.shipper.split('\n')">
+                  {{ line.toUpperCase() }}<br/>
+                </ng-container>
+              </span>
+                <ng-template #defaultShipper>
+                  {{ '' | uppercase }}
+                </ng-template>
+              </div>
+
+            </div>
+          </td>
+          <td colspan="3" class="col-height-30">
+            <div class="cell-data">
+              <small>BILL OF LADING NO.</small>
+              <div>{{ item?.blCode }}</div>
+            </div>
+          </td>
+          <td colspan="2" class="col-height-30">
+            <div class="cell-data">
+              <small>DOCUMENT TO</small>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="5" rowspan="1">
+            <div class="cell-data col-height-60">
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="5" rowspan="2" class="col-height-60">
+            <div class="cell-data">
+              <small>CONSIGNEE</small>
+
+              <div>
+            <span *ngIf="item?.consignee; else defaultConsignee">
+              <ng-container *ngFor="let line of item?.consignee.split('\n')">
+                {{ line.toUpperCase() }}<br/>
+              </ng-container>
+            </span>
+                <ng-template #defaultConsignee>
+                  {{ '' | uppercase }}
+                </ng-template>
+              </div>
+            </div>
+          </td>
+          <td colspan="5">
+            <div class="cell-data col-height-50">
+              <small>FORWARDING AGENT-REFERENCES</small>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="5">
+            <div class="cell-data col-height-20">
+              <small>POINT AND COUNTRY OF ORIGIN</small>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="5">
+            <div class="cell-data col-height-70">
+              <small>NOTIFY PARTY</small>
+              <div>
+
+                    <span *ngIf="item?.notifyParty; else defaultNotifyParty">
+                      <ng-container *ngFor="let line of item?.notifyParty.split('\n')">
+                        {{ line.toUpperCase() }}<br/>
+                      </ng-container>
+                    </span>
+                <ng-template #defaultNotifyParty>
+                  {{ 'SAME AS CONSIGNEE' | uppercase }}
+                </ng-template>
+
+              </div>
+            </div>
+          </td>
+          <td colspan="5" rowspan="2">
+            <div class="cell-data">
+              <p><small>DOMESTIC ROUTING/EXPORT INSTRUCTIONS</small></p>
+              <p><small>ALSO NOTIFY PARTY</small></p>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="3">
+            <div class="cell-data">
+              <small>PRE CARRIAGE BY</small>
+            </div>
+          </td>
+          <td colspan="2">
+            <div class="cell-data">
+              <small>PLACE OF RECEIPT</small>
+              <div>
+                {{ [item?.placeOfReceiptProvince?.provinceTitle, item?.placeOfReceiptCountry?.countryTitle].filter(Boolean).join(', ') | uppercase }}
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="3">
+            <div class="cell-data">
+              <small>OCEAN VESSEL/VOY NO.</small>
+              <div>
+              <span
+                *ngIf="item?.shipmentRoute?.carrierName && item?.shipmentRoute?.vesselName && item?.shipmentRoute?.voyageNumber; else empty">
+                {{ (item?.shipmentRoute?.carrierName + '/' + item?.shipmentRoute?.vesselName + item?.shipmentRoute?.voyageNumber) | uppercase }}
+              </span>
+                <ng-template #empty></ng-template>
+              </div>
+            </div>
+          </td>
+          <td colspan="2">
+            <div class="cell-data">
+              <small>PORT OF LOADING</small>
+              <div>
+                {{ [item?.loadingSite?.province?.provinceTitle, item?.loadingSite?.country?.countryTitle].filter(Boolean).join(', ') | uppercase }}
+              </div>
+            </div>
+          </td>
+          <td colspan="5">
+            <div class="cell-data">
+              <small>ONWARD INLAND ROUTING</small>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="3">
+            <div class="cell-data">
+              <small>PORT OF DISCHARGE</small>
+              <div>
+                {{ [item?.dischargeSite?.province?.provinceTitle, item?.dischargeSite?.country?.countryTitle].filter(Boolean).join(', ') | uppercase }}
+              </div>
+            </div>
+          </td>
+          <td colspan="2">
+            <div class="cell-data">
+              <small>PLACE OF DELIVER</small>
+              <div>
+                {{ [item?.placeOfDeliverProvince?.provinceTitle, item?.placeOfDeliverCountry?.countryTitle].filter(Boolean).join(', ') | uppercase }}
+              </div>
+            </div>
+          </td>
+          <td colspan="5">
+            <div class="cell-data">
+              <small>FINAL DESTINATION (FOR THE MERCHANTS REFENCE ONLY)</small>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="cell-data">
+              <small>CONTAINER NO / SEAL NO.</small>
+              <small>MARK AND NUMBERS</small>
+            </div>
+          </td>
+          <td colspan="1">
+            <div class="cell-data">
+              <small>NO. OF PKGS OR CONTAINERS</small>
+            </div>
+          </td>
+          <td colspan="5">
+            <div class="cell-data text-center" style="line-height: 2;">
+              <small>KIND OF PACKAGES, DESTINATION OF GOOD</small>
+            </div>
+          </td>
+          <td colspan="1">
+            <div class="cell-data text-center">
+              <div><small>CROSS WEIGHT</small></div>
+              <div><small>(KGS)</small></div>
+            </div>
+          </td>
+          <td colspan="1" class="text-center" style="border-right: 1px solid #000 !important;">
+            <div class="cell-data">
+              <div><small>MEASUREMENT</small></div>
+              <div><small>(CBM)</small></div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="cell-data cell-min-height-200">
+              <div class="mt-2">
+                <div>{{ item?.shippingTermStatus?.shippingTerm?.shippingTermTitle }}</div>
+                <div *ngFor="let container of item?.shipmentContainers">
+                  <small>
+                    {{ container?.containerNumber }}/{{ container?.containerSize?.containerSizeTitle }}/{{ container?.containerSealNumber }}
+                  </small>
+                </div><br/>
+                <span *ngIf="item?.shippingMark; else defaultShippingMark">
+                <ng-container *ngFor="let line of item?.shippingMark.split('\n')">
+                  {{ line }}<br/>
+                </ng-container>
+              </span>
+                <ng-template #defaultShippingMark>
+                </ng-template>
+              </div>
+            </div>
+          </td>
+          <td colspan="1">
+            <div class="cell-data cell-min-height-200">
+              <div class="mt-2 fw-bold text-center">
+                <ng-container *ngIf="item?.totalPackageAmount > 0">
+                  {{ item?.totalPackageAmount }}
+                  <br>CTNS
+                </ng-container>
+              </div>
+            </div>
+          </td>
+          <td colspan="5">
+            <div class="cell-data cell-min-height-200 ps-1">
+              <div class="mt-2 fw-bold" *ngIf="item?.shipmentContainers?.length">
+                {{ getContainerSizeSummary() }} SAID TO CONTAIN
+              </div>
+              <div class="mt-2 fw-bold" *ngIf="item?.shipmentContainers?.length">
+                {{ item?.totalPackageAmount }} {{ item?.uom?.uomTitle }}s /
+                {{ item?.totalPieceAmount }} PRS
+              </div>
+              <div>
+              <span *ngIf="item?.shipmentRemark; else defaultDescription">
+                <ng-container *ngFor="let line of item?.shipmentRemark.split('\n')">
+                  {{ line }}<br/>
+                </ng-container>
+              </span>
+                <ng-template #defaultDescription>
+                </ng-template>
+              </div>
+            </div>
+            <div class="ps-1 mt-2">
+              <div>{{ item?.shippingTermStatus?.shippingTermStatusTitle }}</div>
+              @if (item?.shipmentRoute?.shippingMethod?.shippingMethodCode === "SEA") {
+                <div>SHIPPED ON
+                  BOARD: {{ item?.firstOriginDepartureAt ? (item?.firstOriginDepartureAt | date:'dd-MMM-yyyy') : '' }}
+                </div>
+              } @else if (item?.shipmentRoute?.shippingMethod?.shippingMethodCode === "LAN") {
+                <div>BY
+                  TRUCK: {{ item?.firstOriginDepartureAt ? (item?.firstOriginDepartureAt | date:'dd-MMM-yyyy') : '' }}
+                </div>
+              }
+              <div *ngIf="item?.shipmentRoute?.etaAt">ETA
+                DEST: {{ item?.shipmentRoute?.etaAt ? (item?.shipmentRoute?.etaAt | date:'dd-MMM-yyyy') : '' }}
+              </div>
+            </div>
+          </td>
+          <td colspan="1">
+            <div class="cell-data cell-min-height-200">
+              <div class="mt-2 fw-bold text-center">
+                <ng-container *ngIf="item?.totalWeight > 0">
+                  {{ item?.totalWeight < 100000 ? (item.totalWeight | number:'1.3-3') : (item.totalWeight | number:'1.0-0') }}
+                  <br>KGS
+                </ng-container>
+              </div>
+            </div>
+          </td>
+          <td colspan="1" style="border-right: 1px solid #000 !important;">
+            <div class="cell-data cell-min-height-200">
+              <div class="mt-2 fw-bold text-center">
+                <ng-container *ngIf="item?.totalCbm > 0">
+                  {{ item?.totalCbm < 100000 ? (item.totalCbm | number:'1.3-3') : (item.totalCbm | number:'1.0-0') }}
+                  <br>CBM
+                </ng-container>
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="3" class="p-0" style="border-right: 0 !important; line-height: 1 !important;">
+            <div>
+              <small>TOTAL NO. OF PACKAGES</small>
+            </div>
+            <div>
+              <small>OR CONTAINERS (IN NORDS)</small>
+            </div>
+          </td>
+          <td colspan="5" style="border-left: 0 !important; border-right: 0 !important;">
+            <div class="fw-bold text-center" style="line-height: 1.8;">
+              {{ getContainerSizeSummary() }} CONTAINER ONLY.
+            </div>
+          </td>
+          <td colspan="2" style="border-left: 0 !important;">
+
+          </td>
+        </tr>
+        <tr>
+          <td colspan="10" style="padding: 2px 0 0 0;"></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="max-height-10">
+              <small>FREIGHT AND CHAROBS</small>
+            </div>
+          </td>
+          <td colspan="1">
+            <div class="text-center max-height-10">
+              <small>RATED AS</small>
+            </div>
+          </td>
+          <td colspan="2">
+            <div class="text-center max-height-10">
+              <small>RATE</small>
+            </div>
+          </td>
+          <td colspan="1">
+            <div class="text-center max-height-10">
+              <small>PER</small>
+            </div>
+          </td>
+          <td colspan="1">
+            <div class="text-center max-height-10">
+              <small>REPAID</small>
+            </div>
+          </td>
+          <td colspan="1">
+            <div class="text-center max-height-10">
+              <small>COLLECT</small>
+            </div>
+          </td>
+          <td colspan="2" rowspan="2">
+            <div class="cell-data">
+              <div class="text-center">
+                <div>LADEN ON BOARD</div>
+                <div>THE VESSEL</div>
+              </div>
+              <div *ngIf="item?.firstOriginDepartureAt">
+                DATE: {{ item?.firstOriginDepartureAt | date:'dd-MMM-yyyy' }}
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" rowspan="2">
+            <div class="cell-data">
+              <small class="fw-bold" *ngIf="item?.companyPaymentMethod?.paymentMethodTitle">{{ item?.companyPaymentMethod?.paymentMethodTitle | uppercase }} AS ARRANGED</small>
+            </div>
+          </td>
+          <td colspan="1" rowspan="2">
+            <div class="cell-data">
+
+            </div>
+          </td>
+          <td colspan="2" rowspan="2">
+            <div class="cell-data">
+
+            </div>
+          </td>
+          <td colspan="1" rowspan="2">
+            <div class="cell-data">
+
+            </div>
+          </td>
+          <td colspan="1" rowspan="2">
+            <div class="cell-data">
+
+            </div>
+          </td>
+          <td colspan="1" rowspan="2">
+            <div class="cell-data">
+
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="border-left: 1px solid #000 !important;">
+            <div class="cell-data">
+              <small>PLACE OF B/L(S) ISSUE</small>
+              <div class="text-center" *ngIf="item?.issuedBillBranch?.province">{{ item?.issuedBillBranch?.province?.provinceTitle }}</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="5" rowspan="2">
+            <div class="cell-data">
+              <small>TO OBTAIN DELIVERY CONTACT</small>
+              <div *ngIf="item?.shipmentRoute?.agent">
+                <div *ngIf="item?.shipmentRoute?.agent?.agentName"> {{ item?.shipmentRoute?.agent?.agentName }} </div>
+                <div *ngIf="item?.shipmentRoute?.agent?.address"> ADD: <span>{{ item?.shipmentRoute?.agent?.address }}</span></div>
+                <div *ngIf="item?.shipmentRoute?.agent?.contactPhone"> TEL: <span>{{ item?.shipmentRoute?.agent?.contactPhone }}</span></div>
+                <div *ngIf="item?.shipmentRoute?.agent?.contactName || item?.shipmentRoute?.agent?.contactEmail">
+                  ATTN: {{ item?.shipmentRoute?.agent?.contactName }}
+                  <span *ngIf="item?.shipmentRoute?.agent?.contactEmail">/ {{ item?.shipmentRoute?.agent?.contactEmail }}</span>
+                </div>
+                <div *ngIf="item?.shipmentRoute?.agent?.vatTin"> TAX ID: <span>{{ item?.shipmentRoute?.agent?.vatTin }}</span></div>
+              </div>
+            </div>
+          </td>
+          <td colspan="1" rowspan="2" class="vertical-align-bottom">
+            <div class="cell-data">
+              <div class="vertical-text">
+                <small>
+                  <span>T</span>
+                </small>
+                <small>
+                  <span>O</span>
+                </small>
+                <small>
+                  <span>T</span>
+                </small>
+                <small>
+                  <span>A</span>
+                </small>
+                <small>
+                  <span>L</span>
+                </small>
+              </div>
+            </div>
+          </td>
+          <td colspan="1" rowspan="2">
+            <div class="cell-data">
+
+            </div>
+          </td>
+          <td colspan="1" rowspan="2">
+            <div class="cell-data">
+
+            </div>
+          </td>
+          <td colspan="2">
+            <div class="cell-data col-height-20">
+              <small>NO. OF ORIGINAL BL(S) SIGNED</small>
+              <div class="text-center">3/3</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="cell-data min-height-40">
+              <small>DATE OF B/L(S) ISSUED</small>
+              <div *ngIf="item?.issuedBillAt">{{item?.issuedBillAt | date:'dd-MMM-yyyy'}}</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="6">
+            <div class="cell-data col-height-60 small-text">
+              <small>Received the sold in measurement good order and condition and far as curtained by reasonable meanAs specified above unless otherwise stated. Terms of bill of lading continued on reverse side thereof. In witness whereof, three (3) original bills of Lading have been signed all of this tenor and date one of which being accomplished the others to stand void.The surrender of the original order bill of lading properly endorsed shall be required before the delivery of the property. Inspection of property covered by this bill of lading will not be permitted unless provided by law or unless permission is endorsed on this original bill of lading or given in writing by the shipper. Attention of shipper. The terms and conditions of the order bill of lading under which this shipment is accepted are printed on the back hereof. Note, unless otherwise specified the charges listed above do not include customs duties, taxes, customs clearance charges and similar non-transportation charges, which are for the account of the cargo.</small>
+            </div>
+          </td>
+          <td colspan="4">
+            <div class="cell-data col-height-60">
+              <div class="fw-bold">FULL WELL AND NISSIN LOGISTICS Co.,LTD</div>
+              <div class="d-flex justify-content-start align-items-center col-height-40">
+                <small>As Carrier</small>
+              </div>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="shipping-bill-container" *ngIf="item?.description !=null && item?.description.length > 0">
+    <div class="description-content">
+      <div class="d-flex justify-content-between align-items-center">
+        <h4 class="text-center">THE ATTACHED SHEET OF HBL# </h4>
+        <h4>{{ item?.hblNumber }}</h4>
+      </div>
+      <hr>
+
+      <div class="row">
+        <!-- Left Description Block -->
+        <div class="col-2">
+          <div>
+            <br/><br/>
+            MARKS AND NO<br/>
+            <strong>
+              CUT:<br/>
+              STYLE NO:<br/>
+              COLOR:<br/>
+              QTY:<br/>
+              CTN NO:<br/>
+              G.W.:<br/>
+              N.W.:
+            </strong>
+          </div>
+        </div>
+
+        <div class="col-10">
+          <!-- Dynamic table -->
+          <table class="align-middle" *ngIf="item?.shipmentContainers?.length">
+            <tbody>
+            <ng-container *ngIf="item?.description">
+              <ng-container *ngIf="item.description.length <= 1400; else longDesc">
+                <tr>
+                  <td colspan="3" class="description-sheet">
+                    <table class="w-100 mb-0">
+                      <thead>
+                      <tr>
+                        <ng-container *ngFor="let header of item.description.split('\n')[0]?.split('\t')">
+                          <td colspan="2" class="text-start align-left">{{ header }}</td>
+                        </ng-container>
+                      </tr>
+                      </thead>
+                      <tbody>
+                      <ng-container *ngFor="let row of item.description.split('\n').slice(1)">
+                        <tr>
+                          <ng-container *ngFor="let col of row.split('\t')">
+                            <td colspan="2" class="text-start align-left">{{ col }}</td>
+                          </ng-container>
+                        </tr>
+                      </ng-container>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+              </ng-container>
+              <ng-template #longDesc>
+                <tr *ngFor="let chunk of getDescriptionChunks(item.description)">
+                  <td colspan="3" class="description-sheet" [style.page-break-after]="!chunk.last ? 'always' : ''">
+                    <table class="w-100 mb-0">
+                      <thead>
+                      <tr>
+                        <ng-container *ngFor="let header of chunk.headers">
+                          <td colspan="2" class="text-start align-left">{{ header }}</td>
+                        </ng-container>
+                      </tr>
+                      </thead>
+                      <tbody>
+                      <ng-container *ngFor="let row of chunk.rows">
+                        <tr>
+                          <ng-container *ngFor="let col of row">
+                            <td colspan="2" class="text-start align-left">{{ col }}</td>
+                          </ng-container>
+                        </tr>
+                      </ng-container>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+              </ng-template>
+            </ng-container>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <br> <br><br><br> <br><br><br> <br><br>
+        <h5 class="fw-bold font-size-13">*** END OF ATTACHED SHEET ***</h5>
+        <br>
+      </div>
+      <br>
+    </div>
+  </div>
+</ng-container>

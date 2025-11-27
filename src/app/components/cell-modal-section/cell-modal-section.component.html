@@ -1,0 +1,21 @@
+<div class="d-flex align-items-center h-100 nested-field">
+  <label class="form-label">{{ '' }}</label>
+  <div class="input-group rounded-0">
+      <input [type]="'text'"
+          class="form-control form-control-sm rounded-0"
+          appInputValidator
+          [validationType]="params.type === 'number' ? 'number' : 'title'" [placeholder]="params.placeholder ?? ''"
+          [disabled]="!(params.data.allowedEdit && params.data.selected === 1)"
+          name="{{ 'cell' + params.colDef.field + '' + params.data.referenceId }}" [(ngModel)]="value"
+          (input)="invokeTextChanged($event)"
+          [class.is-invalid]="params.data.submitted && (params.data.allowedEdit) && params.data.f.form.controls['cell' + params.colDef.field + '' + params.data.referenceId]?.errors">
+
+      <button type="button"
+          [class]="'btn btn-primary btn-sm waves-effect waves-light px-1 rounded-0'"
+          [disabled]="!(params.data.allowedEdit && params.data.selected === 1) || params.unit"
+          (click)="params.unit ? null : invokeTextChanged($event)">
+          <i *ngIf="!params.unit" class="bi bi-three-dots-vertical"></i>
+          <span *ngIf="params.unit">{{ params.unit }}</span>
+      </button>
+  </div>
+</div>

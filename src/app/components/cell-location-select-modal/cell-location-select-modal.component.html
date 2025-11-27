@@ -1,0 +1,22 @@
+<div class="d-flex align-items-center h-100 nested-field">
+  <label class="form-label">{{ '' }}</label>
+  <div class="input-group rounded-0">
+    <input
+      [type]="params.type ?? 'text'"
+      [class]="'form-control form-control-sm rounded-0'"
+      [name]="'cell' + params.colDef.field + '' + params.rowIndex"
+      [placeholder]="params.placeholder ?? ''"
+      [disabled]="true"
+      [(ngModel)]="locationInfo"
+      (ngModelChange)="invokeSelectionChanged($event)"
+      [class.is-invalid]="params.data.submitted && (params.data.allowedEdit) && params.data.f.form.controls['cell' + params.colDef.field + '' + params.rowIndex]?.errors && !params.data.validLocation">
+
+    <button *ngIf="params.data.visible === 1"
+      type="button"
+      [class]="'btn btn-primary btn-sm waves-effect waves-light px-1 rounded-0'"
+      [disabled]="!(params.data.allowedEdit && params.data.selected === 1)"
+      (click)="buttonSelectItemClicked()">
+      <i class="bi bi-three-dots-vertical"></i>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="d-flex align-items-center h-100 nested-field">
+  <label class="form-label">{{ '' }}</label>
+  <div class="input-group rounded-0">
+      <input class="form-control form-control-sm rounded-0"
+          [type]="'text'"
+          [placeholder]="params.placeholder ?? ''"
+          [disabled]="true"
+          name="{{ 'cell' + params.colDef.field + '' + params.data.referenceId }}"
+          [ngModel]="commodityType && commodityType.commodityTypeTitle"
+          (ngModelChange)="invokeCommodityTypeInputChanged($event)"
+          (input)="params.type === 'number' ? filterNumericInput($event) : null"
+          [class.is-invalid]="params.data.submitted && (params.data.allowedEdit) && params.data.f.form.controls['cell' + params.colDef.field + '' + params.data.referenceId]?.errors">
+
+      <button
+          type="button"
+          [class]="'btn btn-primary btn-sm waves-effect waves-light px-1 rounded-0'"
+          [disabled]="!(params?.data?.allowedEdit && params?.data?.selected === 1)"
+          (click)="buttonSelectCommodityTypeClicked()"
+      >
+          <i class="bi bi-three-dots-vertical"></i>
+      </button>
+  </div>
+</div>

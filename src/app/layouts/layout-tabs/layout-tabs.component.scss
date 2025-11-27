@@ -1,0 +1,107 @@
+@import 'src/assets/scss/app';
+
+.nav-tabs {
+    overflow-x: auto;
+    overflow-y: hidden;
+    position: fixed;
+    z-index: 5;
+    background-color: var(--#{$prefix}ag-header-background-color);
+    border-bottom-width: 0px;
+    height: 30px !important;
+
+    .tab-item {
+
+        .nav-link {
+            margin-bottom: unset;
+            border-width: 0 1px 1px 0;
+            border-color: var(--#{prefix}ag-row-border-color);
+        }
+    }
+}
+
+.tab-item {
+    position: relative;
+    font-size: 12px;
+    line-height: 22px;
+
+    .tab-icon {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        margin-left: 0.5rem;
+        height: 100%;
+        color: var(--#{$prefix}title-header-color);
+    }
+
+    .tab-close {
+        position: absolute;
+        top: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        margin-right: 0.5rem;
+        height: 100%;
+        cursor: pointer;
+
+        i {
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        i:hover {
+            background-color: var(--#{$prefix}topbar-search-bg);
+        }
+    }
+}
+
+a.nav-link {
+    min-width: 120px;
+    max-width: 200px;
+    padding-right: 2rem;
+    padding-left: 2rem;
+    height: 30px !important;
+
+    .tab-title {
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        word-wrap: break-word;
+        word-break: break-all;
+    }
+
+    &:hover {
+        isolation: unset;
+    }
+
+    &:focus {
+        isolation: unset;
+        border-color: transparent;
+        color: unset;
+    }
+
+    &.active {
+        
+        border-bottom-color: var(--#{$prefix}header-bg) !important;
+        background-color: var(--#{$prefix}header-bg) !important;
+
+        &::before {
+            content: "";
+            background-color: #{$primary};
+            width: 100%;
+            height: 4px;
+            display: block;
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+    }
+}
+
+.cs-item-transition {
+    min-width: 140px;
+    max-width: 300px;
+    transition: 0.2s;
+}

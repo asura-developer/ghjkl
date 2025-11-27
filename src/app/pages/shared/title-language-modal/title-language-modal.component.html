@@ -1,0 +1,29 @@
+<div class="p-3">
+  <div class="modal-header justify-content-center">
+      <h5 class="modal-title mt-0">Title Language</h5>
+      <button type="button" class="btn btn-close btn-outline-secondary" (click)="modal.close('close from x button')"></button>
+  </div>
+  <div class="card my-3">
+    <div class="card-body">
+      <ag-grid-angular
+          class="ag-theme-alpine"
+          [ngStyle]="{'height': height}"
+          [context]="context"
+          [defaultColDef]="defaultColDef"
+          [columnDefs]="columnDefs"
+          [enableRangeSelection]="false"
+          [suppressRowClickSelection]="true"
+          [suppressCutToClipboard]="false"
+          [suppressClipboardPaste]="true"
+          [rowData]="rowData"
+          [rowSelection]="null"
+          (selectionChanged)="onSelectionChanged($event)"
+          (gridReady)="onGridReady($event)">
+      </ag-grid-angular>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal" (click)="modal.close('close from Close button')">Close</button>
+      <button type="submit" class="btn btn-primary btn-sm" [disabled]="!(rowData && rowData?.length > 0)" (click)="onSubmit()">Save</button>
+    </div>
+  </div>
+</div>

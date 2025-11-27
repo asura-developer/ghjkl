@@ -1,0 +1,22 @@
+@font-face {
+  font-family: 'Moul';
+  src: url('/assets/fonts/Moul-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Battambang';
+  src: url('/assets/fonts/Battambang-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+.kh-font {
+  font-family: 'Moul', serif !important;
+}
+
+.battambang-thin {
+  font-family: 'Battambang', system-ui !important;
+  font-weight: 400;
+}

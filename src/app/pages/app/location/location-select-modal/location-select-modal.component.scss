@@ -1,0 +1,21 @@
+.location-container {
+    display: flex;
+    align-items: center;
+    color: #333;
+}
+
+.location-part {
+    color: #007bff;
+    cursor: pointer;
+    transition: color 0.2s ease-in-out, text-decoration 0.2s ease-in-out;
+
+    &:hover {
+        color: #0056b3;
+    }
+}
+
+.separator {
+    margin: 0 8px;
+    color: #aaa;
+    font-weight: bold;
+}

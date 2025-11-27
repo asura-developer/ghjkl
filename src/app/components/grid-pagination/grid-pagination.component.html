@@ -1,0 +1,44 @@
+<div class="custom-pagination">
+    <span class="paging-page-summary-panel" *ngIf="firstRowIndex > 0 && lastRowIndex > 0 && total > 0">
+        <span class="paging-row-summary-panel-number">{{ firstRowIndex }}</span>&nbsp;<span>-</span>&nbsp;
+        <span class="paging-row-summary-panel-number">{{ lastRowIndex }}</span>&nbsp;<span>/</span>&nbsp;
+        <span class="paging-row-summary-panel-number">{{ total }}</span>
+    </span>
+
+    <span class="paging-page-summary-panel">
+
+        <div class="paging-button" [class.disabled]="!(perPage < total && currentPage > 1)" (click)="btFirst()">
+            <span class="icon icon-first"></span>
+        </div>
+        <div class="paging-button" [class.disabled]="!(perPage < total && currentPage > 1)" (click)="btPrevious()">
+            <span class="icon icon-previous"></span>
+        </div>
+
+        <span class="paging-description" *ngIf="currentPage > 0 && lastPage > 0; else elseBlock">
+            <span class="paging-row-summary-panel-number">{{ currentPage }}</span>
+            &nbsp;<span>/</span>&nbsp;
+            <span class="paging-row-summary-panel-number">{{ lastPage }}</span>
+        </span>
+        <ng-template #elseBlock>&nbsp;<span style="color: #949494;">/</span>&nbsp;</ng-template>
+
+        <div class="paging-button" [class.disabled]="!(perPage < total && currentPage < lastPage)" (click)="btNext()">
+            <span class="icon icon-next"></span>
+        </div>
+        <div class="paging-button" [class.disabled]="!(perPage < total && currentPage < lastPage)" (click)="btLast()">
+            <span class="icon icon-last"></span>
+        </div>
+    </span>
+
+    <span class="paging-page-summary-panel">
+        <select [name]="'page-size-label'"
+            [class]="'form-select form-select-sm shadow-none selectpicker py-1'"
+            [(ngModel)]="pageSize"
+            (ngModelChange)="onPageSizeSelectionChanged($event)">
+
+            @for(option of pageSizeOption; track option.text) {
+
+                <option [value]="option.value">{{option.text}}</option>
+            }
+        </select>
+    </span>
+</div>

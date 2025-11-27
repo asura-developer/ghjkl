@@ -1,0 +1,37 @@
+// Used invoice page
+@media print {
+
+    .vertical-menu,
+    .right-bar,
+    .page-title-box,
+    .navbar-header,
+    .nav-tabs,
+    .content-header,
+    .form-check,
+    .footer {
+        display: none !important;
+    }
+
+    .card-body,
+    .main-content,
+    .right-bar,
+    .page-content,
+    body {
+        padding: 0;
+        margin: 0;
+    }
+
+    .card {
+        border: 0;
+    }
+
+    .app-main-content {
+        padding-top: 0 !important;
+    }
+
+    .graph {
+        .power-chart {
+            width: 100% !important;
+        }
+    }
+}

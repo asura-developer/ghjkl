@@ -1,0 +1,61 @@
+<ul id="tab-container" class="nav nav-tabs custom-nav-tabs overflow-auto cs-scrollbar-none w-100" #verticalMenuRef>
+    <div class="d-flex"
+        cdkDropList
+        cdkDropListOrientation="horizontal"
+        animationDuration="100"
+        [cdkDropListData]="tabs"
+        (cdkDropListDropped)="cdkDropTabListDropped($event)">
+
+        @for (tab of tabs; track tab.code; let index = $index;) {
+            <div class="tab-item"
+                cdkDrag
+                [cdkDragStartDelay]="20"
+                (cdkDragStarted)="cdkDragTabStarted(tab, index)"
+                [cdkDragDisabled]="(tab.code === 'APP-HOME') || (tab.code === 'ADMIN-HOME') || (tab.code === 'MISC-HOME') || (tab.code === 'SMK-HOME') ? true : false"
+                [cdkContextMenuTriggerFor]="contextMenu">
+                <li (click)="selectTab(tab, index)" class="nav-item">
+                    <i class="tab-icon {{icon}}"></i>
+                    <a href="javascript:void(0);" class="nav-link" [class.active]="tab.active">
+                        <div class="tab-title">{{tab.title}}</div>
+                    </a>
+                    <span class="tab-close" *ngIf="tabs.length > 1 && tab.isCloseable" (click)="closeTab(tab, index)"><i class="bi bi-x d-flex align-middle"></i></span>
+                </li>
+            </div>
+            <ng-template #contextMenu>
+                <div class="context-menu shadow rounded px-2 py-2" cdkMenu>
+                    @for (menu of contextMenuOptions; track menu.code;) {
+                        <button class="context-menu-item cs-item-transition rounded px-2 py-1"
+                            cdkMenuItem
+                            [disabled]="menu.code === 'CLSTOR' && tabs.length === (index + 1)"
+                            (click)="contextMenuClicked(menu, tab, index)">
+                            <i *ngIf="menu.prefixIcon" class="bi me-1 {{menu.prefixIcon}}"></i>{{menu.title}}
+                        </button>
+                    }
+                </div>
+            </ng-template>
+        }
+    </div>
+
+    @if(overflowTabs && overflowTabs.length > 0) {
+        <button type="button" 
+            class="border-0 bg-transparent text-body font-weight-bold" 
+            cdkOverlayOrigin #trigger="cdkOverlayOrigin" 
+            (click)="showPanelOverflowTab = !showPanelOverflowTab">
+            <i class="bi bi-chevron-double-right px-2"></i>
+        </button>   
+        <ng-template cdkConnectedOverlay
+            [cdkConnectedOverlayPositions]="[{ originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top'}]"
+            [cdkConnectedOverlayOrigin]="trigger"
+            [cdkConnectedOverlayOpen]="showPanelOverflowTab">
+            <div class="context-menu rounded shadow d-block px-2 py-2">
+                @for (tab of overflowTabs; track tab.code; let index = $index;) {
+                    <div role="button" class="context-menu-item cs-item-transition rounded px-2 py-1" (click)="selectOverflowTab(tab)">
+                        <a href="javascript:void(0);" class="text-body"><i class="tab-icon me-1 {{icon}}"></i> {{tab.title}}</a>
+                    </div>
+                }
+            </div>  
+        </ng-template>
+    }
+</ul>
+
+<ng-content></ng-content>

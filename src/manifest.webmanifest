@@ -1,0 +1,17 @@
+{
+  "name": "FWF Logistics",
+  "short_name": "Logistics",
+  "theme_color": "#323C4E",
+  "background_color": "#323C4E",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "icons": [
+    {
+      "src": "assets/images/logos/fwf_logo_2600x2600.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ]
+}

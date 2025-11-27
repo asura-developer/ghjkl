@@ -1,0 +1,68 @@
+// Custom Filter Left Handside in Listing Pages
+.custom-ngb-collapse {
+    width: 260px;
+    padding: 0;
+    z-index: 0;
+    overflow: none;
+
+    .custom-ngb-accorddion-item {
+        background-color: var(--#{prefix}body-bg);
+        border: 1px solid var(--#{prefix}ag-cell-horizontal-border);
+        transition: all .2s ease;
+
+        .accordion-button {
+            font-size: .8rem;
+            font-weight: 600;
+            min-height: 30px;
+            max-height: 30px;
+            color: var(--#{$prefix}title-header-color);
+            background-color:  var(--#{prefix}one-grid-header-bg);
+        }
+
+        .accordion-button:not(.collapsed) {
+            // border-bottom: 1px solid var(--#{prefix}ag-cell-horizontal-border);
+        }
+
+        .accordion-button::after {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="gray" class="bi bi-plus" viewBox="0 0 16 16"><path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/></svg>');
+        }
+
+        .accordion-button:not(.collapsed)::after {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="gray" class="bi bi-dash" viewBox="0 0 16 16"><path d="M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8z"/></svg>');
+        }
+    }
+
+    .custom-ngb-accorddion-item:not(:last-child) {
+        border-bottom: none;
+    }
+}
+
+.cs-content-filter {
+    z-index: 10;
+    overflow: hidden;
+    transition: all .2s ease-out;
+}
+
+.cs-content-filter-active {
+    margin-left: 262px;
+}
+
+.cs-ngb-accordion-collapse {
+    transition: all .2s ease-in !important;
+}
+
+@media (max-width: 576px) {
+
+    .offcanvas {
+        --bs-offcanvas-width: 320px;
+        background-color: var(--#{$prefix}offcanvas-bg-color);
+
+        .custom-ngb-collapse {
+            width: 100%;
+
+            .custom-ngb-accorddion-item {
+                border: 1px solid var(--#{prefix}ag-cell-horizontal-border);
+            }
+        }
+    }
+}

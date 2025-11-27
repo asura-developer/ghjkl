@@ -1,0 +1,346 @@
+<ng-container *ngFor="let item of quotationBillData">
+  <div class="quotation-container">
+    <div class="header-table" >
+      <table>
+        <colgroup>
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+
+        </colgroup>
+        <tbody>
+        <tr>
+          <td colspan="3">
+            <div class="text-center pt-2">
+              <img src="./assets/images/logos/fwf_logo.png" alt="FWF Logo" class="img-fluid"
+                   style="width: 160px; height: auto;">
+            </div>
+          </td>
+          <td colspan="6">
+            <div class="text-center lh-sm pe-2">
+              <span class="font-size-15 fw-bold" style="font-family: 'Moul', serif !important;">អេហ្វ ដាប់បែលយូ អេហ្វ ហ៊្វុល វែល អេន នីស៊ីន ឡូជីស្ទីក </span><br>
+              <span class="font-size-15 fw-bold">FWF Full Well AND NISSHIN LOGISTICS Co.,Ltd</span><br>
+              <span class="font-size-11" style="font-family: 'Battambang', system-ui !important; font-weight: 400;">លេខអត្តសញ្ញាណកម្ម អតប (VATTIN) : <span
+                class="font-size-11">L001-100098630</span></span><br>
+              <span class="font-size-10" style="font-family: 'Battambang', system-ui !important; font-weight: 400;">អាសយដ្ធាន:#អគារ Time Square III ជាន់ទី១០ បន្ទាប់ E.F.G.H.I.J.K</span><br>
+              <span class="font" style="font-family: 'Battambang', system-ui !important; font-weight: 400;">ផ្លូវ ៣១៧ & ៣៥៥ សង្កាត់បឹងកក់១ ខណ្ឌទួលគោក, រាជធានីភ្នំពេញ</span><br>
+              <span class="font-size-10">Address: Building Time Square 3 , 10th Floor, Unit (E to K), St 317 & 355,</span><br>
+              <span class="font-size-10">Sangkat Boeung Kok 1, Khan Toul Kork, Phnom Penh, Cambodia</span><br>
+              <span class="font-size-10">Email : contact&#64;fullwell.biz &nbsp; &nbsp;website : www.fullwell.biz &nbsp;&nbsp; Tel : 855 23 882 528/628 </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="10" class="border-bottom border-black">
+
+          </td>
+        </tr>
+        <tr>
+          <td colspan="10" class="text-center p-3 text-decoration-underline font-size-22 fw-bold">Quotation</td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span class="fw-bold">Quotation To</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="4" class="fw-bold">{{item?.customerName}}</td>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span>Quotation №</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="2" class="fw-bold">{{item?.masterQuotationNumber}}</td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span>Address</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="4" rowspan="3">
+            {{item?.customerAddress}}
+          </td>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span>Effective Date</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="2">
+            {{ item?.activeAt ? (item.activeAt | date:'dd/MMM/yyyy') : '' }}
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2"></td>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span>Valid Until</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="2">
+            <span *ngIf="item?.expireAt">{{ item?.expireAt ? (item.expireAt | date:'dd/MMM/yyyy') : '' }}</span>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2"></td>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span>Issued Date</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="2">
+            <span *ngIf="item?.issuedAt">{{ item?.expireAt ? (item.expireAt | date:'dd/MMM/yyyy') : '' }}</span>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span>Contact Name</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="4">{{item?.contactName}}</td>
+          <td colspan="4" rowspan="3"></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span>Contact Phone</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="4">{{item?.contactPhone}}</td>
+
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span>Contact Email</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="4">{{item?.contactEmail}}</td>
+        </tr>
+        <tr>
+          <td colspan="10" class="fw-bold pt-2">Shipment Detail</td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span>Commodity</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="4">
+            <ng-container *ngIf="item?.quotationCommodities?.length; else noCommodity">
+            <span *ngFor="let item of item?.quotationCommodities; let i = index">
+              {{ item?.commodity?.commodityTitle }}<span *ngIf="i < item?.quotationCommodities?.length - 1">, </span>
+            </span>
+            </ng-container>
+            <ng-template #noCommodity></ng-template>
+          </td>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span>Shipment Type</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="2" class="fw-bold">{{item?.shipmentService?.shipmentServiceTitle}}</td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span>Origin</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="4">
+            {{
+              [
+                item?.originVillage?.villageTitle,
+                item?.originCommune?.communeTitle,
+                item?.originDistrict?.districtTitle,
+                item?.originProvince?.provinceTitle,
+                item?.originCountry?.countryTitle
+              ].filter(Boolean).join(', ') | uppercase
+            }}
+          </td>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span>Destination</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="2">
+            {{
+              [
+                item?.destinationVillage?.villageTitle,
+                item?.destinationCommune?.communeTitle,
+                item?.destinationDistrict?.districtTitle,
+                item?.destinationProvince?.provinceTitle,
+                item?.destinationCountry?.countryTitle
+              ].filter(Boolean).join(', ') | uppercase
+            }}
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span>Payment Term</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="4" class="fw-bold">{{item?.paymentTermSecond/86400}} Days</td>
+          <td colspan="3"></td>
+        </tr>
+        <tr>
+          <td colspan="10">&nbsp;</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="statement-table" >
+      <table>
+        <colgroup>
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+          <col class="col-width-5">
+        </colgroup>
+        <tbody>
+        <tr class="border border-black">
+          <th class="border text-end border-black">№</th>
+          <th colspan="11" class="border border-black">Description</th>
+          <th colspan="2" class="border border-black">Chargeable</th>
+          <th colspan="1" class="border border-black">Tax</th>
+          <th colspan="1" class="border border-black text-end">Qty</th>
+          <th colspan="2" class="border border-black text-end">Unit Price</th>
+          <th colspan="2" class="border border-black text-end">Amount</th>
+        </tr>
+
+        <ng-container *ngFor="let charge of item?.itemCharges; let sectionIndex = index">
+          <tr class="border border-black">
+            <td class="border border-black fw-bold" colspan="20">{{ charge?.sectionTitle }}</td>
+          </tr>
+          <ng-container *ngFor="let statement of charge?.statements; let i = index">
+            <tr
+              class="border border-black"
+
+            >
+              <td class="border border-black text-end">
+                {{ getStatementRowNumber(item, sectionIndex, i) }}
+              </td>
+              <td colspan="11" class="border border-black"><small>{{ statement?.statementTitle }}</small></td>
+              <td colspan="2" class="border border-black"><small>{{ statement?.chargeableOptionTitle }}</small></td>
+              <td colspan="1" class="border border-black text-end"><small>{{ statement?.vatRate }} %</small></td>
+              <td colspan="1" class="border border-black text-end"><small>{{ statement?.quantity }}</small></td>
+              <td colspan="2" class="border border-black text-end"><small>{{ statement?.amountUsd.toFixed(2) }} {{item?.currency?.currencySymbol}}</small></td>
+              <td colspan="2" class="border border-black text-end"><small>{{ statement?.totalAmountUsd.toFixed(2) }} {{item?.currency?.currencySymbol}}</small></td>
+            </tr>
+          </ng-container>
+        </ng-container>
+        <ng-template #noStatement></ng-template>
+
+        <tr class="border border-black text-end">
+          <td colspan="15" class="border border-black border-end-0"></td>
+          <td colspan="3">Sub Total</td>
+          <td colspan="2" class="border border-black">{{item?.totalAmount.toFixed(2)}} {{item?.currency?.currencySymbol}}</td>
+        </tr>
+        <tr class="border border-black text-end">
+          <td colspan="15" class="border border-black border-end-0"></td>
+          <td colspan="3">VAT({{item?.vatRate}}%)</td>
+          <td colspan="2" class="border border-black">{{item?.vatAmount.toFixed(2)}} {{item?.currency?.currencySymbol}}</td>
+        </tr>
+        <tr class="border border-black text-end py-5">
+          <td colspan="15" class="border border-black border-end-0"></td>
+          <td colspan="3" class="fw-bold">Grand Total</td>
+          <td colspan="2" class="border border-black fw-bold">{{item?.grandTotalAmount.toFixed(2)}} {{item?.currency?.currencySymbol}}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div *ngIf="item?.quotationRemark" class="remark-section py-5" [ngStyle]="getTotalStatements(item) > 18 ? {'page-break-before': 'always'} : {}" >
+      <p class="fw-bold">Remark:</p>
+      <ul class="remark-list ps-4">
+        <li *ngFor="let remark of (item?.quotationRemark?.split('\n') || [])" class="mb-1">
+          {{ remark }}
+        </li>
+      </ul>
+    </div>
+    <div [ngClass]="item?.quotationRemark ? 'pt-5' : 'signature-section'">
+      <table>
+        <colgroup>
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+        </colgroup>
+        <tbody>
+        <tr>
+          <td colspan="4" class="border-bottom border-black"></td>
+          <td colspan="2"></td>
+          <td colspan="4" class="border-bottom border-black">
+          </td>
+        </tr>
+        <tr>
+          <td colspan="4">Signed & Stamp</td>
+          <td colspan="2"></td>
+          <td colspan="4">Signed & Stamp</td>
+        </tr>
+        <tr>
+          <td colspan="5">
+            Name & Position: {{ item?.contactName }}<ng-container *ngIf="item?.customerPosition"> ({{ item.customerPosition }})</ng-container>
+          </td>
+          <td></td>
+          <td colspan="4">
+            Name & Position: {{ item?.createdBy?.username }}
+            <ng-container *ngIf="item?.createdBy?.companyUserPosition?.userPositionTitle">
+              ({{ item.createdBy.companyUserPosition.userPositionTitle }})
+            </ng-container>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="4" class="fw-bold">{{ item?.customerName }}</td>
+          <td colspan="2"></td>
+          <td colspan="4" class="fw-bold">FWF Full Well and Nisshin Logistics Co.,Ltd</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ng-container>

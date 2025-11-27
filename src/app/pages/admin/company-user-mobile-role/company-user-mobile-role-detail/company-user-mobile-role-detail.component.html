@@ -1,0 +1,255 @@
+<div class="app-content">
+
+    <content-header
+        [functionStatus]="2"
+        [operationStatus]="operationStatus"
+        [id]="companyMobileRoleId ?? null"
+        [saved]="saved"
+        [title]="'Mobile Role Detail'"
+        [newFunctionCode]="'NEWMBR'"
+        [unlockFunctionCode]="'UNLMBR'"
+        [copyFunctionCode]="'CPYMBR'"
+        [saveFunctionCode]="'SAVMBR'"
+        [printFunctionCode]="'PRNMBR'"
+        [deleteFunctionCode]="'DELMBR'"
+        [importFunctionCode]="'IMPMBR'"
+        [exportFunctionCode]="'EXPMBR'"
+        (newAction)="newAction($event)"
+        (saveAction)="saveAction($event)"
+        (unlockAction)="unlockAction($event)">
+    </content-header>
+
+    <div class="container-xxl">
+        <div class="card m-3">
+            <form #f="ngForm">
+                <div class="card-header align-items-center d-flex">
+                    <!-- <div class="card-title mb-0 flex-grow-1">
+                        <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                            <i class="bi bi-list-check"></i>
+                        </button>
+                        <span>&nbsp;&nbsp;</span>
+                    </div> -->
+                    <div class="flex-shrink-0">
+                        <ul ngbNav #cardHeader="ngbNav"
+                            [destroyOnHide]="false"
+                            [activeId]="1"
+                            (navChange)="navItemIndexChanged($event)"
+                            class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+                            <li [ngbNavItem]="1">
+                                <a ngbNavLink>
+                                        <span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                                    <span class="d-none d-sm-block">Data</span>
+                                </a>
+                                <ng-template ngbNavContent>
+                                    <div class="row">
+                                        <label class="form-label h6 text-primary my-1">General Information</label>
+
+                                        <div class="col-sm-12 col-md-3 my-1">
+                                            <label class="form-label">Role Code <span class="text-danger">*</span> ({{ maxCodeLength - (companyMobileRoleCode?.length ?? 0)}})</label>
+                                            <div class="position-relative">
+                                                <input type="text"
+                                                    appInputValidator
+                                                    [validationType]="'code'"
+                                                    [name]="'mobileRoleCode'"
+                                                    class="form-control form-control-sm pe-4"
+                                                    [disabled]="!(notAllowedEdit)"
+                                                    [(ngModel)]="companyMobileRoleCode"
+                                                    [placeholder]="'Role code'"
+                                                    [class.is-invalid]="submitted && f.form.controls['mobileRoleCode']?.errors" required/>
+                                                @if(companyMobileRoleCode && companyMobileRoleCode?.length > 0 && notAllowedEdit) {
+                                                    <span role="button" class="close-icon-input-text badge" (click)="companyMobileRoleCode=''">
+                                                        <i class="bi bi-x-lg"></i>
+                                                    </span>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <label class="form-label">Role Title <span class="text-danger">*</span> ({{ maxTitleLength - (roleTitle?.length ?? 0)}})</label>
+                                            <div class="input-group">
+                                                <input type="text"
+                                                    class="form-control form-control-sm pe-4"
+                                                    [disabled]="!(allowedEdit)"
+                                                    name="{{ 'role title' }}"
+                                                    [(ngModel)]="roleTitle"
+                                                    [placeholder]="'Role title'"
+                                                    [maxlength]="maxTitleLength"
+                                                    [class.is-invalid]="submitted && f.form.controls['role title']?.errors" required/>
+                                                @if(roleTitle && roleTitle?.length > 0 && allowedEdit) {
+                                                    <span role="button" class="close-icon-typeahead badge" (click)="roleTitle=''">
+                                                        <i class="bi bi-x-lg"></i>
+                                                    </span>
+                                                }
+                                                <button type="button"
+                                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                    [disabled]="!(allowedEdit && companyMobileRoleId)"
+                                                    (click)="addTitleLanguageAction()"><i class="bi bi-translate"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr>
+                                    <div class="row">
+                                        <label class="form-label h6 text-primary my-1">Status</label>
+
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <div>
+                                                <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                                                <input type="datetime-local"
+                                                    class="form-control form-control-sm"
+                                                    [disabled]="!(allowedEdit)"
+                                                    name="active at"
+                                                    [(ngModel)]="activeAt"
+                                                    required
+                                                    [class.is-invalid]="submitted && f.form.controls['active at']?.errors">
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <div>
+                                                <label class="form-label">Expired Date</label>
+                                                <input type="datetime-local"
+                                                    class="form-control form-control-sm"
+                                                    [disabled]="!(allowedEdit)"
+                                                    name="expire at"
+                                                    [(ngModel)]="expireAt">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <br>
+                                    <div class="row">
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <label class="form-label">Mobile Role Status</label>
+                                            <div class="form-check mb-3">
+                                                <input id="mobileRoleStatus"
+                                                    type="checkbox"
+                                                    class="form-check-input"
+                                                    [disabled]="!(allowedEdit)"
+                                                    name="mobileRoleStatus"
+                                                    [(ngModel)]="enableStatus">
+                                                <label for="mobileRoleStatus" class="form-check-label">{{ enableStatus ? 'Enable' : 'Disabled' }}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </li>
+                            <li [ngbNavItem]="2">
+                                <a ngbNavLink>
+                                    <span class="d-block d-sm-none"><i class="bi bi-gear-fill"></i></span>
+                                    <span class="d-none d-sm-block">Group & Function</span>
+                                </a>
+                                <ng-template ngbNavContent>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-5 pe-md-0">
+                                            <div class="input-group mb-2">
+                                                <input type="text"
+                                                    class="form-control form-control-sm"
+                                                    name="{{ 'search module' }}"
+                                                    [(ngModel)]="search"
+                                                    (input)="onSearchValueChanged()"
+                                                    placeholder="Search ..." />
+
+                                                <button type="button"
+                                                    class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                                                    title="Add New Section"
+                                                    [disabled]="!(allowedEdit)"
+                                                    (click)="newMobileRoleSectionAction()">
+                                                    <i class="bi bi-plus"></i>
+                                                </button>
+                                            </div>
+                                            <one-grid
+                                                [ngStyle]="{ 'height': height }"
+                                                [defaultColumnDef]="defaultColumnDef"
+                                                [columnDefs]="mobileRoleColumnDefs"
+                                                [allowedEdit]="allowedEdit"
+                                                [submitted]="submitted"
+                                                [rowSelection]="'single'"
+                                                [context]="context"
+                                                [rowData]="rowMobileRoleData"
+                                                (suffixCellButtonClicked)="sectionTitleLanguageAction($event)"
+                                                (onRowDelete)="rowActionDeleted($event)"
+                                                (onRowGotoList)="onMobileRoleSelectionChanged($event)"
+                                                (onGridReady)="onMobileRoleSectionGridReady($event)">
+                                            </one-grid>
+                                        </div>
+                                        
+                                        <div class="col-sm-12 col-md-7">
+                                            <div class="mb-2">
+                                                <button type="button"
+                                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                    [disabled]="!(allowedAddFunction  && allowedEdit)"
+                                                    (click)="openCompanySystemAuthorityModal()">
+                                                    Add Function
+                                                </button>
+                                            </div>
+                                            <one-grid
+                                                [ngStyle]="{ 'height': height }"
+                                                [defaultColumnDef]="defaultColumnDef"
+                                                [columnDefs]="functionColumnDefs"
+                                                [allowedEdit]="allowedEdit"
+                                                [submitted]="submitted"
+                                                [context]="context"
+                                                [rowData]="rowFunctionData"
+                                                [rowSelection]="'multiple'"
+                                                (selectionChanged)="onFunctionSelectionChanged($event)"
+                                                (onRowDelete)="rowActionDeleted($event)"
+                                                (onGridReady)="onFunctionGridReady($event)">
+                                            </one-grid>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card m-3" *ngIf="companyMobileRoleId">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-6 col-md-9 d-flex align-items-center">
+                        <!-- <i class="bi bi-list-check"></i>
+                        <span>&nbsp;&nbsp;Operation</span> -->
+                        <h5 class="my-0">Operation</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-6 my-1">
+                        <div class="col-sm-12 mb-3">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="pr-3">Created By</td>
+                                        <td class="pr-3">:&nbsp;{{ (companyMobileRoleData?.createdBy) ? companyMobileRoleData?.createdBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Created Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (companyMobileRoleData?.createdAt) ? (companyMobileRoleData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated By</td>
+                                        <td class="pr-3">:&nbsp;{{ (companyMobileRoleData?.updatedBy) ? companyMobileRoleData?.updatedBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (companyMobileRoleData?.updatedAt) ? (companyMobileRoleData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

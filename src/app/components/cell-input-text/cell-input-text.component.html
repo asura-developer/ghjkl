@@ -1,0 +1,87 @@
+<!-- Status 1: Has event invokeTitleLanguageAction() and parentId required -->
+@if (params.status === 1 || params.status === 2) {
+  <div class="d-flex align-items-center h-100 nested-field">
+    <label class="form-label">{{ '' }}</label>
+    @if (params.status === 1) {
+      <div class="input-group rounded-0">
+        <input class="form-control form-control-sm rounded-0"
+               [name]="'cell' + params.colDef.field + '' + params.rowIndex"
+               [type]="params.type ?? 'text'"
+               [placeholder]="params.placeholder ?? ''"
+               [disabled]="!(params.data.allowedEdit && params.data.selected === 1)"
+               [(ngModel)]="value"
+               (ngModelChange)="invokeTextChanged($event)"
+               [class.is-invalid]="params.data.submitted && (params.data.allowedEdit) && params.data.f.form.controls['cell' + params.colDef.field + '' + params.rowIndex]?.errors"
+               [ngbTypeahead]="typeahead"
+               (selectItem)="selectItemTypeaheadChanged($event)"
+               [resultFormatter]="params.resultFormatter"
+               [inputFormatter]="params.inputFormatter"
+               [editable]="true"
+               [focusFirst]="true">
+        <button type="button"
+                [class]="'btn btn-primary btn-sm waves-effect waves-light px-1 rounded-0'"
+                [disabled]="!(params.data.allowedEdit && params.data.parentId)"
+                (click)="invokeTitleLanguageAction($event)"><i class="bi bi-translate"></i>
+        </button>
+      </div>
+    } @else if (params.status === 2) {
+      <div class="input-group rounded-0">
+        <input class="form-control form-control-sm rounded-0"
+               [name]="'cell' + params.colDef.field + '' + params.rowIndex"
+               [type]="params.type ?? 'text'"
+               [placeholder]="params.placeholder ?? ''"
+               [disabled]="true"
+               [(ngModel)]="value"
+               (ngModelChange)="invokeTextChanged($event)"
+               [class.is-invalid]="params.data.submitted && (params.data.allowedEdit) && params.data.f.form.controls['cell' + params.colDef.field + '' + params.rowIndex]?.errors">
+        <button type="button"
+                [class]="'btn btn-primary btn-sm waves-effect waves-light px-1 rounded-0'"
+                [disabled]="!(params.data.allowedEdit)"
+                (click)="invokeCellInputTextAction($event)"><i class="bi bi-three-dots-vertical"></i>
+        </button>
+      </div>
+    }
+  </div>
+} @else if (params.status === 3) {
+  <div class="d-flex align-items-center h-100 nested-field">
+    <label class="form-label">{{ '' }}</label>
+    <input class="form-control form-control-sm rounded-0 text-end"
+           appInputValidator
+           [validationType]="params?.validationType === 'number' ? 'number' : 'none'"
+           [name]="'cell' + params.colDef.field + '' + params.rowIndex"
+           [type]="params.type ?? 'text'"
+           [placeholder]="params.placeholder ?? ''"
+           [disabled]="!(params.data.allowedEdit && params.data.selected === 1) || (params.disabled)"
+           [(ngModel)]="value"
+           (ngModelChange)="invokeTextChanged($event)"
+           [class.is-invalid]="params.data.submitted && (params.data.allowedEdit) && params.data.f.form.controls['cell' + params.colDef.field + '' + params.rowIndex]?.errors">
+    <button type="button" *ngIf="params.uom_status == 1"
+            [class]="'btn btn-primary btn-sm waves-effect waves-light px-1 rounded-0'"
+            [disabled]="true"
+    >
+      {{ params?.data?.uom?.uomCode ? params.data.uom.uomCode : '' }}
+    </button>
+    <button type="button" *ngIf="params.currency_status == 1"
+            [class]="'btn btn-primary btn-sm waves-effect waves-light px-1 rounded-0'"
+            [disabled]="true"
+    >
+      {{ params?.data?.currency?.currencyCode ? params.data.currency.currencyCode : '' }}
+    </button>
+  </div>
+
+} @else {
+  <div class="d-flex align-items-center h-100 nested-field">
+    <label class="form-label">{{ '' }}</label>
+    <input class="form-control form-control-sm rounded-0"
+           [ngClass]="params?.validationType === 'number' ? 'text-end' : ''"
+           appInputValidator
+           [validationType]="params?.validationType === 'number' ? 'number' : params?.validationType === 'code' ? 'code' : 'none'"
+           [name]="'cell' + params.colDef.field + '' + params.rowIndex"
+           [type]="params.type ?? 'text'"
+           [placeholder]="params.placeholder ?? ''"
+           [disabled]="!(params.data.allowedEdit && params.data.selected === 1) || (params.data.parentId && params.unique)"
+           [(ngModel)]="value"
+           (ngModelChange)="invokeTextChanged($event)"
+           [class.is-invalid]="params.data.submitted && (params.data.allowedEdit) && params.data.f.form.controls['cell' + params.colDef.field + '' + params.rowIndex]?.errors">
+  </div>
+}

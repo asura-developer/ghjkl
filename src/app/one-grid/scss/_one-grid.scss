@@ -1,0 +1,667 @@
+// Header
+$header-cell-seperator-width: 1px;
+$header-cell-seperator-height: 100%;
+$header-cell-height: 30px;
+$header-cell-padding: 0px 8px;
+$one-grid-header-bg: var(--#{prefix}one-grid-header-bg);
+
+// Body
+$body-bg: var(--#{prefix}one-grid-bg);
+$border-color: var(--#{prefix}one-grid-border-color);
+$hover-color: var(--#{prefix}one-grid-hover-color);
+$active-color: var(--#{prefix}one-grid-active-color);
+$selected-color: var(--#{prefix}one-grid-hover-color);
+$text-color: var(--#{prefix}one-grid-text-color);
+
+// Row
+$row-odd-bg: var(--#{prefix}one-grid-row-odd-bg);
+$row-even-bg: var(--#{prefix}one-grid-row-even-bg);
+$row-action-btn-width-height: 20px;
+$row-action-btn-border-radius: 4px;
+
+// Cell 
+$cell-height: 26px;
+$cell-line-height: 1.2;
+$cell-item-space: 8px;
+$cell-padding: 0px 10px;
+$cell-selected-color: rgba(0, 120, 215, .2);
+$cell-selected-flush-color: rgba(0, 120, 215, .6);
+$cell-hover-color: var(--#{prefix}one-grid-hover-color);
+$cell-editing-background-color: var(--#{prefix}one-grid-editing-background-color);
+$cell-editing-border-color: var(--#{prefix}one-grid-editing-border-color);
+
+// Pagination
+$pagination-bg: var(--#{prefix}one-grid-pagination-bg);
+$pagination-active-bg: var(--#{prefix}one-grid-pagination-active-bg);
+$pagination-btn-color: var(--#{prefix}one-grid-pagination-btn-color);
+
+// Sync Global Scrollbar
+$scrollbar-size: 8px;
+$scrollbar-thumb-bg: var(--#{prefix}scrollbar-thumb-bg);
+$scrollbar-track-bg: var(--#{prefix}scrollbar-track-bg);
+$scrollbar-thumb-hover: var(--#{prefix}scrollbar-thumb-hover);
+$scrollbar-thumb-active: var(--#{prefix}scrollbar-thumb-active);
+
+// One Grid UI
+.one-grid {
+    height: inherit;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid $border-color;
+    border-radius: .25rem;
+
+    // One Grid Header UI
+    .one-grid-header {
+        overflow: hidden;
+        display: flex;
+        position: relative;
+        background-color: $one-grid-header-bg;
+        border-bottom: 1px solid $border-color;
+
+        .one-grid-header-viewport {
+            display: flex;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        // One Grid Header Row UI
+        .one-header-row {
+            position: relative;
+            display: flex;
+            width: inherit;
+
+            // One Grid Header Column UI
+            .one-grid-header-column {
+                position: relative;
+                width: inherit;
+                min-width: inherit;
+                max-width: inherit;
+                background-color: $one-grid-header-bg;
+                z-index: 100 !important;
+
+                &::after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    width: $header-cell-seperator-width;
+                    height: $header-cell-seperator-height;
+                    background-color: $border-color;
+                }
+
+                .one-grid-header-cell {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    height: $header-cell-height;
+                    padding: $header-cell-padding;
+                    font-weight: bold;
+                    line-height: $cell-line-height;
+                    color: $text-color;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+
+                    .one-grid-header-cell-group {
+                        display: flex;
+                        align-items: center;
+                    }
+
+                    .one-grid-header-menu-button {
+                        width: $row-action-btn-width-height;
+                        height: $row-action-btn-width-height;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        font-size: 16px;
+
+                        &:hover {
+                            cursor: pointer;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // One Grid Body UI
+    .one-grid-body {
+        height: inherit;
+        background-color: $body-bg;
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+
+        .one-grid-body-viewport {
+            width: 100%;
+            height: 100%;
+                
+            .one-row-detail-container {
+                width: 100%;
+                height: inherit;
+                padding: calc($cell-height / 2);
+                border-radius: $row-action-btn-border-radius;
+            }
+
+            &::-webkit-scrollbar-corner {
+                background: $body-bg;
+            }
+        }
+        
+        // One Grid Odd & Event Row UI
+        .one-row {
+            display: flex;
+            flex-wrap: nowrap;
+            width: fit-content;
+            height: $cell-height;
+            border-bottom: 1px solid $border-color;
+
+            .one-column {
+                min-width: inherit;
+                max-width: inherit;
+                position: relative;
+                display: flex;
+                margin: 0;
+                padding: 0;
+                height: $cell-height;
+
+                // One Grid Cell Typeahead Component
+                .one-dropdown-typeahead {
+                    min-width: inherit;
+                    max-width: inherit;
+                    height: $cell-height;
+                    padding: $cell-padding;
+                    display: flex;
+                    align-items: center;
+
+                    .cell-typeahead {
+                        
+                        background-color: transparent;
+                        border: none;
+                        width: 100%;
+                    }
+
+                    .cell-typeahead-reset {
+                        width: $row-action-btn-width-height;
+                        height: $row-action-btn-width-height;
+                        padding-left: $cell-item-space;
+                        padding-right: $cell-item-space;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        font-size: 10px;
+                    }
+
+                    .cell-typeahead-action {
+                        width: $row-action-btn-width-height;
+                        height: $row-action-btn-width-height;
+                        font-size: 10;
+                        border-radius: 4px;
+                        background-color: transparent;
+                        transition: all .1s ease-out;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        color: $primary;
+                        border: 1px solid $primary;
+
+                        &:hover {
+                            color: $white;
+                            background-color: $primary;
+                        }
+                    }
+
+                    .dropdown-menu.show {
+                        font-size: 12px;
+                        z-index: 2;
+
+                        .dropdown-item {
+                            padding: 0.05rem 0.5rem;
+                            color: $text-color;
+
+                            &.active {
+                                --bs-text-opacity: 1;
+                                color: rgba(var(--bs-primary-rgb), var(--bs-text-opacity));
+                            }
+                        }
+                    }
+                }
+
+                .one-cell {
+                    position: relative;
+                    display: flex;
+                    align-items: center;
+                    width: calc(100% - 1px);
+                    height: $cell-height;
+                    padding: $cell-padding;
+
+                    &.align-content-left {
+                        justify-content: flex-start;
+                        text-align: start;
+                    }
+
+                    &.align-content-center {
+                        justify-content: center;
+                        text-align: center;
+                    }
+
+                    &.align-content-right {
+                        justify-content: flex-end;
+                        text-align: end;
+                    }
+
+                    &.one-cell-allowed-edit-active::after {
+                        content: '';
+                        position: absolute;
+                        top: 4px;
+                        right: 4px;
+                        width: 4px;
+                        height: 4px;
+                        border-radius: 2px;
+                        background-color: $success;
+                        opacity: .5;
+                    }
+
+                    .cell-group-renderer {
+                        width: inherit;
+                        display: flex;
+                        justify-content: flex-end;
+                        align-items: center;
+                        height: $cell-height;
+                        margin-right: $cell-item-space;
+
+                        .expansion-icon {
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            width: $row-action-btn-width-height;
+                            height: $row-action-btn-width-height;
+                            border-radius: $row-action-btn-border-radius;
+                            transition: transform 0.2s ease-in-out;
+
+                            &:hover {
+                                cursor: pointer;
+                            }
+                        }
+
+                        .expansion-icon {
+                            &.node-expanded {
+                                transform: rotate(90deg);
+                            }
+                        }
+                    }
+
+                    .one-cell-text {
+                        line-height: $cell-line-height;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+
+                        &.one-cell-placeholder {
+                            opacity: .5 !important;
+                        }
+                    }
+                }
+
+                // One Grid Status UI
+                .one-cell-status {
+                    min-width: inherit;
+                    max-width: inherit;
+                    height: $cell-height;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    padding-left: $cell-item-space;
+                    padding-right: $cell-item-space;
+
+                    .one-cell-status-body {
+                        width: 100%;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        height: $row-action-btn-width-height;
+                        border-radius: $row-action-btn-border-radius;
+                        color: #f9f9f9;
+                    }
+                }
+
+                .one-column-drag-icon {
+                    width: $row-action-btn-width-height;
+                    height: $cell-height;
+                    display: flex;
+                    justify-content: flex-end;
+                    align-items: center;
+
+                    &:hover {
+                        cursor: grab;
+                    }
+                }
+
+                &.one-column-border-top {
+
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        height: 1px;
+                        width: 100%;
+                        background-color: $border-color;
+                    }
+                }
+
+                &::after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    width: 1px;
+                    background-color: $border-color;
+                    height: $cell-height;
+                }
+
+                &.one-cell-invalid {
+                    border: 1px solid $danger;
+                }
+
+                // One Grid Cell Edit UI
+                & > .one-cell-input {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: calc(100% - 1px);
+                    height: 100%;
+                    padding: 0px 6px;
+                    background-color: var(--#{$prefix}input-bg);
+                    border: 1px solid $success;
+                    border-radius: 4px;
+                    z-index: 5;
+                }
+            }
+
+            &:hover {
+                background-color: $hover-color !important;
+            }
+
+            &:nth-child(odd) {
+                background-color: $row-odd-bg;
+            }
+
+            &:nth-child(even) {
+                background-color: $row-even-bg;
+            }
+        }
+
+        .one-row-selected {
+            background-color: $selected-color !important;
+        }
+    }
+
+    // One Grid Row Action Button UI
+    .btn-action-container {
+        display: flex;
+        justify-content: start;
+
+        .btn-action {
+            margin: 0;
+            padding: 0;
+            margin-left: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: $row-action-btn-width-height;
+            height: $row-action-btn-width-height;
+            font-size: 10;
+            border-radius: 4px;
+            background-color: transparent;
+            transition: all .1s ease-out;
+
+            &.btn-action-primary {
+                color: $primary;
+                border: 1px solid $primary;
+
+                &:hover {
+                    color: $white;
+                    background-color: $primary;
+                }
+            }
+
+            &.btn-action-success {
+                color: $success;
+                border: 1px solid $success;
+
+                &:hover {
+                    color: $white;
+                    background-color: $success;
+                }
+            }
+
+            &.btn-action-warning {
+                color: $warning;
+                border: 1px solid $warning;
+
+                &:hover {
+                    color: $white;
+                    background-color: $warning;
+                }
+            }
+
+            &.btn-action-danger {
+                color: $danger;
+                border: 1px solid $danger;
+
+                &:hover {
+                    color: $white;
+                    background-color: $danger;
+                }
+            }
+        }
+    }
+
+    // One Grid Pagination UI
+    .one-grid-pagination {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 40px;
+        padding: 0 8px;
+        border-top: 1px solid $border-color;
+        background-color: $pagination-bg;
+        z-index: 4;
+
+        // One Grid Pagination Row UI
+        .one-pagination-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            height: 100%;
+
+            .one-pagination-columns-group {
+                display: flex;
+                align-items: center;
+                margin-left: 16px;
+
+                .one-pagination-column {
+                    display: flex;
+                    align-items: center;
+
+                    .one-pagination-btn {
+                        cursor: pointer;
+                        width: $row-action-btn-width-height;
+                        height: $row-action-btn-width-height;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        font-weight: bold;
+                        border: none;
+                        color: $pagination-btn-color;
+                        background-color: transparent;
+                        font-size: .8rem;
+                    }
+
+                    & select {
+                        width: fit-content;
+                        padding: 2px 4px;
+                        background-color: transparent;
+                        border-radius: $row-action-btn-border-radius;
+                        border-color: $border-color;
+                        background-color: $pagination-bg;
+                    }
+                }
+            }
+        }
+    }
+
+    // One Grid Checkbox UI
+    .one-grid-checkbox {
+        margin: 0;
+        padding: 0;
+        height: inherit;
+        display: flex;
+        justify-content: center;
+
+        input[type='checkbox'] {
+            cursor: pointer;
+            position: relative;
+            appearance: none;
+            width: $row-action-btn-width-height;
+            height: $row-action-btn-width-height;
+            border: 2px solid $border-color;
+            border-radius: $row-action-btn-border-radius;
+            font-size: 10px;
+            opacity: 1;
+
+            &:indeterminate {
+                background-color: $row-even-bg;
+                border-color: $border-color;
+
+                &:indeterminate::after {
+                    content: '–';
+                    color: $border-color;
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: medium;
+                    font-weight: bold;
+                }
+            }
+
+            &:checked {
+                background-color: $primary;
+                border-color: $primary;
+
+                &:checked::after {
+                    content: '✔';
+                    color: #fff;
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                }
+            }
+        }
+    }
+
+    // Drag & Drop Feature
+    .one-row-dragging {
+        opacity: 0.6;              /* fade */
+        border: 1px dashed #007bff !important;
+        border-radius: ra;
+        cursor: grabbing;
+    }
+
+    .drop-valid {
+        border: 2px solid green;
+        background-color: rgba(0, 255, 0, 0.1);
+    }
+
+    .drop-invalid {
+        border: 2px solid red;
+        background-color: rgba(255, 0, 0, 0.1);
+    }
+
+    // Utilities Class
+    .hidden {
+        display: none;
+    }
+
+    .disabled {
+        pointer-events: none;
+        cursor: not-allowed;
+        opacity: .5 !important;
+    }
+
+    .one-warning-bg {
+        background-color: $warning;
+    }
+
+    .one-success-bg {
+        background-color: $success;
+    }
+
+    .one-cell-margin-left {
+        margin-left: $cell-item-space;
+    }
+
+    .one-cell-margin-right {
+        margin-right: $cell-item-space;
+    }
+
+    .one-cell-selected {
+        background-color: $cell-selected-color;
+    }
+
+    .one-cell-invalid {
+        border: 1px solid red;
+    }
+
+    // Flush Animation For Copy Event Feedback
+    .one-cell-copied {
+        animation: flashCopied .5s ease-in-out;
+    }
+
+    @keyframes flashCopied {
+        0% {
+            background-color: $cell-selected-flush-color;
+        }
+        100% {
+            background-color: $cell-selected-color;
+        }
+    }
+
+    // Placeholder Disply Empty Rows Data Message
+    .one-grid-empty {
+        padding-top: $header-cell-height;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+
+        .one-grid-empty-message-fade-in {
+            line-height: $cell-line-height;
+            font-size: .6rem;
+            opacity: 0;
+            animation: fadeIn .4s ease forwards;
+        }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+}

@@ -1,0 +1,57 @@
+<div class="one-grid-pagination">
+    <div class="one-pagination-row">
+        @if (paginate?.firstRowIndex > 0 && paginate?.lastRowIndex > 0 && paginate?.total > 0) {
+            <div class="one-pagination-columns-group">
+                <div class="one-pagination-column">
+                    <span>{{ paginate?.firstRowIndex }}</span>
+                    <span>-</span>
+                    <span>{{ paginate?.lastRowIndex }}</span>
+                    &nbsp;<span>/</span>&nbsp;
+                    <span>{{ paginate?.total }}</span>
+                </div>
+            </div>
+        }
+        <div class="one-pagination-columns-group">
+            <div class="one-pagination-column">
+                <button 
+                    class="one-pagination-btn"
+                    (click)="goToFirstPage()"
+                    [class.disabled]="!(paginate?.perPage < paginate?.total && paginate?.currentPage > 1)">
+                    <i class="bi bi-chevron-bar-left"></i>
+                </button>
+                <button
+                    class="one-pagination-btn"
+                    (click)="goToPreviousPage()"
+                    [class.disabled]="!(paginate?.perPage < paginate?.total && paginate?.currentPage > 1)">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+            </div>
+            <div class="one-pagination-column">
+                &nbsp;{{ paginate?.currentPage }}<span>/</span>{{ paginate?.lastPage }}&nbsp;
+            </div>
+            <div class="one-pagination-column">
+                <button
+                    class="one-pagination-btn"
+                    (click)="goToNextPage()"
+                    [class.disabled]="!(paginate?.perPage < paginate?.total && paginate?.currentPage < paginate?.lastPage)">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+                <button
+                    class="one-pagination-btn"
+                    (click)="goToLastPage()"
+                    [class.disabled]="!(paginate?.perPage < paginate?.total && paginate?.currentPage < paginate?.lastPage)">
+                    <i class="bi bi-chevron-bar-right"></i>
+                </button>
+            </div>
+            <div class="one-pagination-columns-group">
+                <div class="one-pagination-column">
+                    <select id="row-per-page" [value]="pageSize" (change)="onPageSizeChange($event)">
+                        @for (size of pageSizeOptions; track $index) {
+                            <option [value]="size">{{ size }} rows</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

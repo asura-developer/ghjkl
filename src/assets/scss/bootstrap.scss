@@ -1,0 +1,20 @@
+//Core files
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "variables";
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import 'ngx-toastr/toastr';
+@import 'ngx-toastr/toastr-bs5-alert';
+@import "@angular/cdk/overlay-prebuilt.css";
+
+@import "custom/components/reboot";
+@import "custom/components/backgrounds";
+@import "custom/components/buttons";
+@import "custom/components/input-group";
+@import "custom/components/breadcrumb";
+@import "custom/components/dropdown";
+@import "custom/components/dropdown-typeahead";
+@import "custom/components/modal-check-box";
+@import "custom/components/accordion-filter";
+@import "custom/components/custom-angular-cdk";

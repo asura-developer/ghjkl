@@ -1,0 +1,34 @@
+<div class="one-dropdown-typeahead" [style.minWidth.px]="params.columnDef.minWidth" [style.maxWidth.px]="params.columnDef.maxWidth">
+  <ng-template #rtAgent let-r="result" let-t="term">
+    <ngb-highlight [result]="r.agentCode" [term]="t"></ngb-highlight>
+    <ngb-highlight [result]="r.agentName ? ((r.agentCode ? ', ' : '') + r.agentName) : null" [term]="t"></ngb-highlight>
+  </ng-template>
+
+  <label [for]="params.node.rowId"></label>
+
+  <input
+    [id]="params.node.rowId"
+    class="cell-typeahead"
+    type="text"
+    [name]="'agentDisplayValue'"
+    [(ngModel)]="agentDisplayValue"
+    [ngbTypeahead]="typeaheadSetAgent"
+    [resultTemplate]="rtAgent"
+    (selectItem)="selectItemAgentChanged($event)"
+    (focusout)="focusoutAgent()"
+    placeholder="Agent"/>
+
+  @if (agent && agent.agentId && params?.context?.componentParent?.allowedEdit) {
+    <span role="button" class="cell-typeahead-reset" (click)="resetAgentSelection()">
+      <i class="bi bi-x-lg"></i>
+    </span>
+  }
+
+  <button
+    type="button"
+    class="cell-typeahead-action"
+    [class.disabled]="!(params.context.componentParent.allowedEdit)"
+    (click)="buttonSelectAgentClicked()">
+    <i class="bi bi-three-dots-vertical"></i>
+  </button>
+</div>

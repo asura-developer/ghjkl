@@ -1,0 +1,40 @@
+<div class="d-flex align-items-center h-100">
+
+    <div *ngIf="(params.data && params.data.closed_status == 0); else elseOperation">
+
+        <button *ngIf="( params.data.checkin_status == 0 && params.data.checkout_status == 0); else elseCheckin"
+            [disabled]="!(params.data && params.data.checkin_status == 0)"
+            type="button" class="btn btn-outline-primary btn-xs me-1" (click)="invokeRowCheckIn()">
+            <i class="fas fa-sign-in-alt"></i>
+        </button>
+        <ng-template #elseCheckin>
+            <button [disabled]="true" type="button" class="btn btn-outline-primary btn-xs me-1"><i class="fas fa-sign-out-alt"></i></button>
+        </ng-template>
+
+        <button *ngIf="(params.data.checkin_status == 1 && params.data.checkout_status == 0); else elseReceipt"
+            [disabled]="!(params.data && params.data.checkout_status == 0)"
+            type="button" class="btn btn-outline-success btn-xs me-1" (click)="invokeRowRenewTransaction()">
+            <i class="fas fa-receipt"></i>
+        </button>
+        <ng-template #elseReceipt>
+            <button [disabled]="true" type="button" class="btn btn-outline-success btn-xs me-1"><i class="fas fa-receipt"></i></button>
+        </ng-template>
+
+        <button *ngIf="(params.data.checkin_status == 1 && params.data.checkout_status == 0); else elseCheckout"
+            [disabled]="!(params.data && params.data.checkout_status == 0)"
+            type="button" class="btn btn-outline-danger btn-xs me-1" (click)="invokeRowCheckOut()">
+            <i class="fas fa-sign-out-alt"></i>
+        </button>
+        <ng-template #elseCheckout>
+            <button [disabled]="true" type="button" class="btn btn-outline-danger btn-xs me-1"><i class="fas fa-sign-out-alt"></i></button>
+        </ng-template>
+
+    </div>
+
+    <ng-template #elseOperation>
+        <button [disabled]="true" type="button" class="btn btn-outline-primary btn-xs me-1"><i class="fas fa-sign-in-alt"></i></button>
+        <button [disabled]="true" type="button" class="btn btn-outline-success btn-xs me-1"><i class="fas fa-receipt"></i></button>
+        <button [disabled]="true" type="button" class="btn btn-outline-danger btn-xs me-1"><i class="fas fa-sign-out-alt"></i></button>
+    </ng-template>
+    
+</div>

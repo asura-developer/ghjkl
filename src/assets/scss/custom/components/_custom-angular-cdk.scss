@@ -1,0 +1,92 @@
+
+
+.cdk-drag-preview {
+    background-color: var(--#{$prefix}header-bg);
+    overflow: hidden;
+    padding-top: 4px;
+    list-style-type: none;
+    border-radius: 2px;
+    box-shadow: 
+        0 5px 5px -3px rgba(0, 0, 0, 0.2),
+        0 8px 10px 1px rgba(0, 0, 0, 0.14),
+        0 3px 14px 2px rgba(0, 0, 0, 0.12);
+}
+
+.cdk-drag-preview::before {
+    content: "";
+    background-color: $blue;
+    width: 100%;
+    height: 4px;
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.cdk-drag-placeholder {
+    opacity: 0.4;
+}
+
+.cdk-drag-placeholder::before {
+    content: "";
+    background-color: $blue;
+    width: 100%;
+    height: 4px;
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.cdk-drag-animating {
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drop-list-dragging .nav-item:not(.cdk-drag-placeholder){
+    
+    transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drag-disabled {
+    
+    cursor: not-allowed;
+    user-select: none;
+}
+
+// Context Menu
+.context-menu {
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 200px;
+    max-width: 280px;
+    border: 1px solid var(--#{$prefix}border-color);
+    background-color: var(--#{$prefix}header-bg);
+    border-radius: 8px;
+}
+
+.context-menu-item {
+    color: var(--#{prefix}text-body);
+    background-color: transparent;
+    cursor: pointer;
+    border: none;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    flex: 1;
+}
+
+.context-menu-item:hover {
+    background-color: var(--#{prefix}context-menu-item-hover) !important;
+}
+
+.context-menu-item:active {
+    background-color: var(--#{prefix}context-menu-item-hover) !important;
+}
+
+// handle overlay backdrop
+.cdk-overlay-backdrop {
+    
+    background: rgba(0, 0, 0, 0.2) !important;
+    pointer-events: auto;
+}

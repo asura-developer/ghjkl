@@ -1,0 +1,228 @@
+<div class="p-3">
+  <div class="modal-header justify-content-center">
+    <h5 class="modal-title mt-0">New Shipment Operation</h5>
+    <button type="button"
+            class="btn btn-close btn-outline-secondary"
+            (click)="modal.close('close from x button')">
+    </button>
+  </div>
+
+  <div class="card my-3">
+    <form #f="ngForm">
+      <!-- card body -->
+      <div class="card-body">
+        <ng-template #rtCompanyCustomer let-r="result" let-t="term">
+          <ngb-highlight [result]="r.fullName" [term]="t"></ngb-highlight>
+          <ngb-highlight [result]="r.fullName ? ((r.accountNumber ? ', ' : '') + r.fullName) : null"
+                         [term]="t"></ngb-highlight>
+        </ng-template>
+
+        <ng-template #rtQuotation let-r="result" let-t="term">
+          <ngb-highlight [result]="r.masterQuoteNumber" [term]="t"></ngb-highlight>
+          <ngb-highlight [result]="r.fullName ? ((r.masterQuoteNumber ? ', ' : '') + r.fullName) : null"
+                         [term]="t"></ngb-highlight>
+        </ng-template>
+
+        <ng-template #rtLogisticService let-r="result" let-t="term">
+          <ngb-highlight [result]="r.logisticServiceCode" [term]="t"></ngb-highlight>
+          <ngb-highlight
+            [result]="r.logisticServiceTitle ? ((r.logisticServiceCode ? ', ' : '') + r.logisticServiceTitle) : null"
+            [term]="t"></ngb-highlight>
+        </ng-template>
+
+        <ng-template #rtShippingService let-r="result" let-t="term">
+          <ngb-highlight [result]="r.cargoServiceCode" [term]="t"></ngb-highlight>
+          <ngb-highlight
+            [result]="r.shippingServiceTitle ? ((r.cargoServiceCode ? ', ' : '') + r.shippingServiceTitle) : null"
+            [term]="t"></ngb-highlight>
+        </ng-template>
+
+        <div class="row">
+          <label class="form-label h6 text-primary my-1">General Information</label>
+
+          <div class="col-sm-12 col-md-6">
+            <div class="row">
+              <div class="col-sm-12 my-1">
+                <label class="form-label">Job Number</label>
+                <div class="position-relative">
+                  <input type="text"
+                         class="form-control form-control-sm pe-4"
+                         name="jobNumber"
+                         [disabled]="true"
+                         [(ngModel)]="jobNumber"
+                         placeholder="Auto Generated"
+                         [maxlength]="maxCodeLength"
+                         [class.is-invalid]="submitted && f.form.controls['jobNumber']?.errors" required/>
+                  @if(jobNumber && jobNumber.length > 0 && notAllowEdit) {
+                    <span role="button" class="close-icon-input-text badge" (click)="jobNumber=''">
+                                            <i class="bi bi-x-lg"></i>
+                                        </span>
+                  }
+                </div>
+              </div>
+              <div class="col-sm-12 my-1">
+                <label class="form-label">Customer</label>
+                <div class="input-group">
+                  <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                    <i class="bi bi-person"></i>
+                  </button>
+                  <input type="text" id="customer"
+                         [class]="'form-control form-control-sm pe-4'"
+                         [name]="'customer'"
+                         [ngModel]="customer && customer.customerName  ? customer.customerName : null"
+                         [ngbTypeahead]="typeaheadSetCompanyCustomer"
+                         [resultTemplate]="rtCompanyCustomer"
+                         [readOnly]="false"
+                         [editable]="!(allowedEdit)"
+                         [disabled]="!(allowedEdit)"
+                         (selectItem)="selectItemCompanyCustomerChanged($event)"
+                         (focusout)="focusoutCompanyCustomer()"
+                         [placeholder]="'Customer'"
+                         [class.is-invalid]="submitted && f.form.controls['customer']?.errors"/>
+                  <button type="button"
+                          [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                          [disabled]="!(allowedEdit)"
+                          (click)="buttonSelectCompanyCustomerClicked()"
+                          [tabIndex]="'-1'">
+                    <i class="bi bi-three-dots-vertical"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-sm-12 my-1">
+                <label class="form-label" for="logisticService">Logistic Service</label>
+                <div class="input-group">
+                  <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                    <i class="bi bi-arrows-angle-contract"></i>
+                  </button>
+                  <input type="text" id="logisticService"
+                        [class]="'form-control form-control-sm pe-4'"
+                        [name]="'logisticService'"
+                        [ngModel]="logisticsService && logisticsService.logisticServiceTitle ? logisticsService.logisticServiceTitle : null"
+                        [ngbTypeahead]="typeaheadSetLogisticService"
+                        [resultTemplate]="rtLogisticService"
+                        [readOnly]="false"
+                        [editable]="!(allowedEdit)"
+                        [disabled]="!(allowedEdit)"
+                        (selectItem)="selectItemLogisticServiceChanged($event)"
+                        (focusout)="focusoutLogisticService()"
+                        [placeholder]="'Logistic Service'"
+                        [class.is-invalid]="submitted && f.form.controls['logisticService']?.errors"/>
+                  @if (logisticsService && logisticsService.logisticServiceId && allowedEdit) {
+                    <span role="button" class="close-icon-typeahead badge"
+                          (click)="resetLogisticServiceSelection()">
+                      <i class="bi bi-x-lg"></i>
+                    </span>
+                  }
+                  <button type="button"
+                          [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                          [disabled]="!(allowedEdit)"
+                          (click)="buttonSelectLogisticServiceClicked()"
+                          [tabIndex]="'-1'">
+                    <i class="bi bi-three-dots-vertical"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-12 col-md-6">
+            <div class="row">
+              <div class="col-sm-12 my-1">
+                <label class="form-label">Tracking Number</label>
+                <div class="input-group">
+                  <input type="text"
+                         class="form-control form-control-sm pe-4"
+                         name="trackingNumber"
+                         [disabled]="true"
+                         [(ngModel)]="trackingNumber"
+                         [placeholder]="'Auto Generated'"
+                         [maxlength]="maxTitleLength"
+                         [class.is-invalid]="submitted && f.form.controls['trackingNumber']?.errors" required/>
+                  @if(trackingNumber && trackingNumber.length > 0 && allowedEdit) {
+                    <span role="button" class="close-icon-typeahead badge" (click)="trackingNumber=''">
+                                            <i class="bi bi-x-lg"></i>
+                                        </span>
+                  }
+                </div>
+              </div>
+              <div class="col-sm-12 my-1">
+                <label class="form-label" for="quotation">Quotation</label>
+                <div class="input-group">
+                  <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                    <i class="bi bi-person"></i>
+                  </button>
+                  <input type="text" id="quotation"
+                         [class]="'form-control form-control-sm pe-4'"
+                         [name]="'quotation'"
+                         [ngModel]="quotation && (quotation.masterQuoteNumber ? quotation.masterQuoteNumber : null)"
+                         [ngbTypeahead]="typeaheadSetQuotation"
+                         [resultTemplate]="rtQuotation"
+                         [readOnly]="false"
+                         [editable]="!(allowedEdit)"
+                         [disabled]="!(allowedEdit)"
+                         (selectItem)="selectItemQuotationChanged($event)"
+                         (focusout)="focusoutQuotation()"
+                         [placeholder]="'Quotation'"
+                         [class.is-invalid]="submitted && f.form.controls['quotation']?.errors"/>
+                  @if (quotation && quotation.masterQuoteId && allowedEdit) {
+                    <span role="button" class="close-icon-typeahead badge"
+                          (click)="resetQuoteSelection()">
+                      <i class="bi bi-x-lg"></i>
+                    </span>
+                  }
+                  <button type="button"
+                          [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                          [disabled]="!(allowedEdit)"
+                          (click)="buttonSelectQuotationClicked()"
+                          [tabIndex]="'-1'">
+                    <i class="bi bi-three-dots-vertical"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-sm-12 my-1">
+                <label class="form-label" for="shippingService">Service</label>
+                <div class="input-group">
+                  <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                    <i class="bi bi-arrows-angle-contract"></i>
+                  </button>
+                  <input type="text" id="shippingService"
+                          [class]="'form-control form-control-sm pe-4'"
+                          [name]="'shippingService'"
+                          [ngModel]="shippingService && shippingService.shippingServiceTitle ? shippingService.shippingServiceTitle : null"
+                          [ngbTypeahead]="typeaheadSetCargoService"
+                          [resultTemplate]="rtShippingService"
+                          [readOnly]="false"
+                          [editable]="!(allowedEdit)"
+                          [disabled]="!(allowedEdit)"
+                          (selectItem)="selectItemCargoServiceChanged($event)"
+                          (focusout)="focusoutCargoService()"
+                          [placeholder]="'Import or Export'"
+                          [class.is-invalid]="submitted && f.form.controls['shippingService']?.errors"/>
+                  @if (shippingService && shippingService.shippingServiceId && allowedEdit) {
+                    <span role="button" class="close-icon-typeahead badge"
+                          (click)="resetCargoServiceSelection()">
+                        <i class="bi bi-x-lg"></i>
+                    </span>
+                  }
+                  <button type="button"
+                          [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                          [disabled]="!(allowedEdit)"
+                          (click)="buttonSelectCargoServiceClicked()"
+                          [tabIndex]="'-1'">
+                    <i class="bi bi-three-dots-vertical"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </form>
+
+    <div *ngIf="(allowedEdit)" class="modal-footer">
+      <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal" (click)="modal.close('close from x button')">Close</button>
+      <button type="submit"  class="btn btn-primary btn-sm" (click)="onSubmit()">{{ 'Add' }}</button>
+    </div>
+  </div>
+</div>

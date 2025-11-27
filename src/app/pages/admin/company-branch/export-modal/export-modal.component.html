@@ -1,0 +1,36 @@
+<div class="modal-header">
+    
+    <h4 class="modal-title">Export Data</h4>
+    <button type="button" class="close" aria-label="Close" (click)="closeModal()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<div class="modal-body">
+
+    <div class="form-check">
+        <input class="form-check-input form-checkbox-lg" type="checkbox" [(ngModel)]="exportOptions.csv" id="csvExport">
+        <label class="form-check-label" for="csvExport">Export as CSV</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input form-checkbox-lg" type="checkbox" [(ngModel)]="exportOptions.excel" id="excelExport">
+        <label class="form-check-label" for="excelExport">Export as Excel</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input form-checkbox-lg" type="checkbox" [(ngModel)]="exportOptions.pdf" id="pdfExport">
+        <label class="form-check-label" for="pdfExport">Export as PDF</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input form-checkbox-lg" type="checkbox" [(ngModel)]="exportOptions.sendMail" id="sendMail">
+        <label class="form-check-label" for="sendMail">Send via Mail</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input form-checkbox-lg" type="checkbox" [(ngModel)]="exportOptions.telegramBot" id="telegramBot">
+        <label class="form-check-label" for="telegramBot">Send via Telegram Bot</label>
+    </div>
+    <!-- Add more export options here -->
+</div>
+<div class="modal-footer">
+
+    <button type="button" class="btn btn-primary" (click)="export()">Export</button>
+    <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+</div>

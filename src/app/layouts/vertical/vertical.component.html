@@ -1,0 +1,17 @@
+<div id="layout-wrapper">
+    <!-- Top Bar -->
+    <app-topbar (mobileMenuButtonClicked)="onToggleMobileMenu()" (settingsButtonClicked)="onSettingsButtonClicked()"></app-topbar>
+    <app-sidebar [sideBarMenuItems]="sideBarMenuItems" [panelVisible]="panelVisible.asObservable()"></app-sidebar>
+    <div class="main-content" id="mainContent">
+        <div class="page-content">
+            <!-- <div class="container-fluid"> -->
+            <!-- <div> -->
+            <!-- content -->
+            <!-- <router-outlet></router-outlet> -->
+            <app-layout-container></app-layout-container>
+            <!-- </div> -->
+        </div>
+        <!-- footer -->
+        <app-footer></app-footer>
+    </div>
+</div>

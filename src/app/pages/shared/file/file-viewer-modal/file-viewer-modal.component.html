@@ -1,0 +1,19 @@
+<div class="p-3">
+    <div class="modal-header justify-content-center py-2">
+        <h5 class="modal-title mt-0">File Viewer</h5>
+        <button type="button" class="btn btn-close btn-outline-secondary" (click)="modal.dismiss(0)"></button>
+    </div>
+    <div class="card mt-3 border-0" watermark [watermarkOptions]="watermarkOptions">
+        <div class="card-body p-0">
+            @if (viewerType === 'office') {
+                <ngx-doc-viewer [url]="file.fileUrl" [viewer]="viewerType" style="height: 75vh;" [disableContent]="'popout-hide'"></ngx-doc-viewer>
+            } @else {
+                <iframe [src]="safeUrl" style="width: 100%; height: 75vh;" (contextmenu)="disableContextMenu($event)" (click)="click($event)"></iframe>
+            }
+        </div>
+        <!-- <div *ngIf="allowedDownload" class="modal-footer px-0 pb-0 border-0">
+            <button type="button" style="width: 100px;" class="btn btn-secondary btn-sm" data-dismiss="modal" (click)="modal.dismiss(0)">Close</button>
+            <button type="submit" style="width: 100px;" class="btn btn-primary btn-sm" (click)="download()">Download</button>
+        </div> -->
+    </div>
+</div>

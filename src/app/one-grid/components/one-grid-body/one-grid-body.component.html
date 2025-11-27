@@ -1,0 +1,146 @@
+<div #bodyRef class="one-grid-body" [style.height]="'calc(100% - 30px)'">
+    <cdk-virtual-scroll-viewport [itemSize]="26" class="one-grid-body-viewport" (scroll)="onBodyScroll($event)">
+        <ng-container *cdkVirtualFor="let node of visibleRowNodes; trackBy: trackByRowId">
+            <div class="one-row" [attr.data-row-id]="node.rowId" [class.one-row-selected]="node.selected">
+                @for (column of columnDefs; track column.field;) {
+                    <ng-container [ngTemplateOutlet]="cellTemplate" [ngTemplateOutletContext]="{ node, rowIndex: node.rowIndex, column }"></ng-container>
+                }
+            </div>
+
+            <!-- Master Detail Grid -->
+            @if (masterDetail && node.expanded) {
+                <div class="one-row-detail-container" [attr.data-row-id]="node.rowId + '-detail'">
+                    <one-grid
+                        [style.height.px]="detailRowHeight"
+                        [gridType]="'detail'"
+                        [masterNode]="node"
+                        [masterDetail]="masterDetail"
+                        [defaultColumnDef]="detailCellRendererParams.detailGridOptions.defaultColumnDef"
+                        [columnDefs]="detailCellRendererParams.detailGridOptions.columnDefs"
+                        [rowData]="node.detailRowData"
+                        [allowedEdit]="allowedEdit"
+                        [submitted]="submitted"
+                        [rowNumber]="rowNumber"
+                        [getRowId]="getRowId"
+                        (expansionChanged)="invokeExpansionChangedClick($event)"
+                        (onRowGotoDetail)="invokeRowActionGotoDetail($event)"
+                        (onRowAddNew)="invokeRowActionAddNew($event)"
+                        (onRowInvoice)="invokeRowActionInvoice($event)"
+                        (onRowReimbursement)="invokeRowActionReimbursement($event)"
+                        (onRowView)="invokeRowActionView($event)"
+                        (onRowLocation)="invokeRowActionLocation($event)"
+                        (onRowDocument)="invokeRowActionDocument($event)"
+                        (onRowCopy)="invokeRowActionCopy($event)"
+                        (onRowDelete)="invokeRowActionDelete($event)"
+                        (onRowGotoList)="invokeRowActionGotoList($event)"
+                        (onRowOption)="invokeRowActionOption($event)"
+                        (onRowLanguage)="invokeRowActionLanguage($event)"
+                    />
+                </div>
+            }
+        </ng-container>
+    </cdk-virtual-scroll-viewport>
+</div>
+
+<!-- Master Column Template  -->
+<ng-template #cellTemplate let-node="node" let-rowIndex="rowIndex" let-column="column">
+    <div class="one-column"
+        [style.minWidth.px]="column?.minWidth"
+        [style.maxWidth.px]="column?.maxWidth"
+        [attr.data-cell-id]="rowIndex | cellField:column.field"
+        [class.one-cell-invalid]="(node.data[column.field] | cellInvalid:column:node:allowedEdit:submitted)"
+        [class.one-cell-selected]="!(node.editing[column.field]) && (rowIndex | cellSelected:column.field:selectedCells)"
+        [class.one-column-border-top]="masterDetail && visibleRowNodes?.length > 0 && visibleRowNodes[node.rowIndex - 1]?.expanded"
+        (dblclick)="startEdit(node, column)"
+        (mousedown)="startSelection(rowIndex, column.field)"
+        (mouseenter)="extendSelection(rowIndex, column.field)"
+        (mouseup)="endSelection()">
+
+        <!-- Grid Cell Template -->
+        @if(column?.cellRendererComponent) {
+            <ng-container
+                oneCellRendererComponent
+                [cellRendererComponent]="column?.cellRendererComponent"
+                [params]="{ data: node.data, field: column.field, rowIndex: node.rowIndex, columnDef: column, node: node, context: context }">
+            </ng-container>
+        }
+        @else if (node.editing[column.field]) {
+            
+            <!-- Cell Editing Input -->
+            <input class="one-cell-input"
+                [placeholder]="column?.cellRendererParams?.placeholder"
+                [type]="column?.cellRendererParams?.inputType ? column?.cellRendererParams?.inputType : 'text'"
+                [value]="node?.data[column?.field]"
+                (blur)="stopEdit(node, column, $event)"
+                (keydown.enter)="stopEdit(node, column, $event)"
+                (keydown.esc)="cancelEdit(node, column)"
+            />
+        }
+        @else {
+            <div class="one-cell"
+                [class.align-content-left]="column?.alignContent === 'left'"
+                [class.align-content-center]="column?.alignContent === 'center'"
+                [class.align-content-right]="column?.alignContent === 'right'"
+                [class.one-cell-allowed-edit-active]="node.cellStates | cellEditable:column:node:cellService.editableFn:cellService.updatableFn:allowedEdit">
+
+                <!-- Cell Checkbox Selection -->
+                @if (column?.checkboxSelection) {
+                    <one-grid-checkbox
+                        [node]="node"
+                        [allowedEdit]="allowedEdit"
+                        [api]="api"
+                    />
+                }
+
+                <!-- Expand & Collapse Icon -->
+                @if (column?.cellRenderer === 'oneGroupCellRenderer' || (node?.group && column?.autoGroupField)) { 
+                    <one-grid-cell-group-renderer
+                        [node]="node"
+                        [masterDetail]="masterDetail"
+                        [detailCellRendererParams]="detailCellRendererParams"
+                        (expansionChanged)="invokeExpansionChangedClick($event)"
+                    />
+                }
+
+                <!-- Cell Value -->
+                <div class="one-cell-text" [class.one-cell-placeholder]="node.cellStates[column.field]?.type === 'placeholder'">
+                    {{ (node.cellStates | cellStateRenderer:column.field) }}
+                </div>
+
+                <!-- Cell Action Buttons -->
+                @if (column.cellRendererParams | cellActionButtonEnable) {
+                    <one-grid-row-action
+                        [ngStyle]="{ 'margin-left': 'auto' }"
+                        [column]="column"
+                        [node]="node"
+                        [allowedEdit]="allowedEdit"
+                        [masterNode]="masterNode"
+                        [masterDetail]="masterDetail"
+                        [gridType]="gridType"
+                        [context]="context"
+                        [cellRendererParams]="column?.cellRendererParams"
+                        (onRowGotoDetail)="invokeRowActionGotoDetail($event)"
+                        (onRowAddNew)="invokeRowActionAddNew($event)"
+                        (onRowInvoice)="invokeRowActionInvoice($event)"
+                        (onRowReimbursement)="invokeRowActionReimbursement($event)"
+                        (onRowView)="invokeRowActionView($event)"
+                        (onRowLocation)="invokeRowActionLocation($event)"
+                        (onRowDocument)="invokeRowActionDocument($event)"
+                        (onRowCopy)="invokeRowActionCopy($event)"
+                        (onRowDelete)="invokeRowActionDelete($event)"
+                        (onRowGotoList)="invokeRowActionGotoList($event)"
+                        (onRowOption)="invokeRowActionOption($event)"
+                        (onRowLanguage)="invokeRowActionLanguage($event)"
+                    />
+                }
+            </div>
+        }
+    </div>
+</ng-template>
+
+<!-- Empty Row Data Message -->
+@if (visibleRowNodes | gridEmptyMessage) {
+    <div class="one-grid-empty">
+        <span class="one-grid-empty-message-fade-in">No Rows to Show</span>
+    </div>
+}

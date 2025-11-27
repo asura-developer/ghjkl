@@ -1,0 +1,747 @@
+<div class="app-content">
+    <content-header
+        [functionStatus]="2"
+        [operationStatus]="operationStatus"
+        [id]="userAuthId ?? null"
+        [saved]="saved"
+        [title]="'User Detail'"
+        [newFunctionCode]="'NEWUAU'"
+        [unlockFunctionCode]="'UNLUAU'"
+        [copyFunctionCode]="'CPYUAU'"
+        [saveFunctionCode]="'SAVUAU'"
+        [printFunctionCode]="'PRNUAU'"
+        [deleteFunctionCode]="'DELUAU'"
+        [importFunctionCode]="'IMPUAU'"
+        [exportFunctionCode]="'EXPUAU'"
+        (newAction)="newAction($event)"
+        (saveAction)="saveAction($event)"
+        (unlockAction)="unlockAction($event)">
+    </content-header>
+
+    <div class="container-xl">
+        <div class="card m-3">
+            <form #f="ngForm">
+                <div class="card-header align-items-center d-flex">
+                    <!-- <div class="card-title mb-0 flex-grow-1">
+                        <button type="button"
+                            class="btn btn-primary btn-sm"
+                            aria-controls="collapseExample">
+                                <i class="bi bi-list-check"></i>
+                        </button>
+                        <span>&nbsp;&nbsp;</span>
+                    </div> -->
+
+                    <div class="flex-shrink-0">
+                        <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1" (navChange)="navItemIndexChanged($event)"
+                            class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+
+                            <li [ngbNavItem]="1">
+                                <a ngbNavLink><span class="d-block d-sm-none">
+                                    <i class="fas fa-home"></i></span>
+                                    <span class="d-none d-sm-block">Data</span>
+                                </a>
+                                <ng-template ngbNavContent>
+                                    <div class="custom-dropdown-typeahead">
+                                        <ng-template #rtCompanyDepartment let-r="result" let-t="term">
+                                            <ngb-highlight [result]="r.companyUserDepartmentCode" [term]="t"></ngb-highlight>
+                                            <ngb-highlight [result]="r.userDepartmentTitle ? ((r.companyUserDepartmentCode ? ', ' : '') + r.userDepartmentTitle) : null" [term]="t"></ngb-highlight>
+                                        </ng-template>
+
+                                        <ng-template #rtCompanyUserPosition let-r="result" let-t="term">
+                                            <ngb-highlight [result]="r.companyUserPositionCode" [term]="t"></ngb-highlight>
+                                            <ngb-highlight [result]="r.userPositionTitle ? ((r.companyUserPositionCode ? ', ' : '') + r.userPositionTitle) : null" [term]="t"></ngb-highlight>
+                                        </ng-template>
+
+                                        <ng-template #rtCompanyBranch let-r="result" let-t="term">
+                                            <ngb-highlight [result]="r.branchTypeCode" [term]="t"></ngb-highlight>
+                                            <ngb-highlight [result]="r.branchTitle ? ((r.branchTypeCode ? ', ' : '') + r.branchTitle) : null" [term]="t"></ngb-highlight>
+                                        </ng-template>
+
+                                        <div class="row">
+                                            <label class="form-label text-primary h6 my-1">General Information</label>
+                                            <div class="col-sm-12 col-md-9">
+                                                <div class="row">
+                                                    <div class="col-sm-12 col-md-6 col-lg-4 my-1">
+                                                        <label class="form-label">Default Branch<span class="text-danger">*</span></label>
+                                                        <div class="input-group">
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                                                @if (companyBranchTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-diagram-2"></i> }
+                                                            </button>
+                                                            <input type="text"
+                                                                class="form-control form-control-sm pe-4"
+                                                                name="{{ 'company branch' }}"
+                                                                placeholder = "Default Branch"
+                                                                [ngModel]="companyBranch && companyBranch.branchTitle ? companyBranch.branchTitle : null"
+                                                                [ngbTypeahead]="typeAheadSetCompanyBranch"
+                                                                [resultTemplate]="rtCompanyBranch"
+                                                                [readOnly]="userAuthId"
+                                                                [editable]="!(allowedEdit)"
+                                                                [disabled]="userAuthId"
+                                                                (selectItem)="selectItemCompanyBranchChanged($event)"
+                                                                (focusout)="focusoutCompanyBranch()"
+                                                                [class.is-invalid]="submitted && f.form.controls['company branch']?.errors" required/>
+                                                            @if(companyBranch && companyBranch.branchTitle && allowedEdit && !(userAuthId)) {
+                                                                <span role="button" class="close-icon-typeahead badge" (click)="resetBranchSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                            <button type="button"
+                                                                class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                                                                [disabled]="userAuthId"
+                                                                (click)="buttonSelectCompanyBranchClicked()"
+                                                                [tabIndex]="'-1'">
+                                                                <i class="bi bi-three-dots-vertical"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-sm-12 col-md-6 col-lg-4 my-1">
+                                                        <label class="form-label">Department<span class="text-danger">*</span></label>
+                                                        <div class="input-group">
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                                                @if (companyUserDepartmentTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-diagram-3"></i> }
+                                                            </button>
+                                                            <input type="text"
+                                                                class="form-control form-control-sm pe-4"
+                                                                name="{{ 'companyUserDepartment' }}"
+                                                                [ngModel]="companyUserDepartment && companyUserDepartment.userDepartmentTitle ? companyUserDepartment.userDepartmentTitle : null"
+                                                                [ngbTypeahead]="typeAheadSetCompanyUserDepartment"
+                                                                [resultTemplate]="rtCompanyDepartment"
+                                                                [readOnly]="false"
+                                                                [editable]="!(allowedEdit)"
+                                                                [disabled]="!(allowedEdit)"
+                                                                (selectItem)="selectItemCompanyUserDepartmentChanged($event)"
+                                                                (focusout)="focusoutCompanyUserDepartment()"
+                                                                placeholder = "Department"
+                                                                [class.is-invalid]="submitted && f.form.controls['companyUserDepartment']?.errors" required/>
+                                                            @if(companyUserDepartment && companyUserDepartment.userDepartmentTitle && allowedEdit) {
+                                                                <span role="button" class="close-icon-typeahead badge" (click)="resetUserDepartmentSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                            <button type="button"
+                                                                class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                                                                [disabled]="!(allowedEdit)"
+                                                                (click)="buttonSelectCompanyUserDepartmentClicked()"
+                                                                [tabIndex]="'-1'">
+                                                                <i class="bi bi-three-dots-vertical"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-sm-12 col-md-6 col-lg-4 my-1">
+                                                        <label class="form-label">Position<span class="text-danger">*</span></label>
+                                                        <div class="input-group">
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                                                @if (companyUserPositionTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-pin-map"></i> }
+                                                            </button>
+                                                            <input type="text"
+                                                                class="form-control form-control-sm pe-4"
+                                                                name="{{ 'companyUserPosition' }}"
+                                                                [ngModel]="companyUserPosition && companyUserPosition.userPositionTitle ? companyUserPosition.userPositionTitle : null"
+                                                                [ngbTypeahead]="typeAheadSetCompanyUserPosition"
+                                                                [resultTemplate]="rtCompanyUserPosition"
+                                                                [readOnly]="false"
+                                                                [editable]="!(allowedEdit)"
+                                                                [disabled]="!(allowedEdit)"
+                                                                (selectItem)="selectItemCompanyUserPositionChanged($event)"
+                                                                (focusout)="focusoutCompanyUserPosition()"
+                                                                placeholder="Position"
+                                                                [class.is-invalid]="submitted && f.form.controls['companyUserPosition']?.errors" required/>
+                                                            @if(companyUserPosition && companyUserPosition.companyUserPositionId && allowedEdit) {
+                                                                <span role="button" class="close-icon-typeahead badge" (click)="resetUserPositionSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                            <button type="button"
+                                                                [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                                [disabled]="!(allowedEdit)"
+                                                                (click)="buttonSelectCompanyUserPositionClicked()"
+                                                                [tabIndex]="'-1'">
+                                                                <i class="bi bi-three-dots-vertical"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-sm-12 col-md-6 col-lg-4 my-1">
+                                                        <label class="form-label">Account Number</label>
+                                                        <input type="text" class="form-control form-control-sm"
+                                                        [readOnly]="true"
+                                                        [disabled]="true"
+                                                        [name]="'accountNumber'"
+                                                        [(ngModel)]="accountNumber"
+                                                        placeholder="auto"
+                                                        required
+                                                        [class.is-invalid]="submitted && f.form.controls['accountNumber']?.errors"/>
+                                                    </div>
+
+                                                    <div class="col-sm-12 col-md-6 col-lg-4 my-1">
+                                                        <label class="form-label">Staff ID ({{ maxCodeLength - (staffId?.length ?? 0)}})</label>
+                                                        <div class="position-relative">
+                                                            <input type="text" class="form-control form-control-sm pe-4"
+                                                                name="{{ 'staffId' }}"
+                                                                [readOnly]="!(allowedEdit)"
+                                                                [disabled]="!(allowedEdit)"
+                                                                [(ngModel)]="staffId"
+                                                                [maxlength]="maxCodeLength"
+                                                                placeholder="Enter ID"/>
+                                                            @if(staffId && staffId?.length > 0 && allowedEdit) {
+                                                                <span role="button" class="close-icon-input-text badge" (click)="staffId=''">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <hr>
+                                                <div class="row mt-4">
+                                                    <label class="form-label text-primary h6 my-1">Personal information</label>
+                                                    <div class="col-sm-12 col-md-6 col-lg-4 my-1">
+                                                        <label class="form-label">First Name<span class="text-danger">*</span> ({{ maxTitleLength - (firstName?.length ?? 0)}})</label>
+                                                        <div class="position-relative">
+                                                            <input type="text" [class]="'form-control form-control-sm pe-4'"
+                                                                name="{{ 'first name' }}"
+                                                                [disabled]="!(allowedEdit)"
+                                                                [(ngModel)]="firstName"
+                                                                [placeholder]="'First name'"
+                                                                [maxlength]="maxTitleLength"
+                                                                (ngModelChange)="onFullNameChanged()"
+                                                                [class.is-invalid]="submitted && f.form.controls['first name']?.errors" required/>
+                                                            @if(firstName && firstName?.length > 0 && allowedEdit) {
+                                                                <span role="button" class="close-icon-input-text badge" (click)="firstName=''">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-sm-12 col-md-6 col-lg-4 my-1">
+                                                        <label class="form-label">Last Name<span class="text-danger">*</span> ({{ maxTitleLength - (lastName?.length ?? 0)}})</label>
+                                                        <div class="position-relative">
+                                                            <input type="text" class="form-control form-control-sm pe-4"
+                                                                [disabled]="!(allowedEdit)"
+                                                                name="{{ 'last name' }}"
+                                                                [(ngModel)]="lastName"
+                                                                [placeholder]="'Last name'"
+                                                                [maxlength]="maxTitleLength"
+                                                                (ngModelChange)="onFullNameChanged()"
+                                                                [class.is-invalid]="submitted && f.form.controls['last name']?.errors" required/>
+                                                            @if(lastName && lastName?.length > 0 && allowedEdit) {
+                                                                <span role="button" class="close-icon-input-text badge" (click)="lastName=''">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-sm-12 col-md-6 col-lg-4 my-1">
+                                                        <div class="row">
+                                                            <div class="d-flex justify-content-between">
+                                                                <label class="form-label">Full Name<span class="text-danger">*</span> ({{ (maxTitleLength * 2) - ( fullName?.length ?? 0) }})</label>
+                                                                <div class="form-check ms-2" *ngIf="!userAuthId && allowedEdit">
+                                                                    <label class="form-label" for="lastNameFirst">Last Name First</label>
+                                                                    <input type="checkbox"
+                                                                        [id]="'lastNameFirst'"
+                                                                        [name]="'lastNameFirst'"
+                                                                        [class]="'form-check-input'"
+                                                                        [disabled]="!(allowedEdit)"
+                                                                        [(ngModel)]="lastNameFirst"
+                                                                        (ngModelChange)="lastNameFirstChanged()">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="position-relative">
+                                                            <input type="text"
+                                                                [class]="'form-control form-control-sm pe-4'"
+                                                                [name]="'fullName'"
+                                                                [placeholder]="'Full name'"
+                                                                [disabled]="!(allowedEdit)"
+                                                                [(ngModel)]="fullName"
+                                                                [maxlength]="maxTitleLength * 2"
+                                                                [class.is-invalid]="submitted && f.form.controls['fullName']?.errors" required/>
+                                                            @if(fullName && fullName.length > 0 && allowedEdit) {
+                                                                <span role="button" class="close-icon-input-text badge" (click)="fullName=''">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-sm-12 col-md-6 col-lg-4 my-1">
+                                                        <label class="form-label">Contact Phone<span class="text-danger">*</span> ({{ maxPhoneLength - (contactPhone?.length ?? 0)}})</label>
+                                                        <div class="position-relative">
+                                                            <input type="text" class="form-control form-control-sm pe-4"
+                                                                name="{{ 'contact phone' }}"
+                                                                [readOnly]="!(allowedEdit)"
+                                                                [disabled]="!(allowedEdit)"
+                                                                [(ngModel)]="contactPhone"
+                                                                [placeholder]="'Contact phone'"
+                                                                [maxlength]="maxPhoneLength"
+                                                                [class.is-invalid]="submitted && f.form.controls['contact phone']?.errors" required/>
+                                                            @if(contactPhone && contactPhone?.length > 0 && allowedEdit) {
+                                                                <span role="button" class="close-icon-input-text badge" (click)="contactPhone=''">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-sm-12 col-md-6 col-lg-4 my-1">
+                                                        <label class="form-label">Gender<span class="text-danger">*</span></label>
+                                                        <select class="form-select form-select-sm"
+                                                            [name]="'gender'"
+                                                            [disabled]="!(allowedEdit)"
+                                                            [(ngModel)]="gender"
+                                                            (ngModelChange)="genderStatusSelectChanged($event)"
+                                                            [class.is-invalid]="submitted && f.form.controls['gender']?.errors" required>
+
+                                                            <option *ngFor="let gender of genderStatusOption" [value]="gender.value">{{gender.text}}</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-6 col-md-3 col-lg-3">
+                                                <label for="" class="form-label">Profile Image</label>
+                                                <div class="cs-img-upload-width">
+                                                    <single-image-upload
+                                                        [hideButton]="false"
+                                                        [disabled]="!(allowedEdit)"
+                                                        [aspectRatio]="aspectRatio"
+                                                        [file]="profileImage"
+                                                        (onImageChanged)="onProfileImageChanged($event)" />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <hr>
+                                        <div class="row">
+                                            <label class="form-label text-primary h6 my-1">Operation</label>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Operation Branch</label>
+
+                                                <div class="input-group">
+                                                    <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                                        @if (operationBranchTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-diagram-2"></i> }
+                                                    </button>
+                                                    <input type="text"
+                                                        class="form-control form-control-sm pe-4"
+                                                        name="{{ 'operationBranch' }}"
+                                                        [ngModel]="operationBranch && operationBranch.branchTitle ? operationBranch.branchTitle : null"
+                                                        [ngbTypeahead]="typeAheadSetOperationBranch"
+                                                        [resultTemplate]="rtCompanyBranch"
+                                                        [readOnly]="false"
+                                                        [editable]="!(allowedEdit)"
+                                                        [disabled]="!(allowedEdit)"
+                                                        (selectItem)="selectItemOperationBranchChanged($event)"
+                                                        (focusout)="focusoutOperationBranch()"
+                                                        [placeholder]="'Operation branch'"
+                                                        [class.is-invalid]="submitted && f.form.controls['operationBranch']?.errors" required/>
+                                                    @if(operationBranch && operationBranch.branchId && allowedEdit) {
+                                                        <span role="button" class="close-icon-typeahead badge" (click)="resetOperationBranchSelection()">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                    <button type="button"
+                                                        class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                                                        [disabled]="!(allowedEdit)"
+                                                        (click)="buttonSelectOperationBranchClicked()"
+                                                        [tabIndex]="'-1'">
+                                                        <i class="bi bi-three-dots-vertical"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Operation Active Date<span class="text-danger">*</span></label>
+                                                <input type="datetime-local" class="form-control form-control-sm"
+                                                    [disabled]="!(allowedEdit)"
+                                                    name="operation active at"
+                                                    [(ngModel)]="operationActiveAt"
+                                                    required
+                                                    [class.is-invalid]="submitted && f.form.controls['operation active at']?.errors">
+                                            </div>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Operation Expired Date</label>
+                                                <input type="datetime-local" class="form-control form-control-sm"
+                                                    [disabled]="!(allowedEdit)"
+                                                    name="operation expire at"
+                                                    [(ngModel)]="operationExpireAt">
+                                            </div>
+                                        </div>
+
+                                        <hr>
+                                        <div class="row">
+                                            <label class="form-label text-primary h6 my-1">Status</label>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Active Date<span class="text-danger">*</span></label>
+                                                <input type="datetime-local" class="form-control form-control-sm"
+                                                [disabled]="!(allowedEdit)"
+                                                name="active at"
+                                                [(ngModel)]="activeAt"
+                                                required
+                                                [class.is-invalid]="submitted && f.form.controls['active at']?.errors">
+                                            </div>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Expired Date</label>
+                                                <input type="datetime-local" class="form-control form-control-sm"
+                                                [disabled]="!(allowedEdit)"
+                                                name="expire at"
+                                                [(ngModel)]="expireAt">
+                                            </div>
+                                        </div>
+
+                                        <br>
+                                        <div class="row">
+                                            <div class="col-sm-3 my-1">
+                                                <label class="form-label">User Status</label>
+                                                <div class="form-check mb-3">
+                                                    <input id="userStatus" type="checkbox" class="form-check-input"
+                                                        [disabled]="!(allowedEdit)"
+                                                        name="enable status"
+                                                        [(ngModel)]="enableStatus">
+                                                    <label for="userStatus" class="form-check-label">{{ enableStatus ? 'Enable' : 'Disabled' }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </li>
+
+                            <li [ngbNavItem]="2">
+                                <a ngbNavLink>
+                                    <span class="d-block d-sm-none"><i class="bi bi-shield-lock-fill"></i></span>
+                                    <span class="d-none d-sm-block">Security</span>
+                                </a>
+
+                                <ng-template ngbNavContent>
+                                    <div class="row">
+                                        <label class="form-label text-primary h6 my-1">Security</label>
+
+                                        <div class="col-sm-3 my-1">
+                                            <label class="form-label">Username<span class="text-danger">*</span> ({{ maxTitleLength - (username?.length ?? 0)}})</label>
+                                            <div class="position-relative">
+                                                <input type="text" class="form-control form-control-sm pe-4"
+                                                    name="{{ 'username' }}"
+                                                    [readOnly]="userAuthId"
+                                                    [disabled]="userAuthId"
+                                                    [(ngModel)]="username"
+                                                    [placeholder]="'Username'"
+                                                    pattern="^\S+$"
+                                                    [maxlength]="maxTitleLength"
+                                                    [class.is-invalid]="submitted && f.form.controls['username']?.errors" required/>
+                                                @if(username && username?.length > 0 && notAllowEdit) {
+                                                    <span role="button" class="close-icon-input-text badge" (click)="username=''">
+                                                        <i class="bi bi-x-lg"></i>
+                                                    </span>
+                                                }
+                                            </div>
+                                            <p *ngIf="submitted && f.form.controls['username']?.errors?.['pattern']" class="text-danger mb-0"><small>Username cannot contain spaces.</small></p>
+                                        </div>
+
+                                        <div class="col-sm-3 my-1">
+                                            <label class="form-label">Password<span class="text-danger">*</span> ({{ maxTitleLength - (password?.length ?? 0)}})</label>
+                                            <div class="position-relative">
+                                                <input type="password"
+                                                    [name]="'password'"
+                                                    [class]="'form-control form-control-sm pe-4'"
+                                                    [disabled]="!(allowedEdit)"
+                                                    [(ngModel)]="password"
+                                                    [placeholder]="'Password'"
+                                                    [minlength]="6"
+                                                    [maxlength]="maxTitleLength"
+                                                    [class.is-invalid]="submitted && f.form.controls['password']?.errors" required/>
+                                                @if(password && password?.length > 0 && allowedEdit) {
+                                                    <span role="button" class="close-icon-input-text badge" (click)="password=''">
+                                                        <i class="bi bi-x-lg"></i>
+                                                    </span>
+                                                }
+                                            </div>
+                                            <p *ngIf="submitted && f.form.controls['password']?.errors?.['minlength']" class="text-danger mb-0"><small>Password must be at least 6 characters long.</small></p>
+                                        </div>
+
+                                        <div class="row">
+                                            <label class="form-label text-primary my-1">Password Policy</label>
+
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <div class="form-check mb-1">
+                                                    <input id="forceChangePassword"
+                                                        type="checkbox"
+                                                        class="form-check-input"
+                                                        [disabled]="!(allowedEdit)"
+                                                        name="forceChangePassword"
+                                                        [(ngModel)]="forceChangePassword">
+                                                    <label class="form-label" for="forceChangePassword">Force Change Password</label>
+                                                </div>
+
+                                                <div class="form-check mb-1">
+                                                    <input id="allowChangePassword"
+                                                        type="checkbox"
+                                                        class="form-check-input"
+                                                        [disabled]="!(allowedEdit)"
+                                                        name="allowChangePassword"
+                                                        [(ngModel)]="allowChangePassword">
+                                                    <label class="form-label" for="allowChangePassword">Allow Change Password</label>
+                                                </div>
+
+                                                <div class="form-check mb-1">
+                                                    <input id="passwordNeverExpire"
+                                                        type="checkbox"
+                                                        class="form-check-input"
+                                                        [disabled]="!(allowedEdit)"
+                                                        name="passwordNeverExpire"
+                                                        [(ngModel)]="passwordNeverExpire">
+                                                    <label class="form-label" for="passwordNeverExpire">Password Never Expire</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row" *ngIf="!passwordNeverExpire">
+                                            <div class="col-sm-6 col-md-3">
+                                                <input type="number"
+                                                    class="form-control form-control-sm"
+                                                    name="passwordExpireInSecond"
+                                                    [disabled]="!(allowedEdit && !passwordNeverExpire)"
+                                                    [(ngModel)]="passwordExpireInSecond"
+                                                    [placeholder]="'Number of days'"
+                                                    [class.is-invalid]="!passwordNeverExpire && submitted && f.form.controls['passwordExpireInSecond']?.errors" required/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </li>
+
+                          <li [ngbNavItem]="3">
+                            <a ngbNavLink>
+                              <span class="d-block d-sm-none"><i class="bi bi-gear-fill"></i></span>
+                              <span class="d-none d-sm-block">System Role</span>
+                            </a>
+
+                            <ng-template ngbNavContent>
+                              <div class="row">
+                                <div class="col-sm-12 col-md-6">
+                                  <div class="row justify-content-between">
+                                    <h6 class="col-sm-12 col-md-6 my-2 font-weight-bold text-body">System Role</h6>
+                                    <div class="col-sm-12 col-md-6 my-2">
+                                      <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm pe-4"
+                                               name="{{ 'search company user role' }}"
+                                               [(ngModel)]="searchCompanyUserRole"
+                                               (input)="onFilterSearchCompanyUserRoleChanged()"
+                                               [maxlength]="maxTitleLength"
+                                               placeholder="Search ..."/>
+                                        @if (searchCompanyUserRole && searchCompanyUserRole?.length > 0) {
+                                          <span role="button" class="close-icon-typeahead badge" (click)="searchCompanyUserRole=''">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                        }
+                                        <button type="button" class="btn btn-primary btn-sm px-2"
+                                                [disabled]="!(allowedEdit)"
+                                                (click)="selectCompanySystemRole()">
+                                          <i class="bi bi-plus"></i>
+                                        </button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <one-grid
+                                    [ngStyle]="{ 'height': height }"
+                                    [defaultColumnDef]="defaultColumnDef"
+                                    [columnDefs]="columnCompanySystemRoleDefs"
+                                    [allowedEdit]="allowedEdit"
+                                    [rowSelection]="'multiple'"
+                                    [context]="context"
+                                    [rowData]="rowUserAuthSystemRoleData"
+                                    (onRowDelete)="rowActionDeleted($event)"
+                                    (onGridReady)="onUserAuthSystemRoleGridReady($event)">
+                                  </one-grid>
+
+                                </div>
+                                <div class="col-sm-12 col-md-6">
+                                  <div class="row justify-content-between">
+                                    <h6 class="col-sm-12 col-md-6 my-2 font-weight-bold text-body">System Role Extend</h6>
+                                    <div class="col-sm-12 col-md-6 my-2">
+                                      <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm pe-4"
+                                               name="{{ 'search system authority extend' }}"
+                                               [(ngModel)]="searchCompanySystemRoleAuthorityExtend"
+                                               (input)="onFilterSearchCompanySystemRoleAuthorityExtendChanged()"
+                                               [maxlength]="maxTitleLength"
+                                               [placeholder]="'Search ...'"/>
+                                        @if (searchCompanySystemRoleAuthorityExtend && searchCompanySystemRoleAuthorityExtend?.length > 0) {
+                                          <span role="button" class="close-icon-typeahead badge"
+                                                (click)="searchCompanySystemRoleAuthorityExtend=''">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                                        }
+                                        <button type="button" class="btn btn-primary btn-sm px-2"
+                                                [disabled]="!(allowedEdit)"
+                                                (click)="selectCompanyUserSystemRoleAuthorityExtend()">
+                                          <i class="bi bi-plus"></i>
+                                        </button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <one-grid
+                                    [ngStyle]="{ 'height': height }"
+                                    [defaultColumnDef]="defaultColumnDef"
+                                    [columnDefs]="columnSystemRoleAuthorityExtendDefs"
+                                    [allowedEdit]="allowedEdit"
+                                    [submitted]="submitted"
+                                    [rowSelection]="'multiple'"
+                                    [context]="context"
+                                    [rowData]="rowUserAuthSystemRoleAuthorityExtendData"
+                                    (onRowDelete)="rowActionDeleted($event)"
+                                    (onGridReady)="onGridSystemRoleAuthorityExtendReady($event)">
+                                  </one-grid>
+                                </div>
+                              </div>
+                            </ng-template>
+                          </li>
+
+                          <li [ngbNavItem]="4">
+                            <a ngbNavLink>
+                              <span class="d-block d-sm-none"><i class="bi bi-phone-fill"></i></span>
+                              <span class="d-none d-sm-block">Mobile Role</span>
+                            </a>
+
+                            <ng-template ngbNavContent>
+                              <div class="row">
+                                <div class="col-sm-12 col-md-6">
+                                  <div class="row justify-content-between">
+                                    <h6 class="col-sm-12 col-md-6 my-2 font-weight-bold text-body">Mobile Role</h6>
+                                    <div class="col-sm-12 col-md-6 my-2">
+                                      <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm pe-4"
+                                               name="{{ 'search company mobile role' }}"
+                                               [(ngModel)]="searchCompanyMobileRole"
+                                               (input)="onFilterSearchCompanyMobileRoleChanged()"
+                                               [maxlength]="maxTitleLength"
+                                               [placeholder]="'Search ...'"/>
+                                        @if (searchCompanyMobileRole && searchCompanyMobileRole?.length > 0) {
+                                          <span role="button" class="close-icon-typeahead badge"
+                                                (click)="searchCompanyMobileRole=''">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                                        }
+                                        <button type="button" class="btn btn-primary btn-sm px-2"
+                                                [disabled]="!(allowedEdit)"
+                                                (click)="selectCompanyMobileRole()">
+                                          <i class="bi bi-plus"></i>
+                                        </button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <one-grid
+                                    [ngStyle]="{ 'height': height }"
+                                    [defaultColumnDef]="defaultColumnDef"
+                                    [columnDefs]="columnCompanyMobileRoleDefs"
+                                    [allowedEdit]="allowedEdit"
+                                    [rowSelection]="'multiple'"
+                                    [context]="context"
+                                    [rowData]="rowUserAuthMobileRoleData"
+                                    (onRowDelete)="rowActionDeleted($event)"
+                                    (onGridReady)="onGridMobileRoleReady($event)">
+                                  </one-grid>
+                                </div>
+                                <div class="col-sm-12 col-md-6">
+                                  <div class="row justify-content-between">
+                                    <h6 class="col-sm-12 col-md-6 my-2 font-weight-bold text-body">Mobile Role Extend</h6>
+
+                                    <div class="col-sm-12 col-md-6 my-2">
+                                      <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm pe-4"
+                                               name="{{ 'search mobile role authority extend' }}"
+                                               [(ngModel)]="searchCompanyMobileRoleExtend"
+                                               (input)="onFilterSearchCompanyMobileRoleExtendChanged()"
+                                               [maxlength]="maxTitleLength"
+                                               [placeholder]="'Search ...'"/>
+                                        @if (searchCompanyMobileRoleExtend && searchCompanyMobileRoleExtend?.length > 0) {
+                                          <span role="button" class="close-icon-typeahead badge"
+                                                (click)="searchCompanyMobileRoleExtend=''">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                                        }
+                                        <button type="button" class="btn btn-primary btn-sm px-2"
+                                                [disabled]="!(allowedEdit)"
+                                                (click)="selectCompanyUserMobileRoleExtend()">
+                                          <i class="bi bi-plus"></i>
+                                        </button>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <one-grid
+                                    [ngStyle]="{ 'height': height }"
+                                    [defaultColumnDef]="defaultColumnDef"
+                                    [columnDefs]="columnMobileRoleExtendDefs"
+                                    [allowedEdit]="allowedEdit"
+                                    [submitted]="submitted"
+                                    [rowSelection]="'multiple'"
+                                    [context]="context"
+                                    [rowData]="rowUserAuthMobileRoleAuthorityExtendData"
+                                    (onRowDelete)="rowActionDeleted($event)"
+                                    (onGridReady)="onUserAuthMobileRoleExtendGridReady($event)">
+                                  </one-grid>
+                                </div>
+                              </div>
+                            </ng-template>
+                          </li>
+                        </ul>
+                    </div>
+                </div><!-- end card header -->
+
+                <div class="card-body">
+                    <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+                </div><!-- end card-body -->
+            </form>
+        </div>
+
+        <div class="card m-3" *ngIf="userAuthId">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-6 col-md-9 d-flex align-items-center">
+                        <!-- <i class="bi bi-list-check"></i>
+                        <span>&nbsp;&nbsp;Operation</span> -->
+                        <h5 class="my-0">Operation</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-6 my-1">
+                        <div class="col-sm-12 mb-3">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="pr-3">Created By</td>
+                                        <td class="pr-3">:&nbsp;{{ createdBy?.username ?? 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Created Date</td>
+                                        <td class="pr-3">:&nbsp;{{ createdAt ?? 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated By</td>
+                                        <td class="pr-3">:&nbsp;{{ updatedBy?.username ?? 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated Date</td>
+                                        <td class="pr-3">:&nbsp;{{ updatedAt ?? 'N/A' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

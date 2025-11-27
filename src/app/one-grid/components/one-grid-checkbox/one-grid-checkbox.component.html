@@ -1,0 +1,6 @@
+<div class="one-grid-checkbox">
+    <input type="checkbox"
+        [class.disabled]="!(allowedEdit)"
+        [checked]="node.selected"
+        (change)="onToggleSelection($event)"/>
+</div>

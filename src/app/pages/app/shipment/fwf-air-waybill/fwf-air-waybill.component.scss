@@ -1,0 +1,1829 @@
+// define colors
+$primary-color: #2b5683;
+$text-color: #101010;
+$bg-color: #fff;
+
+* {
+  border-spacing: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: $text-color;
+  background-color: $bg-color;
+}
+
+.shipping-bill-container {
+  padding: 10mm;
+  width: 210mm;
+  height: 297mm;
+  font-family: Arial, sans-serif;
+  page-break-after: always;
+  break-after: page;
+
+  .shipping-bill-content {
+    width: 100%;
+    height: auto;
+  }
+
+  .description-content {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .description-sheet {
+    width: 21cm;
+    height: auto;
+    padding: 10mm 10mm 10mm 0;
+  }
+
+  .copy-of-air-waybill {
+    padding-top: 20px;
+    place-content: center;
+    text-align: center;
+  }
+
+  .table-horn {
+    width: 30px;
+    border: 1px solid $primary-color;
+    border-top: none;
+    border-bottom: none;
+  }
+
+  table > tr > th {
+    font-weight: 400;
+  }
+
+  .parent-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+
+    font-size: 8px;
+
+    tr {
+      &:nth-child(1) {
+        height: 100px;
+        width: 100%;
+
+        td {
+          width: 50%;
+          padding: 0;
+          border: 1px solid $primary-color;
+
+          &:nth-child(1) {
+            .shipper-information-column {
+
+              width: 100%;
+              border-collapse: collapse;
+              border-spacing: 0;
+              table-layout: fixed;
+
+
+              tr {
+
+                &:nth-child(1) {
+                  height: 20px;
+
+                  th {
+                    &:nth-child(1) {
+                      border: none;
+                      width: 50%;
+                      text-align: start;
+                      vertical-align: top;
+                      padding-left: 10px;
+                    }
+
+                    &:nth-child(2) {
+                      border: 1px solid $primary-color;
+                      border-top: none;
+                      border-right: none;
+                      width: 50%;
+                      vertical-align: top;
+                      text-align: center;
+                    }
+
+                  }
+                }
+
+                &:nth-child(2) {
+                  height: 80px;
+
+                  td {
+                    &:nth-child(1) {
+                      vertical-align: top;
+                      border: none;
+                      width: 100%;
+                      padding-left: 10px;
+                    }
+
+                    &:nth-child(2) {
+                      border: none;
+                      width: 50%;
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          &:nth-child(2) {
+            .company-information-column {
+              width: 100%;
+              //border: 1px solid $primary-color;
+              border-collapse: collapse;
+              border-spacing: 0;
+              table-layout: fixed;
+              border: none;
+
+              tr {
+                &:nth-child(1) {
+                  height: 90px;
+                  vertical-align: top;
+
+                  th {
+                    padding-left: 10px;
+                    padding-bottom: 5px;
+
+                    .not-negotiate {
+                      font-size: 9px;
+                    }
+
+                    .bill-title {
+                      font-size: 15px;
+                      font-weight: bold;
+                    }
+
+                    .note {
+                      font-size: 9px;
+                    }
+
+                    //   .issued-by {
+                    //   }
+
+                    .company-information {
+                      display: flex;
+                      flex-direction: row;
+                      gap: 5px;
+                      align-items: flex-end;
+
+                      p {
+                        font-size: 10px;
+                      }
+
+
+                    }
+                  }
+                }
+
+                &:nth-child(2) {
+                  height: 10px;
+                  //border-left: none;
+
+                  td {
+                    //border: 1px solid $primary-color;
+                    border: none;
+                    border-top: 1px solid $primary-color;
+                    padding-left: 10px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      &:nth-child(2) {
+        height: 100px;
+        width: 100%;
+
+        td {
+          width: 50%;
+          padding: 0;
+          border: 1px solid $primary-color;
+
+          &:nth-child(1) {
+            border-top: none;
+
+            .consignee-information-column {
+              width: 100%;
+              border-collapse: collapse;
+              border-spacing: 0;
+              table-layout: fixed;
+
+              tr {
+                &:nth-child(1) {
+                  height: 20px;
+                  border: none;
+
+                  th {
+                    width: 50%;
+
+                    &:nth-child(1) {
+                      border: none;
+                      text-align: start;
+                      vertical-align: top;
+                      padding-left: 10px;
+
+                    }
+
+                    &:nth-child(2) {
+                      border: 1px solid $primary-color;
+                      border-top: none;
+                      border-right: none;
+                      vertical-align: top;
+                      text-align: center;
+                    }
+                  }
+                }
+
+                &:nth-child(2) {
+                  height: 80px;
+
+                  td {
+                    width: 100%;
+                    border: none;
+                    vertical-align: top;
+                    padding-left: 10px;
+
+                    //   &:nth-child(1) {
+
+                    //   }
+
+                    //   &:nth-child(2) {
+
+                    //   }
+                  }
+                }
+              }
+            }
+          }
+
+          &:nth-child(2) {
+            border-top: none;
+            text-align: justify;
+            vertical-align: top;
+            padding: 0 10px;
+          }
+        }
+
+      }
+
+      &:nth-child(3) {
+        height: 90px;
+        width: 100%;
+
+        td {
+          width: 50%;
+          padding: 0;
+          border: 1px solid $primary-color;
+
+          &:nth-child(1) {
+            .agent-and-carrier-information-column {
+              width: 100%;
+              border-collapse: collapse;
+              border-spacing: 0;
+              table-layout: fixed;
+
+              tr {
+                &:nth-child(1) {
+                  height: 40px;
+
+                  th {
+                    &:nth-child(1) {
+                      border: none;
+                      border-bottom: 1px solid $primary-color;
+                      width: 50%;
+                      text-align: start;
+                      padding-left: 10px;
+                      vertical-align: top;
+                    }
+                  }
+                }
+
+                &:nth-child(2) {
+                  height: 30px;
+
+                  td {
+                    &:nth-child(1) {
+                      border: none;
+                      border-right: 1px solid $primary-color;
+                      width: 50%;
+                      vertical-align: top;
+                      padding-left: 10px;
+                    }
+
+                    &:nth-child(2) {
+                      border: none;
+                      width: 50%;
+                      vertical-align: top;
+                      padding-left: 10px;
+                    }
+                  }
+                }
+
+                &:nth-child(3) {
+                  height: 20px;
+
+                  td {
+                    &:nth-child(1) {
+                      border: none;
+                      border-top: 1px solid $primary-color;
+                      width: 50%;
+                      vertical-align: top;
+                      padding-left: 10px;
+                    }
+
+                    &:nth-child(2) {
+                      //border: 1px solid $primary-color;
+                      width: 50%;
+                      vertical-align: top;
+                    }
+                  }
+                }
+              }
+
+            }
+          }
+
+          &:nth-child(2) {
+            //border: 1px solid $primary-color;
+            border-left: none;
+            border-bottom: none;
+            vertical-align: top;
+            padding-left: 10px;
+          }
+
+        }
+      }
+
+      &:nth-child(4) {
+        height: 50px;
+        width: 100%;
+
+        td {
+          width: 50%;
+          padding: 0;
+          border: 1px solid $primary-color;
+
+          &:nth-child(1) {
+            .carrier-information-column {
+              width: 100%;
+              border-collapse: collapse;
+              border-spacing: 0;
+              table-layout: fixed;
+
+              tr {
+                &:nth-child(1) {
+                  height: 25px;
+
+                  th {
+                    text-align: start;
+                    padding-left: 10px;
+
+                    &:nth-child(1) {
+                      border: none;
+                      border-right: 1px solid $primary-color;
+                      vertical-align: top;
+
+                    }
+
+                    //   &:nth-child(2) {
+                    //     //border-top: none;
+
+                    //   }
+
+                    &:nth-child(3) {
+                      border: 1px solid $primary-color;
+                      border-top: none;
+                      font-size: 6px;
+                      text-align: center;
+                      padding: 0;
+                    }
+
+                    &:nth-child(4), &:nth-child(5), &:nth-child(6), &:nth-child(7) {
+                      border: 1px solid $primary-color;
+                      border-top: none;
+                      border-bottom: none;
+                      vertical-align: top;
+                    }
+
+                    &:nth-child(7) {
+                      border-right: none;
+                    }
+
+                  }
+                }
+
+                &:nth-child(2) {
+                  height: 25px;
+
+                  td {
+
+                    width: 11.11%;
+                    border: none;
+                    vertical-align: bottom;
+                    padding-left: 5px;
+                    &:nth-child(1) {
+                      border-right: 1px solid $primary-color;
+                    }
+                    &:nth-child(2) {
+                      border-right: 1px solid $primary-color;
+                    }
+                    &:nth-child(3) {
+                      border-right: 1px solid $primary-color;
+                    }
+                    //   &:nth-child(1), &:nth-child(2) {
+
+                    //     //border-bottom: 1px solid $primary-color;
+                    //   }
+                  }
+                }
+              }
+
+            }
+          }
+
+          &:nth-child(2) {
+            .insurance-information-column {
+              width: 100%;
+              border-collapse: collapse;
+              border-spacing: 0;
+              table-layout: fixed;
+
+
+              tr {
+                &:nth-child(1) {
+                  height: 25px;
+
+
+                  th {
+                    &:nth-child(1) {
+                      width: 12%;
+                      border: none;
+                      border-right: 1px solid $primary-color;
+                      vertical-align: top;
+                      text-align: center;
+                    }
+
+                    &:nth-child(2) {
+                      width: 8%;
+                      border-right: 1px solid $primary-color;
+                      vertical-align: top;
+                      text-align: center;
+                    }
+
+                    &:nth-child(3) {
+                      width: 8%;
+                      border-right: 1px solid $primary-color;
+                      text-align: center;
+                    }
+
+                    &:nth-child(4) {
+                      width: 8%;
+                      border-right: 1px solid $primary-color;
+                      text-align: center;
+                    }
+
+                    &:nth-child(5) {
+                      width: 52%;
+                      border: none;
+                      text-align: center;
+                      vertical-align: top;
+                    }
+
+                    &:nth-child(6) {
+                      width: 16%;
+                      border-left: 1px solid $primary-color;
+                      vertical-align: top;
+                    }
+
+                  }
+                }
+
+                &:nth-child(2) {
+                  height: 25px;
+                  font-size: 5px;
+                  td {
+                    text-align: center;
+
+                    &:nth-child(1) {
+                      border: none;
+                      border-right: 1px solid $primary-color;
+                      vertical-align: bottom;
+
+                    }
+
+                    &:nth-child(2) {
+                      border: none;
+                      padding: 0;
+                      vertical-align: bottom;
+                    }
+
+                    &:nth-child(3) {
+                      border-bottom: none;
+                      vertical-align: top;
+                      div {
+                        padding-top: 10px;
+                      }
+                    }
+
+                    &:nth-child(4) {
+                      border-bottom: none;
+                      vertical-align: top;
+                      div {
+                        padding-top: 10px;
+                      }
+                    }
+
+                    &:nth-child(5) {
+                      border-bottom: none;
+                      vertical-align: top;
+                      div {
+                        padding-top: 10px;
+                      }
+                    }
+                    &:nth-child(6) {
+                      border-bottom: none;
+                      vertical-align: top;
+                      div {
+                        padding-top: 10px;
+                      }
+                    }
+                    &:nth-child(7) {
+                      border-bottom: none;
+                      vertical-align: bottom;
+                    }
+                    &:nth-child(8) {
+                      border-bottom: none;
+                      border-right:  none;
+                      border-top: none;
+                      vertical-align: bottom;
+                    }
+
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      &:nth-child(5) {
+        height: 30px;
+        width: 100%;
+
+        td {
+          width: 50%;
+          padding: 0;
+          border: 1px solid $primary-color;
+
+          &:nth-child(1) {
+            .airport-and-flight-information-column {
+              width: 100%;
+              border-collapse: collapse;
+              border-spacing: 0;
+              table-layout: fixed;
+
+              tr {
+                &:nth-child(1) {
+                  height: 10px;
+                  /*border: 1px solid $primary-color;*/
+
+                  th {
+                    &:nth-child(1) {
+                      border: 1px solid $primary-color;
+                      border-bottom: none;
+                      border-right: 2px solid $primary-color;
+                      text-align: center;
+
+                    }
+
+                    &:nth-child(2) {
+                      text-align: center;
+                    }
+
+                    &:nth-child(3) {
+                      border: 1px solid $primary-color;
+                      border-top: none;
+                      text-align: center;
+                    }
+
+                    &:nth-child(4) {
+                      border-right: 1px solid $primary-color;
+                      border-right: none;
+                      text-align: center;
+                    }
+
+                  }
+                }
+
+                &:nth-child(2) {
+                  height: 20px;
+
+                  td {
+                    width: 20%;
+                    padding: 0;
+
+
+                    &:nth-child(1) {
+                      border: 1px solid $primary-color;
+                      border-top: none;
+                      border-right: 2px solid $primary-color;
+                      padding-left: 10px;
+                      font-size: 8px;
+                    }
+
+                    &:nth-child(2) {
+                      border: none;
+                      vertical-align: bottom;
+                      text-align: center;
+                    }
+
+                  }
+
+                }
+              }
+
+            }
+          }
+
+          &:nth-child(2) {
+            .amount-and-insurance-information-column {
+              width: 100%;
+              border-collapse: collapse;
+              border-spacing: 0;
+              table-layout: fixed;
+
+              tr {
+                height: 30px;
+
+                td {
+                  padding: 0;
+
+                  &:nth-child(1) {
+                    border: none;
+                    text-align: center;
+                    vertical-align: top;
+                    width: 20%;
+                  }
+
+                  &:nth-child(2) {
+                    border: none;
+                    border-left: 1px solid $primary-color;
+                    text-align: start;
+                    vertical-align: top;
+                    width: 80%;
+                    padding-left: 10px;
+                    font-size: 9px;
+                    font-weight: bold;
+
+                    span {
+                      font-weight: normal;
+                      font-size: 5px;
+                    }
+
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      &:nth-child(6) {
+        height: 40px;
+        width: 100%;
+
+        td {
+          width: 100%;
+          padding: 0;
+          border: 1px solid $primary-color;
+          border-bottom: none;
+
+          .handling-information-column {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            table-layout: fixed;
+
+            tr {
+              &:nth-child(1) {
+                height: 20px;
+
+                th {
+                  &:nth-child(1) {
+                    width: 80%;
+                    border-left: 1px solid $primary-color;
+                    border-top: none;
+                    border-left: none;
+                    text-align: start;
+                    vertical-align: top;
+                    padding-left: 10px;
+                  }
+
+                  &:nth-child(2) {
+                    width: 20%;
+                    border: none;
+                  }
+                }
+              }
+
+              &:nth-child(2) {
+                height: 20px;
+
+                td {
+                  &:nth-child(1) {
+                    border: none;
+                    font-size: 9px;
+                    padding-left: 10px;
+                  }
+
+                  &:nth-child(2) {
+                    text-align: center;
+                    vertical-align: top;
+                    border: 1px solid $primary-color;
+                    border-bottom: none;
+                    border-right: none;
+
+                  }
+                }
+              }
+            }
+          }
+        }
+
+      }
+
+      &:nth-child(7) {
+        height: 180px;
+        width: 100%;
+
+        td {
+          width: 100%;
+          padding: 0;
+          border: 1px solid $primary-color;
+
+          .quantity-goods-information-column {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            table-layout: fixed;
+
+            tr {
+              /*border: 1px solid $primary-color;*/
+              text-align: center;
+
+              &:nth-child(1) {
+                height: 5px;
+
+
+                th {
+
+                  &:nth-child(1) {
+                    width: 3%;
+                    vertical-align: top;
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                    border-left: none;
+
+                  }
+
+                  &:nth-child(2) {
+                    width: 5%;
+                    vertical-align: top;
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                  }
+
+                  &:nth-child(3) {
+                    width: 1%;
+                    vertical-align: top;
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                    text-align: center;
+                  }
+
+                  &:nth-child(4) {
+                    width: 1%;
+                    vertical-align: top;
+                    border: 1px solid $primary-color;
+                    border-bottom: none;
+                    border-top: none;
+                  }
+
+                  &:nth-child(5) {
+                    width: 6%;
+                    vertical-align: top;
+                    border: 1px solid $primary-color;
+                    border-bottom: none;
+                    border-top: none;
+                    text-align: start;
+                    padding-left: 5px;
+                  }
+
+                  &:nth-child(6) {
+                    width: 1%;
+                    vertical-align: top;
+                    border: 1px solid $primary-color;
+                    border-bottom: none;
+                    border-top: none;
+                  }
+
+                  &:nth-child(7) {
+                    width: 8%;
+                    vertical-align: top;
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                  }
+
+                  &:nth-child(8) {
+                    width: 1%;
+                    vertical-align: top;
+                    border: 1px solid $primary-color;
+                    border-bottom: none;
+                    border-top: none;
+                  }
+
+                  &:nth-child(9) {
+                    width: 15%;
+                    vertical-align: top;
+                    border: 1px solid $primary-color;
+                    border-bottom: none;
+                    text-align: start;
+                    padding-left: 10px;
+                    border-top: none;
+                  }
+
+                  &:nth-child(10) {
+                    width: 1%;
+                    vertical-align: top;
+                    border: 1px solid $primary-color;
+                    border-bottom: none;
+                    border-top: none;
+                  }
+
+                  &:nth-child(11) {
+                    width: 15%;
+                    vertical-align: top;
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                    padding-top: 5px;
+                  }
+
+                  &:nth-child(12) {
+                    width: 1%;
+                    vertical-align: top;
+                    border: 1px solid $primary-color;
+                    border-bottom: none;
+                    border-top: none;
+                  }
+
+                  &:nth-child(13) {
+                    width: 33%;
+                    vertical-align: top;
+                    border: none;
+                    font-size: 11px;
+                  }
+
+                }
+
+              }
+
+              &:nth-child(2) {
+                height: 5px;
+
+                td {
+                  border: none;
+
+                  &:nth-child(2) {
+                    border: 1px solid $primary-color;
+                    border-bottom: none;
+                    font-size: 6px;
+                    text-align: start;
+                    padding-left: 2px;
+                    word-break: break-word;
+                  }
+
+                  &:nth-child(3) {
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                    text-align: end;
+                    padding-right: 10px;
+
+                  }
+
+                  &:nth-child(4) {
+                    border: none;
+                    border-bottom: 1px solid $primary-color;
+                    vertical-align: top;
+                    font-size: 11px;
+
+                  }
+                }
+              }
+
+              &:nth-child(3) {
+                height: 145px;
+
+                td {
+                  border: none;
+
+                  &:nth-child(1), &:nth-child(2) {
+                    border: 1px solid $primary-color;
+                    border-left: none;
+                    text-align: center;
+                    vertical-align: top;
+                    padding: 10px 0 0;
+                  }
+
+                  &:nth-child(3), &:nth-child(4), &:nth-child(5) {
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                    border-bottom: none;
+                  }
+
+                  &:nth-child(6) {
+                    border-top: 1px solid $primary-color;
+                  }
+
+                  &:nth-child(7), &:nth-child(8) {
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                    border-bottom: none;
+                    text-align: center;
+                    vertical-align: top;
+                    padding: 10px 0 0;
+                  }
+
+                  &:nth-child(9) {
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                    border-bottom: none;
+
+                  }
+
+                  &:nth-child(12) {
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                    border-bottom: none;
+                  }
+
+                  &:nth-child(13) {
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                  }
+
+                  &:nth-child(14) {
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                    border-bottom: none;
+                  }
+
+                  &:nth-child(15) {
+                    border: none;
+                    text-align: start;
+                    vertical-align: top;
+                    padding: 10px 0 0 10px;
+                    .attach {
+                      padding-bottom: 10px;
+                    }
+                  }
+                }
+              }
+
+              &:nth-child(4) {
+                height: 25px;
+
+                td {
+                  border: none;
+
+                  &:nth-child(1), &:nth-child(2) {
+                    border: 1px solid $primary-color;
+                    border-left: none;
+                    border-bottom: none;
+                  }
+
+                  &:nth-child(3), &:nth-child(4), &:nth-child(5), &:nth-child(6), &:nth-child(7), &:nth-child(8), &:nth-child(9) {
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                    border-bottom: none;
+                  }
+
+                  &:nth-child(10), &:nth-child(11) {
+                    border-bottom: 1px solid $primary-color;
+                    border-bottom: none;
+                  }
+
+                  &:nth-child(12) {
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                    border-bottom: none;
+                  }
+
+                  &:nth-child(13) {
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                    border-bottom: none;
+                  }
+
+                  &:nth-child(14) {
+                    border: 1px solid $primary-color;
+                    border-top: none;
+                    border-bottom: none;
+                  }
+
+                  &:nth-child(15) {
+                    border: none;
+                  }
+                }
+              }
+
+            }
+
+          }
+        }
+
+        /*background-color: $primary-color;*/
+      }
+
+      &:nth-child(8) {
+        height: 90px;
+        width: 100%;
+
+        td {
+          width: 100%;
+          padding: 0;
+          border: 1px solid $primary-color;
+
+          .prepaid-other-charges-information-column {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            table-layout: fixed;
+
+            tr {
+              height: 90px;
+
+              td {
+                padding: 0;
+                border: none;
+
+                &:nth-child(1) {
+                  width: 30%;
+
+                  .prepaid-taxes-information-column {
+                    width: 100%;
+                    border-collapse: collapse;
+                    border-spacing: 0;
+                    table-layout: fixed;
+
+                    tr {
+                      &:nth-child(1) {
+                        height: 30px;
+
+                        td {
+                          padding: 0;
+
+                          .prepaid-charges-information-column {
+                            width: 100%;
+                            border-collapse: collapse;
+                            border-spacing: 0;
+                            table-layout: fixed;
+
+                            tr {
+
+                              &:nth-child(1) {
+                                height: 10px;
+
+                                th {
+                                  text-align: center;
+                                  &:nth-child(1) {
+                                    border: none;
+                                  }
+
+                                  &:nth-child(2) {
+                                    border: 1px solid $primary-color;
+                                    border-top: none;
+                                  }
+
+                                  &:nth-child(3) {
+                                    border: none;
+                                  }
+                                }
+                              }
+
+                              &:nth-child(2) {
+                                height: 20px;
+
+                                td {
+                                  width: 25%;
+                                  text-align: center;
+                                  &:nth-child(1) {
+                                    border: 1px none $primary-color;
+                                    border-right: 2px solid $primary-color;
+                                    border-bottom-style: solid;
+                                  }
+
+                                  &:nth-child(2) {
+                                    border: 1px solid $primary-color;
+                                    border-top: none;
+                                    border-right: none;
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+
+                      &:nth-child(2) {
+                        height: 30px;
+
+                        td {
+                          padding: 0;
+
+                          .valuation-charge-information-column {
+                            width: 100%;
+                            border-collapse: collapse;
+                            border-spacing: 0;
+                            table-layout: fixed;
+
+                            tr {
+                              &:nth-child(1) {
+                                height: 10px;
+
+                                th {
+                                  text-align: center;
+                                  //border: none;
+
+                                  &:nth-child(1) {
+                                    border: none;
+                                  }
+
+                                  &:nth-child(2) {
+                                    border: 1px solid $primary-color;
+                                    border-top: none;
+
+                                  }
+
+                                  &:nth-child(3) {
+                                    border: none;
+                                  }
+                                }
+                              }
+
+                              &:nth-child(2) {
+                                height: 20px;
+
+                                td {
+                                  width: 25%;
+
+                                  &:nth-child(1) {
+                                    border: 1px none $primary-color;
+                                    border-right: 2px solid $primary-color;
+                                    border-bottom-style: solid;
+                                  }
+
+                                  &:nth-child(2) {
+                                    border: 1px solid $primary-color;
+                                    border-top: none;
+                                    border-right: none;
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+
+                      &:nth-child(3) {
+                        height: 30px;
+                        border: none;
+
+                        td {
+                          padding: 0;
+
+                          .tax-information-column {
+                            width: 100%;
+                            border-collapse: collapse;
+                            border-spacing: 0;
+                            table-layout: fixed;
+
+                            tr {
+                              &:nth-child(1) {
+                                height: 10px;
+
+                                th {
+                                  text-align: center;
+                                  &:nth-child(1) {
+                                    border: none;
+                                  }
+
+                                  &:nth-child(2) {
+                                    border: 1px solid $primary-color;
+                                    border-top: none;
+                                  }
+
+                                  &:nth-child(3) {
+                                    border: none;
+                                  }
+                                }
+                              }
+
+                              &:nth-child(2) {
+                                height: 20px;
+
+                                td {
+                                  width: 25%;
+
+                                  &:nth-child(1) {
+                                    border: 1px none $primary-color;
+                                    border-right: 2px solid $primary-color;
+                                  }
+
+                                  &:nth-child(2) {
+                                    border: 1px none $primary-color;
+                                    border-left-style: solid;
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+
+                &:nth-child(2) {
+                  width: 70%;
+                  border: 1px none $primary-color;
+                  border-left-style: solid;
+                  vertical-align: top;
+                  padding-left: 10px;
+                }
+              }
+            }
+
+          }
+        }
+      }
+
+      &:nth-child(9) {
+        height: 90px;
+        width: 100px;
+
+        td {
+          width: 100%;
+          padding: 0;
+          border: 1px solid $primary-color;
+
+          .other-charges-information-column {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            table-layout: fixed;
+
+            tr {
+              height: 90px;
+
+              td {
+                border: none;
+                padding: 0;
+
+                &:nth-child(1) {
+                  width: 30%;
+
+                  .other-charges-column {
+                    width: 100%;
+                    border-collapse: collapse;
+                    border-spacing: 0;
+                    table-layout: fixed;
+
+                    tr {
+                      &:nth-child(1) {
+                        height: 30px;
+
+                        td {
+                          padding: 0;
+
+                          .charges-due-agent-column {
+                            width: 100%;
+                            border-collapse: collapse;
+                            border-spacing: 0;
+                            table-layout: fixed;
+
+                            tr {
+                              &:nth-child(1) {
+                                height: 10px;
+
+                                th {
+                                  text-align: center;
+                                  &:nth-child(1) {
+                                    border-left: 1px solid $primary-color;
+                                    border-left: none;
+                                  }
+
+                                  &:nth-child(2) {
+                                    border: 1px solid $primary-color;
+                                    border-top: none;
+                                    font-size: 6px;
+                                  }
+
+                                  &:nth-child(3) {
+                                    border-right: none;
+                                    border-bottom: none;
+                                    //background-color: $primary-color;
+                                  }
+                                }
+
+                              }
+
+                              &:nth-child(2) {
+                                height: 20px;
+
+                                td {
+                                  &:nth-child(1) {
+                                    border-left: none;
+                                    border-bottom: 1px solid $primary-color;
+                                    border-right: 2px solid $primary-color;
+
+                                  }
+
+                                  &:nth-child(2) {
+                                    border: 1px solid $primary-color;
+                                    border-right: none;
+                                    border-top: none;
+                                  }
+                                }
+                              }
+                            }
+
+                          }
+                        }
+                      }
+
+                      &:nth-child(2) {
+                        height: 30px;
+
+                        td {
+                          padding: 0;
+
+                          .charges-due-carrier-column {
+                            width: 100%;
+                            border-collapse: collapse;
+                            border-spacing: 0;
+                            table-layout: fixed;
+
+                            tr {
+                              &:nth-child(1) {
+                                height: 10px;
+
+                                th {
+                                  text-align: center;
+                                  &:nth-child(1) {
+                                    border: none;
+                                  }
+
+                                  &:nth-child(2) {
+                                    border: 1px solid $primary-color;
+                                    border-top: none;
+                                    font-size: 6px;
+                                  }
+
+                                  // &:nth-child(3) {
+                                  // }
+                                }
+
+                              }
+
+                              &:nth-child(2) {
+                                height: 20px;
+
+                                td {
+                                  &:nth-child(1) {
+                                    border-left: none;
+                                    border-bottom: 1px solid $primary-color;
+                                    border-right: 2px solid $primary-color;
+                                  }
+
+                                  &:nth-child(2) {
+                                    border: 1px solid $primary-color;
+                                    border-top: none;
+                                    border-right: none;
+                                  }
+                                }
+                              }
+                            }
+
+                          }
+                        }
+                      }
+
+                      &:nth-child(3) {
+                        height: 30px;
+
+                        td {
+                          width: 50%;
+                          padding: 0;
+
+                          &:nth-child(1) {
+                            border-left: none;
+                            border-bottom: none;
+
+
+                          }
+
+                          &:nth-child(2) {
+                            border-left: 2px solid $primary-color;
+                            border-right: none;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+
+                &:nth-child(2) {
+                  width: 70%;
+                  border: 1px none $primary-color;
+                  border-left-style: solid;
+
+                  .shipper-certified-information-column {
+                    width: 100%;
+                    border-collapse: collapse;
+                    border-spacing: 0;
+                    table-layout: fixed;
+
+                    tr {
+                      &:nth-child(1) {
+                        height: 50px;
+
+                        th {
+                          text-align: start;
+                          padding-left: 10px;
+                          font-size: 6px;
+                        }
+                      }
+
+                      &:nth-child(2) {
+                        height: 17px;
+                        text-align: center;
+                      }
+
+                      &:nth-child(3) {
+                        height: 17px;
+                        text-align: center;
+                      }
+
+                    }
+                  }
+                }
+
+              }
+            }
+          }
+
+        }
+
+      }
+
+      &:nth-child(10) {
+        height: 60px;
+        width: 100%;
+
+        td {
+          width: 100%;
+          padding: 0;
+
+          border: 1px solid $primary-color;
+
+          .total-and-signature-information-column {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            table-layout: fixed;
+
+            tr {
+              height: 60px;
+
+              td {
+                border: none;
+                padding: 0;
+
+                &:nth-child(1) {
+                  width: 30%;
+
+                  .total-and-currency-information-column {
+                    width: 100%;
+                    border-collapse: collapse;
+                    border-spacing: 0;
+                    table-layout: fixed;
+
+                    tr {
+                      &:nth-child(1) {
+                        height: 30px;
+
+                        td {
+                          padding: 0;
+
+                          .total-prepaid-and-collect-information-column {
+                            width: 100%;
+                            border-collapse: collapse;
+                            border-spacing: 0;
+                            table-layout: fixed;
+
+                            tr {
+                              text-align: center;
+
+                              &:nth-child(1) {
+                                height: 10px;
+
+                                th {
+                                  &:nth-child(1) {
+                                    border-left: none;
+                                    border-bottom: 1px solid $primary-color;
+                                  }
+
+                                  &:nth-child(2) {
+                                    border-left: 2px solid $primary-color;
+                                    border-bottom: 1px solid $primary-color;
+                                  }
+                                }
+                              }
+
+                              &:nth-child(2) {
+                                height: 20px;
+
+                                td {
+                                  padding: 0;
+                                  padding-left: 10px;
+
+                                  &:nth-child(1) {
+                                    border-left: none;
+                                    border-right: 2px solid $primary-color;
+                                    border-bottom: 1px solid $primary-color;
+                                  }
+
+                                  &:nth-child(2) {
+                                    border-bottom: 1px solid $primary-color;
+                                    border-right: none;
+                                  }
+                                }
+                              }
+
+                            }
+
+                          }
+                        }
+                      }
+
+                      &:nth-child(2) {
+                        height: 30px;
+
+                        td {
+                          padding: 0;
+
+                          .currency-conversion-and-charges-information-column {
+                            width: 100%;
+                            border-collapse: collapse;
+                            border-spacing: 0;
+                            table-layout: fixed;
+
+                            tr {
+                              text-align: center;
+                              &:nth-child(1) {
+                                height: 10px;
+
+                                th {
+                                  &:nth-child(1) {
+                                    border-left: none;
+                                    border-bottom: 1px solid $primary-color;
+                                  }
+
+                                  &:nth-child(2) {
+                                    border-left: 2px solid $primary-color;
+                                    border-bottom: 1px solid $primary-color;
+                                  }
+                                }
+                              }
+
+                              &:nth-child(2) {
+                                height: 20px;
+
+                                td {
+                                  padding: 0;
+
+                                  &:nth-child(1) {
+                                    border-left: none;
+                                    border-right: 2px solid $primary-color;
+                                    border-bottom: none;
+                                  }
+
+                                  &:nth-child(2) {
+                                    border: none;
+                                  }
+                                }
+                              }
+
+                            }
+
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+
+                &:nth-child(2) {
+                  width: 70%;
+                  border: 1px none $primary-color;
+                  border-left-style: solid;
+
+                  .signature-and-executed-information-column {
+                    width: 100%;
+                    border-collapse: collapse;
+                    border-spacing: 0;
+                    table-layout: fixed;
+
+                    tr {
+                      &:nth-child(1) {
+                        height: 50px;
+
+                        th {
+                          /*border: 1px solid $primary-color;*/
+                          vertical-align: bottom;
+                          &:nth-child(1) {
+                            text-align: start;
+                            padding-left: 10px;
+                          }
+                          &:nth-child(2) {
+                            text-align: center;
+                          }
+
+                        }
+                      }
+
+                      &:nth-child(2) {
+                        height: 10px;
+
+                        td {
+                          border: none;
+
+                          &:nth-child(1) {
+                            text-align: start;
+                            padding-left: 10px;
+                          }
+
+                          &:nth-child(2) {
+                            text-align: center;
+                          }
+
+                          &:nth-child(3) {
+                            text-align: end;
+                            padding-right: 10px;
+                          }
+
+                        }
+                      }
+
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+      }
+
+      &:nth-child(11) {
+        height: 30px;
+        width: 100%;
+        border: 1px solid $primary-color;
+        border-right: none;
+        border-bottom: none;
+
+        td {
+          width: 100%;
+          padding: 0;
+
+          .charges-and-total-collect-charges-column {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            table-layout: fixed;
+            tr {
+              height: 30px;
+
+              td {
+                border: none;
+                padding: 0;
+
+                &:nth-child(1) {
+                  width: 30%;
+
+                  .charges-at-destination-column {
+                    width: 100%;
+                    border-collapse: collapse;
+                    border-spacing: 0;
+                    table-layout: fixed;
+                    border: none;
+                    tr {
+                      text-align: center;
+                      &:nth-child(1) {
+                        height: 10px;
+
+                        th {
+                          &:nth-child(1) {
+                            //border-top: none;
+                            border-right: 2px solid $primary-color;
+                            //border-left: 1px solid $primary-color;
+                            border-bottom: 1px solid $primary-color;
+                          }
+
+                          &:nth-child(2) {
+                            border-right: 1px solid $primary-color;
+                            border-bottom: 1px solid $primary-color;
+                          }
+                        }
+                      }
+
+                      &:nth-child(2) {
+                        height: 20px;
+
+                        td {
+                          padding: 0;
+
+                          &:nth-child(1) {
+                            border-right: 1px solid $primary-color;
+                            border-bottom: 1px solid $primary-color;
+                          }
+
+                        }
+
+                      }
+
+                    }
+                  }
+                }
+
+                &:nth-child(2) {
+                  width: 70%;
+                  border: none;
+
+                  .total-collect-charges-column {
+                    width: 100%;
+                    border-collapse: collapse;
+                    border-spacing: 0;
+                    table-layout: fixed;
+
+                    tr {
+                      text-align: center;
+                      &:nth-child(1) {
+                        height: 10px;
+
+                        th {
+                          &:nth-child(1) {
+                            border-top: none;
+                            border-bottom: 1px solid $primary-color;
+                            border-right: 1px solid $primary-color;
+                            //border-left: 1px solid $primary-color;
+                            //border-right: 1px solid $primary-color;
+                          }
+
+                          &:nth-child(2) {
+                            border: none;
+                          }
+                        }
+                      }
+
+                      &:nth-child(2) {
+                        height: 20px;
+
+                        td {
+                          padding: 0;
+
+                          &:nth-child(1) {
+                            border-right: 1px solid $primary-color;
+                            border-bottom: 1px solid $primary-color;
+                          }
+
+                          // &:nth-child(2) {
+                          //   /*border-bottom: 1px solid $primary-color;*/
+                          // }
+
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

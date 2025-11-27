@@ -1,0 +1,43 @@
+<div class="d-flex align-items-center h-100">
+  <label class="form-label">{{ '' }}</label>
+  <div class="input-group">
+    <select
+      required
+      class="form-select form-select-sm flex-grow-0 flex-shrink-0"
+      style="flex-basis: 80px"
+      [disabled]="!(params.data.allowedEdit && params.data.selected == 1)"
+      name="{{ 'cell' + params.colDef.field + '' + params.rowIndex }}"
+      [(ngModel)]="method"
+      (ngModelChange)="invokeSelectMethodChanged($event)"
+      [class.is-invalid]="
+        params.data.submitted &&
+        params.data.allowedEdit && params.data.selected == 1 &&
+        params.data.f.form.controls[
+          'cell' + params.colDef.field + '' + params.rowIndex
+        ]?.errors
+      "
+    >
+      <option value="get">GET</option>
+      <option value="post">POST</option>
+      <option value="put">PUT</option>
+      <option value="delete">DELETE</option>
+    </select>
+
+    <input
+      type="text"
+      class="form-control form-control-sm"
+      placeholder="url"
+      [disabled]="!(params.data.allowedEdit && params.data.selected == 1)"
+      name="{{ 'cell' + params.colDef.field + '' + params.rowIndex }}"
+      [(ngModel)]="url"
+      (ngModelChange)="invokeUrlChanged($event)"
+      [class.is-invalid]="
+        params.data.submitted &&
+        params.data.allowedEdit && params.data.selected == 1 &&
+        params.data.f.form.controls[
+          'cell' + params.colDef.field + '' + params.rowIndex
+        ]?.errors
+      "
+    />
+  </div>
+</div>

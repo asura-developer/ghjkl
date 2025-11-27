@@ -1,0 +1,1630 @@
+<div class="app-content">
+
+  <content-header
+    [functionStatus]="2"
+    [operationStatus]="operationStatus"
+    [id]="customerId ?? null"
+    [saved]="saved"
+    [title]="'Customer Detail'"
+    [newFunctionCode]="'NEWCSM'"
+    [unlockFunctionCode]="'UNLCSM'"
+    [copyFunctionCode]="'CPYCSM'"
+    [saveFunctionCode]="'SAVCSM'"
+    [printFunctionCode]="'PRNCSM'"
+    [deleteFunctionCode]="'DTLCSM'"
+    [importFunctionCode]="'IMPCSM'"
+    [exportFunctionCode]="'EXPCSM'"
+    (newAction)="newAction($event)"
+    (saveAction)="saveAction($event)"
+    (unlockAction)="unlockAction($event)">
+  </content-header>
+
+  <div class="container-xl">
+    <div class="card m-3">
+      <form #f="ngForm">
+        <div class="card-header align-items-center d-flex">
+          <!-- <div class="card-title mb-0 flex-grow-1">
+              <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                  <i class="bi bi-list-check"></i>
+              </button>
+              <span>&nbsp;&nbsp;</span>
+          </div> -->
+          <div class="flex-shrink-0">
+            <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                (navChange)="navItemIndexChanged($event)"
+                class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+              <li [ngbNavItem]="1">
+                <a ngbNavLink><span class="d-block d-sm-none">
+                                    <i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">Data</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead">
+                    <ng-template #rtBranch let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.branchCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight [result]="r.branchTitle ? ((r.branchCode ? ', ' : '') + r.branchTitle) : null"
+                                     [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <ng-template #rtCompanyCustomerPlatform let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.companyCustomerPlatformCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.customerPlatformTitle ? ((r.companyCustomerPlatformCode ? ', ' : '') + r.customerPlatformTitle) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <ng-template #rtCompanyCustomerType let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.companyCustomerTypeCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.customerTypeTitle ? ((r.companyCustomerTypeCode ? ', ' : '') + r.customerTypeTitle) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <ng-template #rtSalesmanTeam let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.salesReferenceId" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.salesman.fullName ? ((r.salesReferenceId? ', ' : '') + r.salesman.fullName) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <ng-template #rtSalesman let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.accountNumber" [term]="t"></ngb-highlight>
+                      <ngb-highlight [result]="r.fullName ? ((r.accountNumber ? ', ' : '') + r.fullName) : null"
+                                     [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <ng-template #rtParentCustomer let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.accountNumber" [term]="t"></ngb-highlight>
+                      <ngb-highlight [result]="r.fullName ? ((r.accountNumber ? ', ' : '') + r.fullName) : null"
+                                     [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <ng-template #rtCustomerSector let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.customerSectorCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.customerSectorTitle ? ((r.customerSectorCode ? ', ' : '') + r.customerSectorTitle) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <ng-template #rtCustomerCategory let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.customerCategoryCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.customerCategoryTitle ? ((r.customerCategoryCode ? ', ' : '') + r.customerCategoryTitle) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">General Information</label>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <div class="row">
+                          <label class="form-label">Account Number<span class="text-danger">*</span></label>
+
+                          <div class="input-group">
+                            @if (!customerId && allowedEdit) {
+                              <div class="input-group-text px-2 pt-0 pb-1">
+                                <input type="checkbox"
+                                       [name]="'autoGenerate'"
+                                       [class]="'form-check-input form-checkbox-sm'"
+                                       [disabled]="!(allowedEdit)"
+                                       [(ngModel)]="autoGenerate">
+                              </div>
+                            }
+
+
+                            <input type="text"
+                                   [name]="'accountNumber'"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [disabled]="(customerId && !autoGenerate) || (autoGenerate)"
+                                   [(ngModel)]="accountNumber"
+                                   [placeholder]="autoGenerate ? 'Auto generate' : 'Account number'"
+                                   [minlength]="6"
+                                   [maxlength]="6"
+                                   pattern="^[a-zA-Z0-9]+$"
+                                   [class.is-invalid]="submitted && f.form.controls['accountNumber']?.errors" required/>
+                            <p
+                              *ngIf="submitted && f.form.controls['accountNumber']?.errors?.['minlength'] || (f.form.controls['accountNumber']?.errors?.['pattern'])"
+                              class="text-danger mb-0">
+                              Account number must be 6 digits without spaces.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Customer Name<span class="text-danger">*</span>
+                          ({{ maxTitleLength - (customerName?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'customerName'"
+                                 [placeholder]="'Customer name'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="customerName"
+                                 (ngModelChange)="onFullNameChanged()"
+                                 [maxlength]="maxTitleLength"
+                                 [class.is-invalid]="submitted && f.form.controls['customerName']?.errors" required/>
+                          @if (customerName && customerName.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="customerName=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Default Branch<span class="text-danger">*</span></label>
+
+                        <div class="input-group">
+                          <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                            @if (branchTypeaheadSearching) {
+                              <i class="bx bx-loader bx-spin font-size-12 align-middle"></i>
+                            } @else {
+                              <i class="bi bi-diagram-2"></i>
+                            }
+                          </button>
+                          <input type="text"
+                                 [name]="'companyBranch'"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [ngModel]="branch && branch.branchId ? branch.branchTitle : null"
+                                 [ngbTypeahead]="typeaheadSetBranch"
+                                 [resultTemplate]="rtBranch"
+                                 [readOnly]="false"
+                                 [editable]="!(allowedEdit)"
+                                 [disabled]="!(allowedEdit)"
+                                 (selectItem)="selectItemBranchChanged($event)"
+                                 (focusout)="focusoutCompanyBranch()"
+                                 [placeholder]="'Branch'"
+                                 [class.is-invalid]="submitted && f.form.controls['companyBranch']?.errors" required/>
+                          @if (branch && branch.branchId && allowedEdit) {
+                            <span role="button" class="close-icon-typeahead badge" (click)="resetBranchSelection()">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                  [disabled]="!(allowedEdit)"
+                                  (click)="buttonSelectBranchClicked()"
+                                  [tabIndex]="'-1'">
+                            <i class="bi bi-three-dots-vertical"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Customer Category<span class="text-danger">*</span></label>
+
+                        <div class="input-group">
+                          <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                            @if (customerCategoryTypeaheadSearching) {
+                              <i class="bx bx-loader bx-spin font-size-12 align-middle"></i>
+                            } @else {
+                              <i class="bi bi-diagram-2"></i>
+                            }
+                          </button>
+                          <input type="text"
+                                 class="form-control form-control-sm pe-4"
+                                 name="{{ 'customerCategory' }}"
+                                 [ngModel]="customerCategory && customerCategory.customerCategoryTitle ? customerCategory.customerCategoryTitle : null"
+                                 [ngbTypeahead]="typeaheadSetCustomerCategory"
+                                 [resultTemplate]="rtCustomerCategory"
+                                 [readOnly]="false"
+                                 [editable]="!(allowedEdit)"
+                                 [disabled]="!(allowedEdit)"
+                                 (selectItem)="selectItemCustomerCategoryChanged($event)"
+                                 (focusout)="focusoutCustomerCategory()"
+                                 [placeholder]="'Customer category'"
+                                 [class.is-invalid]="submitted && f.form.controls['customerCategory']?.errors"
+                                 required/>
+                          @if (customerSector && customerSector.customerSectorId && allowedEdit) {
+                            <span role="button" class="close-icon-typeahead badge"
+                                  (click)="resetCustomerCategorySelection()">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                          <button type="button"
+                                  class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                                  [disabled]="!(allowedEdit)"
+                                  (click)="buttonSelectCustomerCategoryClicked()"
+                                  [tabIndex]="'-1'">
+                            <i class="bi bi-three-dots-vertical"></i>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Customer Type<span
+                          *ngIf="awardedRequiredStatus || customerStatus == 2" class="text-danger">*</span></label>
+                        <div class="input-group">
+                          <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                            @if (companyCustomerTypeTypeaheadSearching) {
+                              <i class="bx bx-loader bx-spin font-size-12 align-middle"></i>
+                            } @else {
+                              <i class="bi bi-person"></i>
+                            }
+                          </button>
+                          <input type="text"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'companyCustomerType'"
+                                 [ngModel]="companyCustomerType && companyCustomerType.customerTypeTitle ? companyCustomerType.customerTypeTitle : null"
+                                 [ngbTypeahead]="typeaheadSetCompanyCustomerType"
+                                 [resultTemplate]="rtCompanyCustomerType"
+                                 [readOnly]="false"
+                                 [editable]="!(allowedEdit)"
+                                 [disabled]="!(allowedEdit)"
+                                 (selectItem)="selectItemCompanyCustomerTypeChanged($event)"
+                                 (focusout)="focusoutCompanyCustomerType()"
+                                 [placeholder]="'Customer type'"
+                                 [required]="awardedRequiredStatus || customerStatus == 2"
+                                 [class.is-invalid]="submitted && f.form.controls['companyCustomerType']?.errors"/>
+                          @if (companyCustomerType && companyCustomerType.companyCustomerTypeId && allowedEdit) {
+                            <span role="button" class="close-icon-typeahead badge"
+                                  (click)="resetCompanyCustomerTypeSelection()">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                          }
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                  [disabled]="!(allowedEdit)"
+                                  (click)="buttonSelectCompanyCustomerTypeClicked()"
+                                  [tabIndex]="'-1'">
+                            <i class="bi bi-three-dots-vertical"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Customer Sector<span class="text-danger">*</span></label>
+
+                        <div class="input-group">
+                          <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                            @if (customerSectorTypeaheadSearching) {
+                              <i class="bx bx-loader bx-spin font-size-12 align-middle"></i>
+                            } @else {
+                              <i class="bi bi-diagram-2"></i>
+                            }
+                          </button>
+                          <input type="text"
+                                 class="form-control form-control-sm pe-4"
+                                 name="{{ 'customerSector' }}"
+                                 [ngModel]="customerSector && customerSector.customerSectorTitle ? customerSector.customerSectorTitle : null"
+                                 [ngbTypeahead]="typeaheadSetCustomerSector"
+                                 [resultTemplate]="rtCustomerSector"
+                                 [readOnly]="false"
+                                 [editable]="!(allowedEdit)"
+                                 [disabled]="!(allowedEdit)"
+                                 (selectItem)="selectItemCustomerSectorChanged($event)"
+                                 (focusout)="focusoutCustomerSector()"
+                                 [placeholder]="'Customer Sector'"
+                                 [class.is-invalid]="submitted && f.form.controls['customerSector']?.errors" required/>
+                          @if (customerSector && customerSector.customerSectorId && allowedEdit) {
+                            <span role="button" class="close-icon-typeahead badge"
+                                  (click)="resetCustomerSectorSelection()">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                          <button type="button"
+                                  class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                                  [disabled]="!(allowedEdit)"
+                                  (click)="buttonSelectCustomerSectorClicked()"
+                                  [tabIndex]="'-1'">
+                            <i class="bi bi-three-dots-vertical"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Customer Status@if (awardedRequiredStatus && customerStatus != 2) {
+                          (Awarded Required)
+                        }<span class="text-danger">*</span></label>
+
+                        <div class="input-group">
+                          <select class="form-select form-select-sm"
+                                  [name]="'customerStatus'"
+                                  [disabled]="customerId"
+                                  [(ngModel)]="customerStatus"
+                                  (ngModelChange)="customerStatusSelectChanged($event)"
+                                  [class.is-invalid]="submitted && f.form.controls['customerStatus']?.errors" required>
+
+                            <option *ngFor="let customer of customerStatusOption"
+                                    [value]="customer.value">{{ customer.text }}
+                            </option>
+                          </select>
+
+                          @if (customerStatus != 2) {
+                            <div class="input-group-text px-2 pt-0 pb-1">
+                              <input type="checkbox"
+                                     [name]="'awardedRequiredStatus'"
+                                     [class]="'form-check-input form-checkbox-sm'"
+                                     [disabled]="!(allowedEdit)"
+                                     [(ngModel)]="awardedRequiredStatus">
+                            </div>
+                          }
+                        </div>
+                      </div>
+                      <!-- <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">Parent Customer</label>
+                          <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                  @if (parentCustomerTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-person"></i> }
+                              </button>
+                              <input type="text"
+                                  [class]="'form-control form-control-sm pe-4'"
+                                  [name]="'parentCustomer'"
+                                  [ngModel]="parentCustomer && parentCustomer.fullName ? parentCustomer.fullName : null"
+                                  [ngbTypeahead]="typeaheadSetParentCustomer"
+                                  [resultTemplate]="rtParentCustomer"
+                                  [readOnly]="false"
+                                  [editable]="!(allowedEdit)"
+                                  [disabled]="!(allowedEdit && allowedAddParentCustomer)"
+                                  (selectItem)="selectItemParentCustomerChanged($event)"
+                                  (focusout)="focusoutParentCustomer()"
+                                  [placeholder] = "'Parent customer'"/>
+                              @if(parentCustomer?.customerId && allowedEdit) {
+                                  <span role="button" class="close-icon-typeahead badge" (click)="resetParentCustomerSelection()">
+                                      <i class="bi bi-x-lg"></i>
+                                  </span>
+                              }
+                              <button type="button"
+                                  [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                  [disabled]="!(allowedAddParentCustomer && allowedEdit)"
+                                  (click)="buttonSelectParentCustomerClicked()"
+                                  [tabIndex]="'-1'">
+                                  <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                          </div>
+                      </div> -->
+                      <!-- <div class="col-sm-6 col-md-3 my-1" *ngIf="parentCustomer && parentCustomer.customerId">
+                          <label class="form-label">Customer Platform</label>
+                          <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                  @if (companyCustomerPlatformTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-person-badge"></i> }
+                              </button>
+                              <input type="text"
+                                  [class]="'form-control form-control-sm pe-4'"
+                                  [name]="'companyCustomerPlatform'"
+                                  [ngModel]="companyCustomerPlatform && companyCustomerPlatform.customerPlatformTitle ? companyCustomerPlatform.customerPlatformTitle : null"
+                                  [ngbTypeahead]="typeaheadSetCompanyCustomerPlatform"
+                                  [resultTemplate]="rtCompanyCustomerPlatform"
+                                  [readOnly]="false"
+                                  [editable]="!(allowedEdit)"
+                                  [disabled]="!(allowedEdit)"
+                                  (selectItem)="selectItemCompanyCustomerPlatformChanged($event)"
+                                  (focusout)="focusoutCompanyCustomerPlatform()"
+                                  [placeholder] = "'Customer platform'"
+                                  [class.is-invalid]="submitted && f.form.controls['companyCustomerPlatform']?.errors"/>
+                              @if(companyCustomerPlatform && companyCustomerPlatform.companyCustomerPlatformId && allowedEdit) {
+                                  <span role="button" class="close-icon-typeahead badge" (click)="resetCompanyCustomerPlatformSelection()">
+                                      <i class="bi bi-x-lg"></i>
+                                  </span>
+                              }
+                              <button type="button"
+                                  [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                  [disabled]="!(allowedEdit)"
+                                  (click)="buttonSelectCompanyCustomerPlatformClicked()"
+                                  [tabIndex]="'-1'">
+                                  <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                          </div>
+                      </div> -->
+                    </div>
+
+                    <hr>
+                    <div class="row">
+                      <label class="form-label text-primary h6 my-1">Sales Information</label>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Sales Reference
+                          <span *ngIf="salesman?.salesmanId" class="text-primary">
+                                                        ({{ salesman?.userAuth?.fullName | slice:0:20 }}{{ salesman?.userAuth?.fullName?.length > 20 ? '...' : '' }}
+                            )
+                                                    </span>
+                          <span *ngIf="!salesman?.salesmanId && salesman?.userAuth?.username" class="text-primary">
+                                                        ({{ salesman?.userAuth?.username | slice:0:20 }}{{ salesman?.userAuth?.username?.length > 20 ? '...' : '' }}
+                            )
+                                                    </span>
+                        </label>
+
+                        <div class="input-group">
+                          <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                            @if (salesmanTeamTypeaheadSearching) {
+                              <i class="bx bx-loader bx-spin font-size-12 align-middle"></i>
+                            } @else {
+                              <i class="bi bi-person-vcard"></i>
+                            }
+                          </button>
+                          <input type="text"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'salesmanTeam'"
+                                 [ngModel]="salesmanTeam && salesmanTeam.salesReferenceId ? salesmanTeam.salesReferenceId : null"
+                                 [ngbTypeahead]="typeaheadSetSalesmanTeam"
+                                 [resultTemplate]="rtSalesmanTeam"
+                                 [readOnly]="false"
+                                 [editable]="true"
+                                 [disabled]="!((allowedEdit && allowedAddSalesRef) || (allowedEdit && salesmanTeam?.salesmanTeamId))"
+                                 (selectItem)="selectItemSalesmanTeamChanged($event)"
+                                 (focusout)="focusoutSalesmanTeam()"
+                                 [placeholder]="'Sales Reference'"/>
+                          @if (salesmanTeam && salesmanTeam.salesReferenceId && allowedEdit) {
+                            <span role="button" class="close-icon-typeahead badge"
+                                  (click)="resetSalesmanTeamSelection()">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                  [disabled]="!((allowedEdit && allowedAddSalesRef) || (allowedEdit && salesmanTeam?.salesmanTeamId))"
+                                  (click)="buttonSelectSalesmanTeamClicked()"
+                                  [tabIndex]="'-1'">
+                            <i class="bi bi-three-dots-vertical"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <hr>
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Remark Description</label>
+
+                      <div class="col-sm-12 my-1">
+                        <div class="form-group">
+                          <label class="form-label" for="remarkDescription">Remark Description
+                            ({{ (maxDescriptionLength + 750) - (remarkDescription?.length ?? 0) }})</label>
+                          <textarea class="form-control form-control-sm textarea-resize-none"
+                                    [name]="'remarkDescription'"
+                                    [placeholder]="'Remark description'"
+                                    [rows]="5"
+                                    [(ngModel)]="remarkDescription"
+                                    [maxlength]="maxDescriptionLength + 750"
+                                    [disabled]="!(allowedEdit)"
+                                    [class.is-invalid]="submitted && f.form.controls['remarkDescription']?.errors">
+                                                    </textarea>
+                        </div>
+                      </div>
+                    </div>
+
+                    <hr>
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Status</label>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <div>
+                          <label for="activeAt" class="form-label">Active Date<span
+                            *ngIf="awardedRequiredStatus || customerStatus == 2" class="text-danger">*</span></label>
+                          <input type="datetime-local"
+                                 [name]="'activeAt'"
+                                 [class]="'form-control form-control-sm'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="activeAt"
+                                 [required]="awardedRequiredStatus || customerStatus == 2"
+                                 [class.is-invalid]="submitted && f.form.controls['activeAt']?.errors"/>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <div>
+                          <label class="form-label">Expire Date</label>
+                          <input type="datetime-local"
+                                 [name]="'expireAt'"
+                                 [class]="'form-control form-control-sm'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="expireAt">
+                        </div>
+                      </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Status</label>
+                        <div class="form-check">
+                          <input id="customerStatus" type="checkbox"
+                                 [name]="'enableStatus'"
+                                 [class]="'form-check-input'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="enableStatus">
+                          <label for="customerStatus"
+                                 class="form-label">{{ enableStatus ? 'Enabled' : 'Disabled' }}</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-template>
+              </li>
+              <li [ngbNavItem]="2">
+                <a ngbNavLink>
+                  <span class="d-block d-sm-none"><i class="bi bi-telephone-fill"></i></span>
+                  <span class="d-none d-sm-block">Contact</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead">
+                    <ng-template #rtCountry let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.countryShortCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.countryTitle ? ((r.countryShortCode ? ', ' : '') + r.countryTitle) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <ng-template #rtProvince let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.provinceShortCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.provinceTitle ? ((r.provinceShortCode ? ', ' : '') + r.provinceTitle) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <ng-template #rtDistrict let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.districtShortCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.districtTitle ? ((r.districtShortCode ? ', ' : '') + r.districtTitle) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <ng-template #rtCommune let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.communeShortCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.communeTitle ? ((r.communeShortCode ? ', ' : '') + r.communeTitle) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <ng-template #rtVillage let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.villageShortCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight
+                        [result]="r.villageTitle ? ((r.villageShortCode ? ', ' : '') + r.villageTitle) : null"
+                        [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <ng-template #rtOperationBranch let-r="result" let-t="term">
+                      <ngb-highlight [result]="r.branchCode" [term]="t"></ngb-highlight>
+                      <ngb-highlight [result]="r.branchTitle ? ((r.branchCode ? ', ' : '') + r.branchTitle) : null"
+                                     [term]="t"></ngb-highlight>
+                    </ng-template>
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Information</label>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">First Name<span *ngIf="awardedRequiredStatus || customerStatus == 2"
+                                                                  class="text-danger">*</span>
+                          ({{ maxTitleLength - (firstName?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'firstName'"
+                                 [placeholder]="'First name'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="firstName"
+                                 [maxlength]="maxTitleLength"
+                                 (ngModelChange)="onFullNameChanged()"
+                                 [required]="awardedRequiredStatus || customerStatus == 2"
+                                 [class.is-invalid]="submitted && f.form.controls['firstName']?.errors"/>
+                          @if (firstName && firstName.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="firstName=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Last Name<span *ngIf="awardedRequiredStatus || customerStatus == 2"
+                                                                 class="text-danger">*</span>
+                          ({{ maxTitleLength - (lastName?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'lastName'"
+                                 [placeholder]="'Last name'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="lastName"
+                                 [maxlength]="maxTitleLength"
+                                 (ngModelChange)="onFullNameChanged()"
+                                 [required]="awardedRequiredStatus || customerStatus == 2"
+                                 [class.is-invalid]="submitted && f.form.controls['lastName']?.errors"/>
+                          @if (lastName && lastName.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="lastName=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <div class="row">
+                          <div class="d-flex justify-content-between">
+                            <label class="form-label">Full Name<span
+                              *ngIf="awardedRequiredStatus || customerStatus == 2" class="text-danger">*</span>
+                              ({{ (maxTitleLength * 2) - (fullName?.length ?? 0) }})</label>
+                            <div class="form-check ms-2" *ngIf="!customerId && allowedEdit">
+                              <label class="form-label" for="lastNameFirst">Last Name First</label>
+                              <input type="checkbox"
+                                     [id]="'lastNameFirst'"
+                                     [name]="'lastNameFirst'"
+                                     [class]="'form-check-input'"
+                                     [disabled]="!(allowedEdit)"
+                                     [(ngModel)]="lastNameFirst"
+                                     (ngModelChange)="lastNameFirstChanged()">
+                            </div>
+                          </div>
+                        </div>
+                        <div class="position-relative">
+                          <input type="text"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'fullName'"
+                                 [placeholder]="'Full name'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="fullName"
+                                 [maxlength]="maxTitleLength * 2"
+                                 [required]="awardedRequiredStatus || customerStatus == 2"
+                                 [class.is-invalid]="submitted && f.form.controls['fullName']?.errors"/>
+                          @if (fullName && fullName.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="fullName=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Gender<span class="text-danger">*</span></label>
+                        <select class="form-select form-select-sm"
+                                [name]="'gender'"
+                                [disabled]="!(allowedEdit)"
+                                [(ngModel)]="gender"
+                                (ngModelChange)="genderStatusSelectChanged($event)"
+                                [class.is-invalid]="submitted && f.form.controls['gender']?.errors" required>
+
+                          <option *ngFor="let gender of genderStatusOption" [value]="gender.value">{{ gender.text }}
+                          </option>
+                        </select>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Phone Number<span class="text-danger">*</span>
+                          ({{ maxPhoneLength - (phoneNumber?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'phoneNumber'"
+                                 [placeholder]="'Phone number'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="phoneNumber"
+                                 [maxlength]="maxPhoneLength"
+                                 [class.is-invalid]="submitted && f.form.controls['phoneNumber']?.errors" required/>
+                          @if (phoneNumber && phoneNumber.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="phoneNumber=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Email ({{ maxTitleLength - (email?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="email"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'email'"
+                                 [placeholder]="'Email'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="email"
+                                 [maxlength]="maxTitleLength"
+                                 [class.is-invalid]="submitted && f.form.controls['email']?.errors"/>
+                          @if (email && email.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="email=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Fax Number ({{ maxTitleLength - (email?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="faxNumber"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'faxNumber'"
+                                 [placeholder]="'Fax Number'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="faxNumber"
+                                 [maxlength]="maxTitleLength"
+                                 [class.is-invalid]="submitted && f.form.controls['faxNumber']?.errors"/>
+                          @if (email && email.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="faxNumber=''">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                          }
+                        </div>
+                      </div>
+                    </div>
+
+                    <hr>
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Address & Location</label>
+                      <div class="col-sm-12 col-md-6">
+                        <div class="row">
+                          <div class="col-sm-6 my-1">
+                            <div class="d-flex justify-content-between">
+                              <label for="country" class="form-label">Country<span
+                                *ngIf="awardedRequiredStatus || customerStatus == 2"
+                                class="text-danger">*</span></label>
+                              <a href="javascript:void(0)"
+                                 class="text-primary"
+                                 (click)="allowedEdit ? buttonSelectLocationClicked() : null"
+                                 [ngClass]="{'disabled-link': !allowedEdit}"
+                                 [attr.aria-disabled]="!allowedEdit"
+                                 [ngStyle]="{'pointer-events': !allowedEdit ? 'none' : 'auto', 'opacity': !allowedEdit ? '0.5' : '1'}">
+                                Suggest Location
+                              </a>
+                            </div>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2"
+                                      [tabIndex]="'-1'">
+                                @if (countryTypeaheadSearching) {
+                                  <i class="bx bx-loader bx-spin font-size-12 align-middle"></i>
+                                } @else {
+                                  <i class="bi bi-geo-alt"></i>
+                                }
+                              </button>
+                              <input type="text"
+                                     [class]="'form-control form-control-sm pe-4'"
+                                     [name]="'country'"
+                                     [ngModel]="country && country.countryTitle ? country.countryTitle : null"
+                                     [ngbTypeahead]="typeaheadSetCountry"
+                                     [resultTemplate]="rtCountry"
+                                     [readOnly]="false"
+                                     [editable]="!(allowedEdit)"
+                                     [disabled]="!(allowedEdit)"
+                                     (selectItem)="selectItemCountryChanged($event)"
+                                     (focusout)="focusoutCountry()"
+                                     [placeholder]="'Country'"
+                                     [required]="awardedRequiredStatus || customerStatus == 2"
+                                     [class.is-invalid]="submitted && f.form.controls['country']?.errors"/>
+                              @if (country && country.countryId && allowedEdit) {
+                                <span role="button" class="close-icon-typeahead badge"
+                                      (click)="resetCountrySelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                              }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      [disabled]="!(allowedEdit)"
+                                      (click)="buttonSelectCountryClicked()"
+                                      [tabIndex]="'-1'">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="col-sm-6 my-1">
+                            <label class="form-label">Province<span *ngIf="awardedRequiredStatus || customerStatus == 2"
+                                                                    class="text-danger">*</span></label>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2"
+                                      [tabIndex]="'-1'">
+                                @if (provinceTypeaheadSearching) {
+                                  <i class="bx bx-loader bx-spin font-size-12 align-middle"></i>
+                                } @else {
+                                  <i class="bi bi-geo-alt"></i>
+                                }
+                              </button>
+                              <input type="text"
+                                     [class]="'form-control form-control-sm pe-4'"
+                                     [name]="'province'"
+                                     [ngModel]="province && province.provinceTitle ? province.provinceTitle : null"
+                                     [ngbTypeahead]="typeaheadSetProvince"
+                                     [resultTemplate]="rtProvince"
+                                     [readOnly]="false"
+                                     [editable]="!(allowedEdit)"
+                                     [disabled]="!((allowedEdit) && (country.countryId))"
+                                     (selectItem)="selectItemProvinceChanged($event)"
+                                     (focusout)="focusoutProvince()"
+                                     [placeholder]="'Province'"
+                                     [required]="awardedRequiredStatus || customerStatus == 2"
+                                     [class.is-invalid]="submitted && f.form.controls['province']?.errors"/>
+                              @if (province && province.provinceId && allowedEdit) {
+                                <span role="button" class="close-icon-typeahead badge"
+                                      (click)="resetProvinceSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                              }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      [disabled]="!((allowedEdit) && (country.countryId))"
+                                      (click)="buttonSelectProvinceClicked()"
+                                      [tabIndex]="'-1'">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="col-sm-6 my-1">
+                            <label class="form-label">District<span *ngIf="awardedRequiredStatus || customerStatus == 2"
+                                                                    class="text-danger">*</span></label>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2"
+                                      [tabIndex]="'-1'">
+                                @if (districtTypeaheadSearching) {
+                                  <i class="bx bx-loader bx-spin font-size-12 align-middle"></i>
+                                } @else {
+                                  <i class="bi bi-geo-alt"></i>
+                                }
+                              </button>
+                              <input type="text"
+                                     class="form-control form-control-sm"
+                                     [name]="'district'"
+                                     [ngModel]="district && district.districtTitle ? district.districtTitle : null"
+                                     [ngbTypeahead]="typeaheadSetDistrict"
+                                     [resultTemplate]="rtDistrict"
+                                     [readOnly]="false"
+                                     [editable]="!(allowedEdit)"
+                                     [disabled]="!((allowedEdit) && (province.provinceId))"
+                                     (selectItem)="selectItemDistrictChanged($event)"
+                                     (focusout)="focusoutDistrict()"
+                                     [placeholder]="'District'"
+                                     [required]="awardedRequiredStatus || customerStatus == 2"
+                                     [class.is-invalid]="submitted && f.form.controls['district']?.errors"/>
+                              @if (district && district.districtId && allowedEdit) {
+                                <span role="button" class="close-icon-typeahead badge"
+                                      (click)="resetDistrictSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                              }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      [disabled]="!((allowedEdit) && (province.provinceId))"
+                                      (click)="buttonSelectDistrictClicked()"
+                                      [tabIndex]="'-1'">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="col-sm-6 my-1">
+                            <label class="form-label">Commune</label>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2"
+                                      [tabIndex]="'-1'">
+                                @if (communeTypeaheadSearching) {
+                                  <i class="bx bx-loader bx-spin font-size-12 align-middle"></i>
+                                } @else {
+                                  <i class="bi bi-geo-alt"></i>
+                                }
+                              </button>
+                              <input type="text"
+                                     [class]="'form-control form-control-sm pe-4'"
+                                     [name]="'commune'"
+                                     [ngModel]="commune && commune.communeTitle ? commune.communeTitle : null"
+                                     [ngbTypeahead]="typeaheadSetCommune"
+                                     [resultTemplate]="rtCommune"
+                                     [readOnly]="false"
+                                     [editable]="!(allowedEdit)"
+                                     [disabled]="!((allowedEdit) && (district.districtId))"
+                                     (selectItem)="selectItemCommuneChanged($event)"
+                                     (focusout)="focusoutCommune()"
+                                     [placeholder]="'Commune'"
+                                     [class.is-invalid]="submitted && f.form.controls['commune']?.errors"/>
+                              @if (commune && commune.communeId && allowedEdit) {
+                                <span role="button" class="close-icon-typeahead badge"
+                                      (click)="resetCommuneSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                              }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      [disabled]="!((allowedEdit) && (district.districtId))"
+                                      (click)="buttonSelectCommuneClicked()"
+                                      [tabIndex]="'-1'">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="col-sm-6 my-1">
+                            <label class="form-label">Village</label>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2"
+                                      [tabIndex]="'-1'">
+                                @if (villageTypeaheadSearching) {
+                                  <i class="bx bx-loader bx-spin font-size-12 align-middle"></i>
+                                } @else {
+                                  <i class="bi bi-geo-alt"></i>
+                                }
+                              </button>
+                              <input type="text"
+                                     [class]="'form-control form-control-sm pe-4'"
+                                     [name]="'village'"
+                                     [ngModel]="village && village.villageTitle ? village.villageTitle : null"
+                                     [ngbTypeahead]="typeaheadSetVillage"
+                                     [resultTemplate]="rtVillage"
+                                     [readOnly]="false"
+                                     [editable]="!(allowedEdit)"
+                                     [disabled]="!((allowedEdit) && (commune.communeId))"
+                                     (selectItem)="selectItemVillageChanged($event)"
+                                     (focusout)="focusoutVillage()"
+                                     [placeholder]="'Village'"
+                                     [class.is-invalid]="submitted && f.form.controls['village']?.errors"/>
+                              @if (village && village.villageId && allowedEdit) {
+                                <span role="button" class="close-icon-typeahead badge"
+                                      (click)="resetVillageSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                              }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      [disabled]="!((allowedEdit) && (commune.communeId))"
+                                      (click)="buttonSelectVillageClicked()"
+                                      [tabIndex]="'-1'">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="col-sm-6 my-1">
+                            <label class="form-label">Operation Branch<span
+                              *ngIf="awardedRequiredStatus || customerStatus == 2" class="text-danger">*</span></label>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2"
+                                      [tabIndex]="'-1'">
+                                @if (operationBranchTypeaheadSearching) {
+                                  <i class="bx bx-loader bx-spin font-size-12 align-middle"></i>
+                                } @else {
+                                  <i class="bi bi-diagram-2"></i>
+                                }
+                              </button>
+                              <input type="text"
+                                     [class]="'form-control form-control-sm pe-4'"
+                                     [name]="'operationBranch'"
+                                     [ngModel]="operationBranch && operationBranch.branchTitle ? operationBranch.branchTitle : null"
+                                     [ngbTypeahead]="typeAheadSetOperationBranch"
+                                     [resultTemplate]="rtOperationBranch"
+                                     [readOnly]="false"
+                                     [editable]="!(allowedEdit)"
+                                     [disabled]="!((allowedEdit) && (district.districtId))"
+                                     (selectItem)="selectItemOperationBranchChanged($event)"
+                                     (focusout)="focusoutOperationBranch()"
+                                     [placeholder]="'Operation branch'"
+                                     [required]="awardedRequiredStatus || customerStatus == 2"
+                                     [class.is-invalid]="submitted && f.form.controls['operationBranch']?.errors"/>
+                              @if (district && district.districtId && operationBranch && operationBranch.branchId && allowedEdit) {
+                                <span role="button" class="close-icon-typeahead badge"
+                                      (click)="resetOperationBranchSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                              }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      [disabled]="!((allowedEdit) && (district.districtId))"
+                                      (click)="buttonSelectOperationBranchClicked()"
+                                      [tabIndex]="'-1'">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-12 col-md-6">
+                        <div class="row">
+                          <div class="col-sm-12 my-1">
+                            <div class="form-group">
+                              <label class="form-label" for="address">Address<span
+                                *ngIf="awardedRequiredStatus || customerStatus == 2" class="text-danger">*</span>
+                                ({{ maxDescriptionLength - (address?.length ?? 0) }})</label>
+                              <textarea class="form-control form-control-sm textarea-resize-none h-100 p-1"
+                                        [name]="'address'"
+                                        [placeholder]="'Address'"
+                                        [rows]="4"
+                                        [(ngModel)]="address"
+                                        [maxlength]="maxDescriptionLength"
+                                        [disabled]="!(allowedEdit)"
+                                        [required]="awardedRequiredStatus || customerStatus == 2"
+                                        [class.is-invalid]="submitted && f.form.controls['address']?.errors">
+                                                            </textarea>
+                            </div>
+                          </div>
+                          <div class="col-sm-6 mt-2 mb-1">
+                            <label class="form-label">Postal Code ({{ maxCodeLength - (postalCode?.length ?? 0) }}
+                              )</label>
+                            <div class="position-relative">
+                              <input type="text"
+                                     [class]="'form-control form-control-sm pe-4'"
+                                     [name]="'postalCode'"
+                                     [placeholder]="'Postal code'"
+                                     [maxlength]="maxCodeLength"
+                                     [disabled]="!(allowedEdit)"
+                                     [(ngModel)]="postalCode"
+                                     [class.is-invalid]="submitted && f.form.controls['postalCode']?.errors"/>
+                              @if (postalCode && postalCode.length > 0 && allowedEdit) {
+                                <span role="button" class="close-icon-input-text badge" (click)="postalCode=''">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                              }
+                            </div>
+                          </div>
+                          <div class="col-sm-6 mt-2 mb-1">
+                            <label class="form-label">Map Location
+                              ({{ maxDescriptionLength - (mapLocation?.length ?? 0) }})</label>
+                            <div class="position-relative">
+                              <input type="text"
+                                     [class]="'form-control form-control-sm pe-4'"
+                                     [name]="'mapLocation'"
+                                     [placeholder]="'Latitude, longitude'"
+                                     [maxLength]="maxDescriptionLength"
+                                     [disabled]="!(allowedEdit)"
+                                     [(ngModel)]="mapLocation"
+                                     pattern="^([-+]?\d{1,2}[.]\d+),\s*([-+]?\d{1,3}[.]\d+)$"
+                                     [class.is-invalid]="submitted && f.form.controls['mapLocation']?.errors?.['pattern']"/>
+                              <p *ngIf="submitted && f.form.controls['mapLocation']?.errors?.['pattern']"
+                                 class="text-danger mb-0">Invalid format.</p>
+                              @if (mapLocation && mapLocation.length > 0 && allowedEdit) {
+                                <span role="button" class="close-icon-input-text badge" (click)="mapLocation=''">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                              }
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-template>
+              </li>
+              <li [ngbNavItem]="3">
+                <a ngbNavLink>
+                  <span class="d-block d-sm-none"><i class="bi bi-telephone-fill"></i></span>
+                  <span class="d-none d-sm-block">Invoicing Info</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead">
+
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Information</label>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label" for="invoicingVatTin">VAT TIN
+                          ({{ maxBillNumberLength - (invoicingVatTin?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 id="invoicingVatTin"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'invoicingVatTin'"
+                                 [placeholder]="'VAT IN'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="invoicingVatTin"
+                                 [maxlength]="maxBillNumberLength"
+                                 [class.is-invalid]="submitted && f.form.controls['invoicingVatTin']?.errors"/>
+                          @if (invoicingVatTin && invoicingVatTin.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="invoicingVatTin=''">
+                              <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label" for="invoicingCustomerNameNative">Customer Name Native
+                          ({{ maxBillNumberLength + 80 - (invoicingCustomerNameNative?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 id="invoicingCustomerNameNative"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'invoicingCustomerNameNative'"
+                                 [placeholder]="'Customer Name Native'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="invoicingCustomerNameNative"
+                                 [maxlength]="maxBillNumberLength + 80"
+                                 [class.is-invalid]="submitted && f.form.controls['invoicingCustomerNameNative']?.errors"/>
+                          @if (invoicingCustomerNameNative && invoicingCustomerNameNative.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="invoicingCustomerNameNative=''">
+                              <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label" for="invoicingCustomerNameEn">Customer Name EN
+                          ({{ maxBillNumberLength + 80 - (invoicingCustomerNameEn?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 id="invoicingCustomerNameEn"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'invoicingCustomerNameEn'"
+                                 [placeholder]="'Customer Name En'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="invoicingCustomerNameEn"
+                                 [maxlength]="maxBillNumberLength + 80"
+                                 [class.is-invalid]="submitted && f.form.controls['invoicingCustomerNameEn']?.errors"/>
+                          @if (invoicingCustomerNameEn && invoicingCustomerNameEn.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="invoicingCustomerNameEn=''">
+                              <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label" for="invoicingTelephone">Telephone
+                          ({{ maxBillNumberLength + 80 - (invoicingTelephone?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 id="invoicingTelephone"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'invoicingTelephone'"
+                                 [placeholder]="'Telephone'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="invoicingTelephone"
+                                 [maxlength]="maxBillNumberLength + 80"
+                                 [class.is-invalid]="submitted && f.form.controls['invoicingTelephone']?.errors"/>
+                          @if (invoicingTelephone && invoicingTelephone.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="invoicingTelephone=''">
+                              <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label" for="invoicingPhoneNumber">Phone Number
+                          ({{ maxBillNumberLength + 80 - (invoicingPhoneNumber?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 id="invoicingPhoneNumber"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'invoicingVatTin'"
+                                 [placeholder]="'Phone Number'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="invoicingPhoneNumber"
+                                 [maxlength]="maxBillNumberLength + 80"
+                                 [class.is-invalid]="submitted && f.form.controls['invoicingPhoneNumber']?.errors"/>
+                          @if (invoicingPhoneNumber && invoicingPhoneNumber.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="invoicingPhoneNumber=''">
+                              <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label" for="invoicingEmail">Email
+                          ({{ maxBillNumberLength + 80 - (invoicingEmail?.length ?? 0) }})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                                 id="invoicingEmail"
+                                 [class]="'form-control form-control-sm pe-4'"
+                                 [name]="'invoicingEmail'"
+                                 [placeholder]="'Email'"
+                                 [disabled]="!(allowedEdit)"
+                                 [(ngModel)]="invoicingEmail"
+                                 [maxlength]="maxBillNumberLength + 80"
+                                 [class.is-invalid]="submitted && f.form.controls['invoicingEmail']?.errors"/>
+                          @if (invoicingEmail && invoicingEmail.length > 0 && allowedEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="invoicingEmail=''">
+                              <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+
+                      <!--                      Invoicing Address Native Input Section-->
+                      <div class="col-sm-12 col-md-6 my-1">
+                        <div class="form-group">
+                          <label class="form-label" for="invoicingAddressNative">Address Native
+                            ({{ (maxDescriptionLength) - (invoicingAddressNative?.length ?? 0) }})</label>
+                          <textarea id="invoicingAddressNative" class="form-control form-control-sm textarea-resize-none"
+                                    [name]="'invoicingAddressNative'"
+                                    [placeholder]="'Invoicing Address Native'"
+                                    [rows]="6"
+                                    [(ngModel)]="invoicingAddressNative"
+                                    [maxlength]="maxDescriptionLength"
+                                    [disabled]="!(allowedEdit)"
+                                    [class.is-invalid]="submitted && f.form.controls['invoicingAddressNative']?.errors">
+                          </textarea>
+                        </div>
+                      </div>
+                      <!--                      Invoice Address En Input Section-->
+                      <div class="col-sm-12 col-md-6 my-1">
+                        <div class="form-group">
+                          <label class="form-label" for="invoicingAddressEn">Address EN
+                            ({{ (maxDescriptionLength) - (invoicingAddressEn?.length ?? 0) }})</label>
+                          <textarea id="invoicingAddressEn" class="form-control form-control-sm textarea-resize-none"
+                                    [name]="'invoicingAddressEn'"
+                                    [placeholder]="'Invoicing Address En'"
+                                    [rows]="6"
+                                    [(ngModel)]="invoicingAddressEn"
+                                    [maxlength]="maxDescriptionLength"
+                                    [disabled]="!(allowedEdit)"
+                                    [class.is-invalid]="submitted && f.form.controls['invoicingAddressEn']?.errors">
+                          </textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-template>
+              </li>
+              @if (customerId && allowedListingAddress) {
+                <li [ngbNavItem]="4">
+                  <a ngbNavLink>
+                    <span class="d-block d-sm-none"><i class="bi bi-geo-alt-fill"></i></span>
+                    <span class="d-none d-sm-block">Addresses</span>
+                  </a>
+                  <ng-template ngbNavContent>
+                    <div class="d-flex justify-content-end mb-2">
+
+                      <div class=" app-search py-0">
+                        <div class="position-relative">
+                          <input type="text" name="searchCustomerAddress" class="form-control"
+                                 [(ngModel)]="searchCustomerDocument" placeholder="{{ '_search' | translate }}...">
+                          <button type="button" class="btn btn-soft-link waves-effect"
+                                  (click)="searchCustomerAddressAction()">
+                            <i class="fas fa-search" style="color: #949494;"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center ps-1">
+                        <button type="button"
+                                [class]="'btn btn-primary btn-sm px-2 me-1'"
+                                [disabled]="false"
+                                (click)="newCustomerAddressAction()">
+                          <i class="bi bi-plus"></i>
+                        </button>
+                        <button type="button"
+                                [class]="'btn btn-primary btn-sm px-2'"
+                                [disabled]="false"
+                                (click)="searchCustomerAddressAction()">
+                          <i class="bi bi-arrow-clockwise"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="row">
+
+                      <one-grid
+                        [ngStyle]="{ height }"
+                        [defaultColumnDef]="defaultColumnDef"
+                        [columnDefs]="columnCustomerAddressesDefs"
+                        [rowSelection]="'multiple'"
+                        [context]="context"
+                        [rowData]="rowCustomerAddressData"
+                        (onRowGotoDetail)="rowActionGotoDetail($event)"
+                        (onRowDelete)="rowActionDeleted($event)"
+                        (onGridReady)="onGridCustomerAddressReady($event)">
+                      </one-grid>
+                    </div>
+                  </ng-template>
+                </li>
+              }
+              @if (customerId && allowedListingDocument) {
+
+                <li [ngbNavItem]="5">
+                  <a ngbNavLink>
+                    <span class="d-block d-sm-none"><i class="bi bi-file-earmark-medical-fill"></i></span>
+                    <span class="d-none d-sm-block">Documents</span>
+                  </a>
+                  <ng-template ngbNavContent>
+                    <div class="d-flex justify-content-end mb-2">
+                      <div class="  app-search py-0">
+                        <div class="position-relative">
+                          <input type="text" name="searchCustomerDocument" class="form-control"
+                                 [(ngModel)]="searchCustomerDocument" placeholder="{{ '_search' | translate }}...">
+                          <button type="button" class="btn btn-soft-link waves-effect"
+                                  (click)="searchCustomerDocumentAction()">
+                            <i class="fas fa-search" style="color: #949494;"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center ps-1">
+                        <button type="button"
+                                [class]="'btn btn-primary btn-sm px-2 me-1'"
+                                [disabled]="false"
+                                (click)="newCustomerDocumentAction()">
+                          <i class="bi bi-plus"></i>
+                        </button>
+                        <button type="button"
+                                [class]="'btn btn-primary btn-sm px-2'"
+                                [disabled]="false"
+                                (click)="searchCustomerDocumentAction()">
+                          <i class="bi bi-arrow-clockwise"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <one-grid
+                        [ngStyle]="{ height }"
+                        [defaultColumnDef]="defaultColumnDef"
+                        [columnDefs]="columnCustomerDocumentDefs"
+                        [rowSelection]="'multiple'"
+                        [context]="context"
+                        [rowData]="rowCustomerDocumentData"
+                        (onRowGotoDetail)="rowActionGotoDetail($event)"
+                        (onRowDelete)="rowActionDeleted($event)"
+                        (onRowView)="rowActionView($event)"
+                        (onGridReady)="onGridCustomerDocumentReady($event)">
+                      </one-grid>
+
+                    </div>
+                  </ng-template>
+                </li>
+              }
+              @if (customerStatus != 2 && (operationStatus == 1 || (operationStatus == 2 && rowCustomerApproachStatusData && rowCustomerApproachStatusData.length > 0)) && customerId) {
+                <li [ngbNavItem]="6">
+                  <a ngbNavLink>
+                    <span class="d-block d-sm-none"><i class="bi bi-chat-right-quote-fill"></i></span>
+                    <span class="d-none d-sm-block">Approach Status</span>
+                  </a>
+                  <ng-template ngbNavContent>
+                    <div class="custom-dropdown-typeahead">
+                      <div class="d-flex justify-content-between mb-2">
+                        <div class="col-6 col-md-9 d-flex align-items-center">
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm px-2 me-1'"
+                                  [disabled]="!(customerId)"
+                                  (click)="updateCustomerApproachStatusAction()">
+                            Update Status
+                            <!-- <i class="bi bi-pencil-square"></i> -->
+                          </button>
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm px-2'"
+                                  [disabled]="!(customerId)"
+                                  (click)="refreshCustomerApproachStatusAction()">
+                            <i class="bi bi-arrow-clockwise"></i>
+                          </button>
+                        </div>
+                        <div class="col-6 col-md-3 text-end">
+                          <!-- <label class="form-label h6 text-primary my-2">Approach Status</label> -->
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <one-grid
+                          [ngStyle]="{ height }"
+                          [defaultColumnDef]="defaultColumnDef"
+                          [columnDefs]="columnCustomerApproachStatusDefs"
+                          [rowSelection]="'multiple'"
+                          [context]="context"
+                          [rowData]="rowCustomerApproachStatusData"
+                          (onRowDocument)="rowActionDocument($event)"
+                          (onGridReady)="onGridCustomerApproachStatusReady($event)">
+                      </one-grid>
+
+                      </div>
+                    </div>
+                  </ng-template>
+                </li>
+              }
+              <li [ngbNavItem]="7">
+                <a ngbNavLink>
+                  <span class="d-block d-sm-none"><i class="bi bi-telephone-fill"></i></span>
+                  <span class="d-none d-sm-block">Quotation</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead">
+                    <div class="d-flex justify-content-end mb-2">
+                      <div class="col-6 col-md-3 text-end">
+                        <!-- <label class="form-label h6 text-primary my-2">Approach Status</label> -->
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <button type="button"
+                                [class]="'btn btn-primary btn-sm px-2 me-1'"
+                                (click)="newQuotationAction()">
+                          <i class="bi bi-plus"></i>
+                          <!-- <i class="bi bi-pencil-square"></i> -->
+                        </button>
+                        <button type="button"
+                                [class]="'btn btn-primary btn-sm px-2'"
+                        (click)="refreshQuotationAction()">
+                          <i class="bi bi-arrow-clockwise"></i>
+                        </button>
+                      </div>
+
+                    </div>
+
+                    <div class="row">
+                      <one-grid
+                        [ngStyle]="{ height }"
+                        [defaultColumnDef]="defaultColumnDef"
+                        [columnDefs]="columnQuotationDefs"
+                        [rowSelection]="'multiple'"
+                        [context]="context"
+                        [rowData]="rowQuotationData"
+                        (onRowGotoDetail)="rowActionSelected($event)"
+                        (onRowDelete)="rowActionDeleted($event)"
+                        (onGridReady)="onGridQuotationReady($event)">
+                      </one-grid>
+
+                    </div>
+                  </div>
+                </ng-template>
+              </li>
+
+              <!-- <li [ngbNavItem]="6">
+                  <a ngbNavLink>
+                      <span class="d-block d-sm-none"><i class="bi bi-shield-fill-check"></i></span>
+                      <span class="d-none d-sm-block">Security</span>
+                  </a>
+                  <ng-template ngbNavContent>
+                      <div class="custom-dropdown-typeahead">
+                          <div class="row">
+                              <label class="form-label text-primary h6 my-1">Security</label>
+
+                              <div class="col-sm-3 my-1">
+                                  <label class="form-label">Username ({{ maxTitleLength - (username?.length ?? 0)}})</label>
+                                  <div class="position-relative">
+                                      <input type="text" class="form-control form-control-sm pe-4"
+                                          name="{{ 'username' }}"
+                                          [readOnly]="!(allowedEditUsername) || !(allowedEdit)"
+                                          [disabled]="!(allowedEditUsername) || !(allowedEdit)"
+                                          [(ngModel)]="username"
+                                          [placeholder]="'Username'"
+                                          pattern="^\S+$"
+                                          [maxlength]="maxTitleLength"
+                                          [class.is-invalid]="submitted && f.form.controls['username']?.errors"/>
+                                      @if(username && username?.length > 0 && allowedEditUsername && allowedEdit) {
+                                          <span role="button" class="close-icon-input-text badge" (click)="username=''">
+                                              <i class="bi bi-x-lg"></i>
+                                          </span>
+                                      }
+                                  </div>
+                              </div>
+
+                              <div class="col-sm-3 my-1">
+                                  <label class="form-label">Password ({{ maxTitleLength - (password?.length ?? 0)}})</label>
+                                  <div class="position-relative">
+                                      <input type="password"
+                                          [name]="'password'"
+                                          [class]="'form-control form-control-sm pe-4'"
+                                          [disabled]="!(allowedEdit)"
+                                          [(ngModel)]="password"
+                                          [placeholder]="'Password'"
+                                          [minlength]="6"
+                                          [maxlength]="maxTitleLength"
+                                          [class.is-invalid]="submitted && f.form.controls['password']?.errors"/>
+                                      @if(password && password?.length > 0 && allowedEdit) {
+                                          <span role="button" class="close-icon-input-text badge" (click)="password=''">
+                                              <i class="bi bi-x-lg"></i>
+                                          </span>
+                                      }
+                                  </div>
+                              </div>
+
+                              <div class="row">
+                                  <label class="form-label text-primary my-1">Password Policy</label>
+
+                                  <div class="col-sm-6 col-md-3 my-1">
+                                      <div class="form-check mb-1">
+                                          <input type="checkbox"
+                                              id="forceChangePassword"
+                                              name="forceChangePassword"
+                                              class="form-check-input"
+                                              [disabled]="!(allowedEdit)"
+                                              [(ngModel)]="forceChangePassword">
+                                          <label class="form-label" for="forceChangePassword">Force Change Password</label>
+                                      </div>
+
+                                      <div class="form-check mb-1">
+                                          <input type="checkbox"
+                                              id="allowChangePassword"
+                                              name="allowChangePassword"
+                                              class="form-check-input"
+                                              [disabled]="!(allowedEdit)"
+                                              [(ngModel)]="allowChangePassword">
+                                          <label class="form-label" for="allowChangePassword">Allow Change Password</label>
+                                      </div>
+
+                                      <div class="form-check mb-1">
+                                          <input type="checkbox"
+                                              id="passwordNeverExpire"
+                                              name="passwordNeverExpire"
+                                              class="form-check-input"
+                                              [disabled]="!(allowedEdit)"
+                                              [(ngModel)]="passwordNeverExpire">
+                                          <label class="form-label" for="passwordNeverExpire">Password Never Expire</label>
+                                      </div>
+                                  </div>
+                              </div>
+
+                              <div class="row" *ngIf="!passwordNeverExpire">
+                                  <div class="col-sm-6 col-md-3">
+                                      <input type="number"
+                                          class="form-control form-control-sm"
+                                          name="passwordExpireInSecond"
+                                          [disabled]="!(allowedEdit && !passwordNeverExpire)"
+                                          [(ngModel)]="passwordExpireInSecond"
+                                          [placeholder]="'Number of days'"
+                                          [class.is-invalid]="!passwordNeverExpire && submitted && f.form.controls['passwordExpireInSecond']?.errors"/>
+                                  </div>
+                              </div>
+                          </div>
+
+                          <hr>
+                          <div class="row">
+                              <label class="form-label h6 text-primary my-2">Verification</label>
+                              <div class="col-sm-6 col-md-3 my-1">
+                                  <label class="form-label">Verify Phone Number ({{ maxPhoneLength - (verifyPhoneNumber?.length ?? 0) }})</label>
+                                  <div class="position-relative">
+                                      <input type="text"
+                                          [class]="'form-control form-control-sm pe-4'"
+                                          [name]="'verifyPhoneNumber'"
+                                          [placeholder]="'Verify phone number'"
+                                          [maxlength]="maxPhoneLength"
+                                          [disabled]="!(allowedEdit)"
+                                          [(ngModel)]="verifyPhoneNumber"/>
+                                          @if(verifyPhoneNumber && verifyPhoneNumber.length > 0 && allowedEdit) {
+                                              <span role="button" class="close-icon-input-text badge" (click)="verifyPhoneNumber=''">
+                                                  <i class="bi bi-x-lg"></i>
+                                              </span>
+                                          }
+                                  </div>
+                              </div>
+                              <div class="col-sm-6 col-md-3 my-1">
+                                  <label class="form-label">Verify Date</label>
+                                  <input type="datetime-local"
+                                      [name]="'verifyPhoneNumberAt'"
+                                      [class]="'form-control form-control-sm pe-4'"
+                                      [disabled]="true"
+                                      [readonly]="true"
+                                      [(ngModel)]="verifyPhoneNumberAt"/>
+                              </div>
+                          </div>
+                          <div class="row">
+                              <div class="col-sm-6 col-md-3 my-1">
+                                  <label class="form-label">Verify Email ({{ maxTitleLength - (verifyEmail?.length ?? 0) }})</label>
+                                  <div class="position-relative">
+                                      <input type="text"
+                                      [class]="'form-control form-control-sm pe-4'"
+                                      [name]="'verifyEmail'"
+                                      [placeholder]="'Verify email'"
+                                      [maxlength]="maxTitleLength"
+                                      [disabled]="!(allowedEdit)"
+                                      [(ngModel)]="verifyEmail"/>
+                                      @if(verifyEmail && verifyEmail.length > 0 && allowedEdit) {
+                                          <span role="button" class="close-icon-input-text badge" (click)="verifyEmail=''">
+                                              <i class="bi bi-x-lg"></i>
+                                          </span>
+                                      }
+                                  </div>
+                              </div>
+                              <div class="col-sm-6 col-md-3 my-1">
+                                  <label class="form-label">Verify Date</label>
+                                  <input type="datetime-local"
+                                      [name]="'verifyEmailAt'"
+                                      [class]="'form-control form-control-sm pe-4'"
+                                      [disabled]="true"
+                                      [readonly]="true"
+                                      [(ngModel)]="verifyEmailAt"/>
+                              </div>
+                          </div>
+                      </div>
+                  </ng-template>
+              </li> -->
+            </ul>
+          </div>
+        </div>
+        <div class="card-body">
+          <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+        </div>
+      </form>
+    </div>
+    <div class="card m-3" *ngIf="customerId">
+      <div class="card-header">
+        <div class="row">
+          <div class="col-6 col-md-9 d-flex align-items-center">
+            <h5 class="my-0">Operation</h5>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-sm-6 my-1">
+            <div class="col-sm-12 mb-3">
+              <table>
+                <tbody>
+                <tr>
+                  <td class="pr-3">Created By</td>
+                  <td class="pr-3">:&nbsp;{{ (customerData?.createdBy) ? customerData?.createdBy?.username : 'N/A' }}
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pr-3">Created Date</td>
+                  <td class="pr-3">
+                    :&nbsp;{{ (customerData?.createdAt) ? (customerData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pr-3">Updated By</td>
+                  <td class="pr-3">:&nbsp;{{ (customerData?.updatedBy) ? customerData?.updatedBy?.username : 'N/A' }}
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pr-3">Updated Date</td>
+                  <td class="pr-3">
+                    :&nbsp;{{ (customerData?.updatedAt) ? (customerData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

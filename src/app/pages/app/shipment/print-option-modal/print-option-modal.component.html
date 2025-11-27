@@ -1,0 +1,42 @@
+<div class="modal-body">
+  <div class="d-flex justify-content-end">
+    <button type="button" class="btn btn-lg p-0 opacity-75 border-0" (click)="close(0)">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+  <form #f="ngForm" class="pb-2">
+    <div class="row text-center px-2">
+      <div class="mb-3">
+        <img width="50" height="50" src="assets\icons\app\icons8-question-94.png" alt="ask-question"/>
+      </div>
+      <h5 class="my-2">Click an option to print</h5>
+    </div>
+    <div class="row g-2 mt-2">
+      <div class="col-sm-12">
+        <button type="submit" class="btn btn-primary btn-sm w-100" (click)="clickOption(1)">
+          {{ 'FWF Air Waybill' }}
+        </button>
+      </div>
+      <div class="col-sm-12">
+        <button type="button" class="btn btn-primary btn-sm w-100" (click)="clickOption(2)">
+          {{ 'FWF Bill of Lading' }}
+        </button>
+      </div>
+      <div class="col-sm-12">
+        <button type="submit" class="btn btn-primary btn-sm w-100" (click)="clickOption(3)">
+          {{ 'Nissin Bill of Lading' }}
+        </button>
+      </div>
+      <div class="col-sm-12">
+        <button type="submit" class="btn btn-primary btn-sm w-100" (click)="clickOption(4)">
+          {{ 'American Cargocare Bill of Lading' }}
+        </button>
+      </div>
+      <div class="col-sm-12">
+        <button type="submit" class="btn btn-primary btn-sm w-100" (click)="clickOption(5)">
+          {{ 'Authorize Letter' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

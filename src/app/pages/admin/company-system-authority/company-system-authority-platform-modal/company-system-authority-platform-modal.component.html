@@ -1,0 +1,260 @@
+<div class="p-3">
+    <div class="modal-header justify-content-center">
+        <h5 class="modal-title mt-0">System Authority Platform</h5>
+        <button type="button" 
+            class="btn btn-close btn-outline-secondary"
+            (click)="modal.close('close from x button')">
+        </button>
+    </div>
+
+    <div class="card my-3">
+        <form #f="ngForm">
+            <!-- card body -->
+            <div class="card-body">
+                <div class="row">
+                    <label class="form-label h6 text-primary my-1">General Information</label>
+
+                    <div class="col-sm-12 col-md-6">
+                        <div class="row">
+                            <div class="col-sm-12 my-1">
+                                <label class="form-label">Platform Code <span class="text-danger">*</span></label>
+                                <div class="position-relative">
+                                    <input type="text" 
+                                        class="form-control form-control-sm pe-4"
+                                        name="{{ 'platform code' }}"
+                                        [disabled]="!(notAllowEdit)"
+                                        [(ngModel)]="authorityPlatformCode" 
+                                        placeholder="Platform code"
+                                        [maxlength]="maxCodeLength"
+                                        [class.is-invalid]="submitted && f.form.controls['platform code']?.errors" required/>
+                                    @if(authorityPlatformCode && authorityPlatformCode.length > 0 && notAllowEdit) {
+                                        <span role="button" class="close-icon-input-text badge" (click)="authorityPlatformCode=''">
+                                            <i class="bi bi-x-lg"></i>
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 my-1">
+                                <label class="form-label">Title <span class="text-danger">*</span> ({{ maxTitleLength - (title?.length ?? 0)}})</label>
+                                <div class="input-group">
+                                    <input type="text" 
+                                        class="form-control form-control-sm pe-4"
+                                        name="{{ 'title default' }}"
+                                        [disabled]="!(allowedEdit)" 
+                                        [(ngModel)]="title"
+                                        [placeholder]="'Enter title'"
+                                        [maxlength]="maxTitleLength"
+                                        [class.is-invalid]="submitted && f.form.controls['title default']?.errors" required/>
+                                    @if(title && title.length > 0 && allowedEdit) {
+                                        <span role="button" class="close-icon-typeahead badge" (click)="title=''">
+                                            <i class="bi bi-x-lg"></i>
+                                        </span>
+                                    }
+                                    <button type="button"
+                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                        [disabled]="!(allowedEdit && companySystemAuthorityPlatformId)"
+                                        (click)="addTitleLanguageAction()"><i class="bi bi-translate"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 my-1">
+                                <label class="form-label">Subtitle ({{ maxTitleLength - (subtitle?.length ?? 0)}})</label>
+                                <div class="input-group">
+                                    <input type="text" 
+                                        class="form-control form-control-sm pe-4" 
+                                        name="{{ 'subtitle default' }}"
+                                        [disabled]="!(allowedEdit)" 
+                                        [(ngModel)]="subtitle"
+                                        [maxlength]="maxTitleLength"
+                                        [placeholder]="'Enter subtitle'"/>
+                                    @if(subtitle && subtitle.length > 0 && allowedEdit) {
+                                        <span role="button" class="close-icon-typeahead badge" (click)="subtitle=''">
+                                            <i class="bi bi-x-lg"></i>
+                                        </span>
+                                    }
+                                    <button type="button"
+                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                        [disabled]="!(allowedEdit && companySystemAuthorityPlatformId)"
+                                        (click)="addSubTitleLanguageAction()"><i class="bi bi-translate"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-6">
+                        <div class="col-sm-12 my-1">
+                            <label class="form-label">Function Code ({{ maxCodeLength - (functionCode?.length ?? 0)}})</label>
+                            <div class="position-relative">
+                                <input type="text" 
+                                    class="form-control form-control-sm pe-4" 
+                                    name="{{ 'function code' }}"
+                                    [disabled]="!(allowedEdit)" 
+                                    [(ngModel)]="functionCode"
+                                    [maxlength]="maxCodeLength"
+                                    placeholder="Enter function code" />
+                                @if(functionCode && functionCode.length > 0 && allowedEdit) {
+                                    <span role="button" class="close-icon-input-text badge" (click)="functionCode=''">
+                                        <i class="bi bi-x-lg"></i>
+                                    </span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 my-2">
+                            <div class="form-group">
+                                <label for="function data">Function Data ({{ maxDescriptionLength - (functionData?.length ?? 0)}})</label>
+                                <textarea id="functionData"
+                                    (keydown)="handleTabKey($event)"
+                                    name="functionData"
+                                    class="form-control form-control-sm" 
+                                    name="{{ 'function data' }}"
+                                    [disabled]="!(allowedEdit)" 
+                                    [(ngModel)]="functionData"
+                                    (ngModelChange)="onFunctionDataChanged($event)"
+                                    cols="200"
+                                    rows="4"
+                                    [placeholder]="'Enter parameter as JSON'"
+                                    [maxlength]="maxDescriptionLength"
+                                    [class.is-invalid]="!isJsonFormat && submitted && functionData">
+                                </textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+                <div class="row">
+                    <label class="form-label h6 text-primary my-1">Icon & Image</label>
+
+                    <div class="col-sm-12 col-md-6">
+                        <div class="col-sm-12 my-1">
+                            <label class="form-label">Icon ({{ maxTitleLength - (icon?.length ?? 0)}})</label>
+                            <div class="position-relative">
+                                <input type="text" 
+                                    class="form-control form-control-sm pe-4"
+                                    name="{{ 'icon default' }}"
+                                    [disabled]="!(allowedEdit)" 
+                                    [(ngModel)]="icon"
+                                    [maxlength]="maxTitleLength"
+                                    placeholder="Enter icon" />
+                                @if(icon && icon.length > 0 && allowedEdit) {
+                                    <span role="button" class="close-icon-input-text badge" (click)="icon=''">
+                                        <i class="bi bi-x-lg"></i>
+                                    </span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 my-1">
+                            <label class="form-label">Icon Url ({{ maxUrlLength - (iconUrl?.length ?? 0)}})</label>
+                            <div class="position-relative">
+                                <input type="text" 
+                                    class="form-control form-control-sm pe-4"
+                                    name="{{ 'icon url' }}"
+                                    [disabled]="!(allowedEdit)" 
+                                    [(ngModel)]="iconUrl"
+                                    [maxlength]="maxUrlLength"
+                                    placeholder="Enter icon url" />
+                                @if(iconUrl && iconUrl.length > 0 && allowedEdit) {
+                                    <span role="button" class="close-icon-input-text badge" (click)="iconUrl=''">
+                                        <i class="bi bi-x-lg"></i>
+                                    </span>
+                                }
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-6">
+                        <div class="col-sm-12 my-1">
+                            <label class="form-label">Image ({{ maxTitleLength - (image?.length ?? 0)}})</label>
+                            <div class="position-relative">
+                                <input type="text"
+                                    class="form-control form-control-sm pe-4"
+                                    name="{{ 'image default' }}"
+                                    [disabled]="!(allowedEdit)" 
+                                    [(ngModel)]="image"
+                                    [maxlength]="maxTitleLength"
+                                    placeholder="Enter image" />
+                                @if(image && image.length > 0 && allowedEdit) {
+                                    <span role="button" class="close-icon-input-text badge" (click)="image=''">
+                                        <i class="bi bi-x-lg"></i>
+                                    </span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 my-1">
+                            <label class="form-label">Image Url ({{ maxUrlLength - (imageUrl?.length ?? 0)}})</label>
+                            <div class="position-relative">
+                                <input type="text" 
+                                    class="form-control form-control-sm pe-4"
+                                    name="{{ 'image url' }}"
+                                    [disabled]="!(allowedEdit)" 
+                                    [(ngModel)]="imageUrl"
+                                    [maxlength]="maxUrlLength"
+                                    placeholder="Enter image url" />
+                                @if(imageUrl && imageUrl.length > 0 && allowedEdit) {
+                                    <span role="button" class="close-icon-input-text badge" (click)="imageUrl=''">
+                                        <i class="bi bi-x-lg"></i>
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+                <div class="row">
+                    <label class="form-label h6 text-primary my-1">Status</label>
+
+                    <div class="col-sm-12 col-md-6 my-1">
+                        <label class="form-label">Authority Platform Status</label>
+
+                        <div class="form-check mb-3">
+                            <input id="enableAuthorityPlatformStatus" 
+                                type="checkbox" 
+                                class="form-check-input" 
+                                [name]="'enableAuthorityPlatformStatus'"
+                                [disabled]="!(allowedEdit)" 
+                                [(ngModel)]="enableStatus" />
+                            <label for="enableAuthorityPlatformStatus" class="form-check-label">{{ enableStatus ? 'Enabled' : 'Disabled' }}</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3 my-1">
+                        <div>
+                            <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                            <input type="datetime-local" 
+                                class="form-control form-control-sm"
+                                name="active at"
+                                [disabled]="!(allowedEdit)" 
+                                [(ngModel)]="activeAt"
+                                required
+                                [class.is-invalid]="submitted && f.form.controls['active at']?.errors" >
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3 my-1">
+                        <div>
+                            <label class="form-label">Expired Date</label>
+                            <input type="datetime-local" 
+                                class="form-control form-control-sm"
+                                name="expire at" 
+                                [disabled]="!(allowedEdit)" 
+                                [(ngModel)]="expireAt">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div *ngIf="(allowedEdit)" class="modal-footer">
+            <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal" (click)="modal.close('close from x button')">Close</button>
+            <button type="submit"  class="btn btn-primary btn-sm" (click)="onSubmit()">{{ 'Add' }}</button>
+        </div>
+    </div>
+</div>

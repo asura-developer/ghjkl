@@ -1,0 +1,83 @@
+<div class="app-content">
+    <content-header 
+        [functionStatus]="1"
+        [title]="'Company'"
+        [newFunctionCode]="'NEWCPN'"
+        [unlockFunctionCode]="'UNLCPN'"
+        [copyFunctionCode]="'CPYCPN'"
+        [saveFunctionCode]="'SAVECPN'"
+        [printFunctionCode]="'PRNCPN'"
+        [deleteFunctionCode]="'DELCPN'"
+        [importFunctionCode]="'IMPCPN'"
+        [exportFunctionCode]="'EXPCPN'"
+        (newAction)="newAction($event)">
+    </content-header>
+
+    <div class="card m-3">
+        
+        <!-- card header -->
+        <div class="card-header">
+            <div class="row">
+                <div class="col-6 col-md-9 d-flex align-items-center">
+                    <button type="button" class="btn btn-primary btn-sm" (click)="collapse.toggle()"
+                        [attr.aria-expanded]="!isCollapsed" aria-controls="collapseExample">
+                        <i class="bi bi-list-check"></i>
+                    </button>
+                </div>
+                <div class="col-6 col-md-3 app-search px-2 py-0">
+                    <div class="position-relative">
+                        <input type="text" class="form-control" [(ngModel)]="search" (keypress)="searchKeyPressed($event)" placeholder="Search...">
+                        <button type="button" class="btn btn-soft-link waves-effect" (click)="searchAction()">
+                            <i class="fas fa-search" style="color: #949494;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed">
+                
+                <!-- filter data -->
+                <div class="pb-3"></div>
+
+                <!-- group button -->
+                <div class="btn-group mb-3">
+                    <button type="button" class="btn btn-primary btn-sm" (click)="searchAction()"><i class="bi bi-search align-middle"></i>&nbsp;Search</button>
+                    <button type="button" class="btn btn-primary btn-sm" (click)="resetAction()"><i class="bi bi-x align-middle"></i>&nbsp;Reset</button>
+                </div>
+            </div>
+
+            <!-- ag grid angular -->
+            <ag-grid-angular
+                style="width: 100%;"
+                [ngStyle]="{'height': height}" class="ag-theme-alpine" 
+                [context]="context"
+                [columnDefs]="columnDefs"
+                [defaultColDef]="defaultColDef"
+                [suppressRowClickSelection]="true"
+                [suppressCutToClipboard]="true"
+                [enableRangeSelection]="true"
+                [rowData]="rowData"
+                [rowSelection]="'multiple'"
+                (selectionChanged)="onSelectionChanged($event)"
+                (gridReady)="onGridReady($event)">
+            </ag-grid-angular>
+
+            <grid-pagination
+                [total]="total"
+                [currentPage]="currentPage"
+                [lastPage]="lastPage"
+                [perPage]="perPage"
+                [firstRowIndex]="firstRowIndex"
+                [lastRowIndex]="lastRowIndex"
+                (goToFirst)="goToFirst($event)"
+                (goToPrevious)="goToPrevious($event)"
+                (goToNext)="goToNext($event)"
+                (goToLast)="goToLast($event)">
+            </grid-pagination>
+
+        </div>
+    </div>
+</div>

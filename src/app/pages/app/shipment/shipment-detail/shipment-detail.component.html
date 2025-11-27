@@ -1,0 +1,1774 @@
+<div class="app-content">
+  <content-header
+    [functionStatus]="2"
+    [operationStatus]="operationStatus"
+    [id]="shipmentId ?? null"
+    [saved]="saved"
+    [title]="'Shipment Detail'"
+    [newFunctionCode]="'NEWSHP'"
+    [unlockFunctionCode]="'UNLSHP'"
+    [copyFunctionCode]="'CPYSHP'"
+    [saveFunctionCode]="'SAVSHP'"
+    [printFunctionCode]="'PRNSHP'"
+    [deleteFunctionCode]="'DTLSHP'"
+    [importFunctionCode]="'IMPSHP'"
+    [exportFunctionCode]="'EXPSHP'"
+    [showSearch]="true"
+    [searchSuggestions]="jobNumberSuggestions"
+    [initialSearchText]="initialJobNumberSearch"
+    (newAction)="newAction($event)"
+    (saveAction)="saveAction($event)"
+    (unlockAction)="unlockAction($event)"
+    (printAction)="printAction($event)"
+    (searchDataAction)="searchDataAction($event)"
+  >
+  </content-header>
+
+  <div class="container-xl">
+    <div class="card m-3">
+      <form #f="ngForm">
+        <div class="card-header align-items-center d-flex">
+          <div class="flex-shrink-0">
+            <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="0"
+                (navChange)="navItemIndexChanged($event)"
+                class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+              <li [ngbNavItem]="0">
+                <a ngbNavLink><span class="d-block d-sm-none">
+                                    <i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">Shipment</span>
+                </a>
+
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead p-4">
+                    <!-- General Information Section -->
+                    <div class="mb-5">
+                      <h6 class="text-primary fw-bold mb-4 pb-3 border-bottom">
+                        <i class="bi bi-info-circle me-2"></i>General Information
+                      </h6>
+                      <div class="row g-4">
+                        <div class="col-md-6">
+                          <div class="row g-3">
+                            <div class="col-12">
+                              <label class="form-label small text-muted mb-1">
+                                <span class="text-primary"><i class="bi bi-box2-heart me-1 "></i>Tracking Number</span>
+                              </label>
+                              <p class="mb-0 fw-500">{{ trackingNumber || 'N/A' }}</p>
+                            </div>
+                            <div class="col-12">
+                              <label class="form-label small text-muted mb-1">
+                              <span class="text-primary">
+                                  <i class="bi bi-tag me-1"></i>HBL Number
+                              </span>
+
+                              </label>
+                              <p class="mb-0 fw-500">{{ hblNumber || 'N/A' }}</p>
+                            </div>
+                            <div class="col-12">
+
+                              <label class="form-label small text-muted mb-1">
+                                  <span class="text-primary">
+                                  <i class="bi bi-tag me-1"></i>B/L Code
+                                    </span>
+                              </label>
+
+                              <p class="mb-0 fw-500">{{ blCode || 'N/A' }}</p>
+                            </div>
+                            <div class="col-12">
+
+                              <label class="form-label small text-muted mb-1">
+                                  <span class="text-primary">
+                                    <i class="bi bi-truck me-1"></i>Service
+                                  </span>
+                              </label>
+
+                              <p class="mb-0 fw-500">{{ shippingService?.shippingServiceTitle || 'N/A' }}</p>
+                            </div>
+                            <div class="col-12">
+
+                              <label class="form-label small text-muted mb-1">
+                                  <span class="text-primary">
+                                <i class="bi bi-file-text me-1"></i>Inco Term
+                                    </span>
+                              </label>
+
+                              <p class="mb-0 fw-500">{{ inCoTerm?.incotermCode || 'N/A' }}</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="row g-3">
+                            <div class="col-12">
+
+                              <label class="form-label small text-muted mb-1">
+                                  <span class="text-primary">
+                                <i class="bi bi-tag me-1"></i>MBL Number
+                                    </span>
+                              </label>
+
+                              <p class="mb-0 fw-500">{{ mblNumber || 'N/A' }}</p>
+                            </div>
+                            <div class="col-12">
+
+                              <label class="form-label small text-muted mb-1">
+                                  <span class="text-primary">
+                                <i class="bi bi-briefcase me-1"></i>Job Number
+                                    </span>
+                              </label>
+
+                              <p class="mb-0 fw-500">{{ jobNumber || 'N/A' }}</p>
+                            </div>
+                            <div class="col-12">
+
+                              <label class="form-label small text-muted mb-1">
+                                  <span class="text-primary">
+                                <i class="bi bi-receipt me-1"></i>Invoice Packing Number
+                                     </span>
+                              </label>
+
+                              <p class="mb-0 fw-500">{{ invoicePackingNumber || 'N/A' }}</p>
+                            </div>
+                            <div class="col-12">
+
+                              <label class="form-label small text-muted mb-1">
+                                  <span class="text-primary">
+                                <i class="bi bi-percent me-1"></i>Shipping Term
+                                    </span>
+                              </label>
+
+                              <p class="mb-0 fw-500">
+                                {{
+                                  shippingTerm?.shippingTermStatusTitle
+                                    ? (shippingTerm?.shippingTerm?.shippingTermTitle + ' (' + shippingTerm?.shippingTermStatusTitle + ')')
+                                    : 'N/A'
+                                }}
+                              </p>
+                            </div>
+                            <div class="col-12">
+
+                              <label class="form-label small text-muted mb-1">
+                                  <span class="text-primary">
+                                      <i class="bi bi-person-check me-1"></i>Customer
+                                     </span>
+                              </label>
+
+                              <p class="mb-0 fw-500">{{ customer?.customerName || 'N/A' }}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Origin & Destination Section -->
+                    <div class="mb-5">
+                      <h6 class="text-primary fw-bold mb-4 pb-3 border-bottom">
+                        <i class="bi bi-geo-alt me-2"></i>Origin & Destination
+                      </h6>
+                      <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+
+                          <label class="form-label small text-muted mb-1">
+                              <span class="text-primary">
+                                  <i class="bi bi-geo-fill me-1"></i>Shipper Location
+                                </span>
+                          </label>
+
+                          <p class="mb-0 fw-500">{{ getShipperLocation() || 'N/A' }}</p>
+                        </div>
+                        <div class="col-md-6">
+
+                          <label class="form-label small text-muted mb-1">
+                              <span class="text-primary">
+                            <i class="bi bi-geo-fill me-1"></i>Consignee Location
+                                </span>
+                          </label>
+
+                          <p class="mb-0 fw-500">{{ getConsigneeLocation() || 'N/A' }}</p>
+                        </div>
+                      </div>
+
+                      <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+
+                          <label class="form-label small text-muted mb-1">
+                              <span class="text-primary">
+                            <i class="bi bi-person me-1"></i>Shipper
+                                </span>
+                          </label>
+
+                          <p class="mb-0 fw-500" style="white-space: pre-wrap;">{{ shipperDescription || 'N/A' }}</p>
+                        </div>
+                        <div class="col-md-6">
+
+                          <label class="form-label small text-muted mb-1">
+                              <span class="text-primary">
+                            <i class="bi bi-person me-1"></i>Consignee
+                                </span>
+                          </label>
+
+                          <p class="mb-0 fw-500" style="white-space: pre-wrap;">{{ consigneeDescription || 'N/A' }}</p>
+                        </div>
+                      </div>
+
+                      <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+
+                          <label class="form-label small text-muted mb-1">
+                              <span class="text-primary">
+                            <i class="bi bi-building me-1"></i>Place of Receipt
+                                 </span>
+                          </label>
+
+                          <p class="mb-0 fw-500">{{ getPlaceOfReceiptLocation() || 'N/A' }}</p>
+                        </div>
+                        <div class="col-md-6">
+
+                          <label class="form-label small text-muted mb-1">
+                               <span class="text-primary">
+                            <i class="bi bi-ship me-1"></i>Port/Site of Loading
+                                  </span>
+                          </label>
+
+                          <p class="mb-0 fw-500">
+                            {{
+                              portOfLoading?.country
+                                ? (portOfLoading?.province?.provinceTitle + ',' + portOfLoading?.country?.countryTitle).toUpperCase()
+                                : 'N/A'
+                            }}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+
+                          <label class="form-label small text-muted mb-1">
+                              <span class="text-primary">
+                            <i class="bi bi-ship me-1"></i>Port/Site of Discharge
+                                </span>
+                          </label>
+
+                          <p class="mb-0 fw-500">
+                            {{
+                              portOfDischarge?.country && portOfDischarge?.province
+                                ? (portOfDischarge.province.provinceTitle + ',' + portOfDischarge?.country?.countryTitle).toUpperCase()
+                                : 'N/A'
+                            }}
+                          </p>
+                        </div>
+                        <div class="col-md-6">
+
+                          <label class="form-label small text-muted mb-1">
+                                <span class="text-primary">
+                            <i class="bi bi-building me-1"></i>Place of Delivery
+                                  </span>
+                          </label>
+
+                          <p class="mb-0 fw-500">{{ getPlaceOfDeliveryLocation() || 'N/A' }}</p>
+                        </div>
+                      </div>
+
+                      <div class="row g-4">
+                        <div class="col-12">
+
+                          <label class="form-label small text-muted mb-1">
+                              <span class="text-primary">
+                            <i class="bi bi-bell me-1"></i>Notify Party
+                                   </span>
+                          </label>
+
+                          <p class="mb-0 fw-500" style="white-space: pre-wrap;">{{ notifyDescription || 'N/A' }}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Remark Section -->
+                    <div class="mb-5">
+                      <h6 class="text-primary fw-bold mb-4 pb-3 border-bottom">
+                        <i class="bi bi-chat-left-text me-2"></i>Remark
+                      </h6>
+                      <div class="row g-4">
+                        <div class="col-md-6">
+
+                          <label class="form-label small text-muted mb-1">
+                               <span class="text-primary">
+                            <i class="bi bi-pen me-1"></i>Shipping Mark
+                                    </span>
+                          </label>
+
+                          <p class="mb-0 fw-500" style="white-space: pre-wrap;">{{ shippingMark || 'N/A' }}</p>
+                        </div>
+                        <div class="col-md-6">
+
+                          <label class="form-label small text-muted mb-1">
+                              <span class="text-primary">
+                            <i class="bi bi-file-earmark-text me-1"></i>Description
+                                   </span>
+                          </label>
+
+                          <p class="mb-0 fw-500" style="white-space: pre-wrap;">{{ shipmentRemark || 'N/A' }}</p>
+                        </div>
+                      </div>
+                      <div class="row g-4 mt-3">
+                        <div class="col-12">
+
+                          <label class="form-label small text-muted mb-1">
+                              <span class="text-primary">
+                            <i class="bi bi-file-earmark-text me-1"></i>Description to Attach Sheet  </span>
+                          </label>
+
+                          <p class="mb-0 fw-500" style="white-space: pre-wrap;">{{ shippingDescription || 'N/A' }}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Billing Section -->
+                    <div class="mb-5">
+                      <h6 class="text-primary fw-bold mb-4 pb-3 border-bottom">
+                        <i class="bi bi-credit-card me-2"></i>Billing
+                      </h6>
+                      <div class="row g-4">
+                        <div class="col-md-6">
+                          <label class="form-label small text-muted mb-1">
+                            <span class="text-primary">
+                            <i class="bi bi-currency-dollar me-1"></i>Currency
+                          </span>
+                          </label>
+                          <p class="mb-0 fw-500">{{ companyCurrency?.currencyCode || 'N/A' }}</p>
+                        </div>
+                        <div class="col-md-6">
+
+                          <label class="form-label small text-muted mb-1">
+                            <span class="text-primary"><i class="bi bi-wallet2 me-1"></i>Payment Method  </span>
+                          </label>
+
+                          <p class="mb-0 fw-500">{{ paymentMethod?.paymentMethodTitle || 'N/A' }}</p>
+                        </div>
+                      </div>
+                      <div class="row g-4 mt-3" *ngIf="shipmentId">
+                        <div class="col-12">
+                          <label class="form-label small text-muted mb-1">
+                            <i class="bi bi-receipt me-1"></i>Issued Bill
+                          </label>
+                          <p class="mb-0">
+          <span [ngClass]="issuedBillStatus ? 'badge bg-success' : 'badge bg-secondary'">
+            {{ issuedBillStatus ? 'Issued Bill' : 'Issue Bill' }}
+          </span>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Authorization Section -->
+                    <div class="mb-5"
+                         *ngIf="issuedBillStatus && shippingService?.shippingServiceTitle.includes('Import')">
+                      <h6 class="text-primary fw-bold mb-4 pb-3 border-bottom">
+                        <i class="bi bi-shield-check me-2"></i>Authorization Letter
+                      </h6>
+                      <div class="row g-4">
+                        <div class="col-12">
+                          <label class="form-label small text-muted mb-1">
+                            <i class="bi bi-check-circle me-1"></i>Authorize Status
+                          </label>
+                          <p class="mb-0">
+          <span [ngClass]="authorizationStatus ? 'badge bg-success' : 'badge bg-secondary'">
+            {{ authorizationStatus ? 'Authorized' : 'Authorize' }}
+          </span>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Container Information Section -->
+                    <div class="mb-5">
+                      <h6 class="text-primary fw-bold mb-4 pb-3 border-bottom">
+                        <i class="bi bi-box2 me-2"></i>Container Information
+                      </h6>
+                      <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                          <label class="form-label small text-muted mb-1">
+                            <i class="bi bi-rulers me-1"></i>UOM
+                          </label>
+                          <p class="mb-0 fw-500">{{ uom?.uomTitle || 'N/A' }}</p>
+                        </div>
+                      </div>
+
+                      <!-- Grid component wrapper remains the same -->
+                      <div class="row">
+                        <div class="col-12">
+                          <one-grid
+                            [ngStyle]="{ 'height': 200 + 'px' }"
+                            [defaultColumnDef]="defaultColumnDef"
+                            [columnDefs]="columnDefs"
+                            [allowedEdit]="false"
+                            [submitted]="submitted"
+                            [rowSelection]="'multiple'"
+                            [context]="context"
+                            [rowData]="rowData"
+                            [rowNumber]="true"
+                            [masterDetail]="true"
+                            [detailRowHeight]="detailRowHeight"
+                            [detailCellRendererParams]="detailCellRendererParams"
+                            [groupDefaultExpanded]="groupDefaultExpanded"
+                            (onRowOption)="onModalSelectionChanged($event)"
+                            (onRowAddNew)="onAddNewAction($event)"
+                            (onRowDelete)="onDeleteAction($event)"
+                            (expansionChanged)="onExpansionChanged($event)"
+                            (onGridReady)="onGridReady($event)">
+                          </one-grid>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+
+                </ng-template>
+
+              </li>
+              @if (shipmentId) {
+                <li [ngbNavItem]="1">
+                  <a ngbNavLink><span class="d-block d-sm-none">
+                                    <i class="fas fa-home"></i></span>
+                    <span class="d-none d-sm-block">Data</span>
+                  </a>
+
+                  <ng-template ngbNavContent>
+                    <div class="custom-dropdown-typeahead">
+
+                      <ng-template #rtCompanyCustomer let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.fullName" [term]="t"></ngb-highlight>
+                        <ngb-highlight [result]="r.fullName ? ((r.accountNumber ? ', ' : '') + r.fullName) : null"
+                                       [term]="t"></ngb-highlight>
+                      </ng-template>
+
+                      <ng-template #rtQuotation let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.fullName" [term]="t"></ngb-highlight>
+                        <ngb-highlight [result]="r.fullName ? ((r.accountNumber ? ', ' : '') + r.fullName) : null"
+                                       [term]="t"></ngb-highlight>
+                      </ng-template>
+
+                      <ng-template #rtCountry let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.countryShortCode" [term]="t"></ngb-highlight>
+                        <ngb-highlight
+                          [result]="r.countryTitle ? ((r.countryShortCode ? ', ' : '') + r.countryTitle) : null"
+                          [term]="t"></ngb-highlight>
+                      </ng-template>
+
+                      <ng-template #rtPaymentMethod let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.paymentMethodCode" [term]="t"></ngb-highlight>
+                        <ngb-highlight
+                          [result]="r.paymentMethodTitle ? ((r.paymentMethodCode ? ', ' : '') + r.paymentMethodTitle) : null"
+                          [term]="t"></ngb-highlight>
+                      </ng-template>
+
+                      <ng-template #rtShipmentChargeable let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.chargeableOptionCode" [term]="t"></ngb-highlight>
+                        <ngb-highlight
+                          [result]="r.chargeableOptionTitle ? ((r.chargeableOptionCode ? ', ' : '') + r.chargeableOptionTitle) : null"
+                          [term]="t"></ngb-highlight>
+                      </ng-template>
+
+                      <ng-template #rtCompanyCurrency let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.currencyCode" [term]="t"></ngb-highlight>
+                        <ngb-highlight
+                          [result]="r.currencyTitle ? ((r.currencyCode ? ', ' : '') + r.currencyTitle) : null"
+                          [term]="t"></ngb-highlight>
+                      </ng-template>
+
+                      <ng-template #rtCompanySite let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.siteCode" [term]="t"></ngb-highlight>
+                        <ngb-highlight
+                          [result]="r.siteTitle ? ((r.siteCode ? ', ' : '') + r.siteTitle) : null"
+                          [term]="t"></ngb-highlight>
+                      </ng-template>
+
+                      <ng-template #rtShippingService let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.cargoServiceCode" [term]="t"></ngb-highlight>
+                        <ngb-highlight
+                          [result]="r.shippingServiceTitle ? ((r.cargoServiceCode ? ', ' : '') + r.shippingServiceTitle) : null"
+                          [term]="t"></ngb-highlight>
+                      </ng-template>
+
+                      <ng-template #rtShippingTerm let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.shippingTermStatusCode" [term]="t"></ngb-highlight>
+                        <ngb-highlight
+                          [result]="r.shippingTermStatusTitle ? ((r.shippingTermStatusCode ? ', ' : '') + r.shippingTermStatusTitle) : null"
+                          [term]="t"></ngb-highlight>
+                      </ng-template>
+
+                      <ng-template #rtInCoTerm let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.incotermCode" [term]="t"></ngb-highlight>
+                        <ngb-highlight
+                          [result]="r.incotermTitle ? ((r.incotermCode ? ', ' : '') + r.incotermTitle) : null"
+                          [term]="t"></ngb-highlight>
+                      </ng-template>
+
+                      <ng-template #rtUom let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.uomCode" [term]="t"></ngb-highlight>
+                        <ngb-highlight
+                          [result]="r.uomTitle ? ((r.uomCode ? ', ' : '') + r.uomTitle) : null"
+                          [term]="t"></ngb-highlight>
+                      </ng-template>
+
+                      <ng-template #rtCompanyAgent let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.agentCode" [term]="t"></ngb-highlight>
+                        <ngb-highlight
+                          [result]="r.agentName ? ((r.agentCode ? ', ' : '') + r.agentName) : null"
+                          [term]="t"></ngb-highlight>
+                      </ng-template>
+
+                      <ng-template #rtConsigneeLocation let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.locationTitle" [term]="t"></ngb-highlight>
+                      </ng-template>
+
+                      <ng-template #rtLogisticService let-r="result" let-t="term">
+                        <ngb-highlight [result]="r.logisticServiceCode" [term]="t"></ngb-highlight>
+                        <ngb-highlight
+                          [result]="r.logisticServiceTitle ? ((r.logisticServiceCode ? ', ' : '') + r.logisticServiceTitle) : null"
+                          [term]="t"></ngb-highlight>
+                      </ng-template>
+
+
+                      <!--                    General Information Section-->
+                      <div class="row">
+                        <label class="form-label h6 text-primary my-2">General Information</label>
+
+                        <!--                      Job number Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="jobNumber">Job Number
+                            ({{ maxBillNumberLength - (jobNumber?.length ?? 0) }})</label>
+                          <div class="position-relative">
+                            <input type="text"
+                                   id="jobNumber"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'jobNumber'"
+                                   [placeholder]="'Job Number'"
+                                   [(ngModel)]="jobNumber"
+                                   [maxlength]="maxBillNumberLength"
+                                   [disabled]="true"
+                                   [class.is-invalid]="submitted && f.form.controls['jobNumber']?.errors"/>
+                            <!--                          @if (jobNumber && jobNumber.length > 0 && allowedEdit) {-->
+                            <!--                            <span role="button" class="close-icon-input-text badge" (click)="jobNumber=''">-->
+                            <!--                              <i class="bi bi-x-lg"></i>-->
+                            <!--                            </span>-->
+                            <!--                          }-->
+                          </div>
+                        </div>
+
+                        <!--                      tracking number-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="trackingNumber">Tracking Number</label>
+                          <div class="position-relative">
+                            <input type="text"
+                                   id="trackingNumber"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'trackingNumber'"
+                                   [disabled]="true"
+                                   [(ngModel)]="trackingNumber"
+                                   [placeholder]="'Auto Generated'"
+                            />
+                          </div>
+                        </div>
+                        <!--                      MBL number Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="mblNumber">MBL Number
+                            ({{ maxBillNumberLength - (mblNumber?.length ?? 0) }})</label>
+                          <div class="position-relative">
+                            <input type="text"
+                                   id="mblNumber"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'mblNumber'"
+                                   [placeholder]="'MBL Number'"
+                                   [disabled]="!(allowedEdit)"
+                                   [(ngModel)]="mblNumber"
+                                   [maxlength]="maxBillNumberLength"
+                                   [class.is-invalid]="submitted && f.form.controls['mblNumber']?.errors"/>
+                            @if (mblNumber && mblNumber.length > 0 && allowedEdit) {
+                              <span role="button" class="close-icon-input-text badge" (click)="mblNumber=''">
+                              <i class="bi bi-x-lg"></i>
+                            </span>
+                            }
+                          </div>
+                        </div>
+                        <!--                      HBL number Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="hblNumber">HBL Number
+                            ({{ maxBillNumberLength - (hblNumber?.length ?? 0) }})</label>
+                          <div class="position-relative">
+                            <input type="text"
+                                   id="hblNumber"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'hblNumber'"
+                                   [placeholder]="'HBL Number'"
+                                   [disabled]="!(allowedEdit)"
+                                   [(ngModel)]="hblNumber"
+                                   [maxlength]="maxBillNumberLength"
+                                   [required]="showValidation"
+                                   [class.is-invalid]="submitted && f.form.controls['hblNumber']?.errors"/>
+                            @if (hblNumber && hblNumber.length > 0 && allowedEdit) {
+                              <span role="button" class="close-icon-input-text badge" (click)="hblNumber=''">
+                              <i class="bi bi-x-lg"></i>
+                            </span>
+                            }
+                          </div>
+                        </div>
+
+
+                        <!--                      Bill Code Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="blCode">B/L Code
+                            ({{ maxBillNumberLength - (blCode?.length ?? 0) }})</label>
+                          <div class="position-relative">
+                            <input type="text"
+                                   id="blCode"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'blCode'"
+                                   [placeholder]="'Bill Code'"
+                                   [disabled]="!(allowedEdit)"
+                                   [(ngModel)]="blCode"
+                                   [maxlength]="maxBillNumberLength"
+                                   [class.is-invalid]="submitted && f.form.controls['blCode']?.errors"/>
+                            @if (blCode && blCode.length > 0 && allowedEdit) {
+                              <span role="button" class="close-icon-input-text badge" (click)="blCode=''">
+                              <i class="bi bi-x-lg"></i>
+                            </span>
+                            }
+                          </div>
+                        </div>
+
+                        <!--                      invoice Packing Number Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="invoicePackingNumber">Invoice Packing Number
+                            ({{ maxBillNumberLength - (invoicePackingNumber?.length ?? 0) }})</label>
+                          <div class="position-relative">
+                            <input type="text"
+                                   id="invoicePackingNumber"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'invoicePackingNumber'"
+                                   [placeholder]="'Invoice Packing Number'"
+                                   [disabled]="!(allowedEdit)"
+                                   [(ngModel)]="invoicePackingNumber"
+                                   [maxlength]="maxBillNumberLength"
+                                   [class.is-invalid]="submitted && f.form.controls['invoicePackingNumber']?.errors"/>
+                            @if (invoicePackingNumber && invoicePackingNumber.length > 0 && allowedEdit) {
+                              <span role="button" class="close-icon-input-text badge" (click)="invoicePackingNumber=''">
+                              <i class="bi bi-x-lg"></i>
+                            </span>
+                            }
+                          </div>
+                        </div>
+
+                        <!--                      Service Input Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="shippingService">Service</label>
+                          <div class="input-group">
+                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                              <i class="bi bi-arrows-angle-contract"></i>
+                            </button>
+                            <input type="text" id="shippingService"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'shippingService'"
+                                   [ngModel]="shippingService && shippingService.shippingServiceTitle ? shippingService.shippingServiceTitle : null"
+                                   [ngbTypeahead]="typeaheadSetCargoService"
+                                   [resultTemplate]="rtShippingService"
+                                   [readOnly]="false"
+                                   [editable]="!(allowedEdit)"
+                                   [disabled]="!(allowedEdit)"
+                                   (selectItem)="selectItemCargoServiceChanged($event)"
+                                   (focusout)="focusoutCargoService()"
+                                   [placeholder]="'Import or Export'"
+                                   [required]="showValidation"
+                                   [class.is-invalid]="submitted && f.form.controls['shippingService']?.errors"/>
+                            @if (shippingService && shippingService.shippingServiceId && allowedEdit) {
+                              <span role="button" class="close-icon-typeahead badge"
+                                    (click)="resetCargoServiceSelection()">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                            }
+                            <button type="button"
+                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                    [disabled]="!(allowedEdit)"
+                                    (click)="buttonSelectCargoServiceClicked()"
+                                    [tabIndex]="'-1'">
+                              <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <!--                      Shipping term Input Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="shippingTerm">Shipping Term</label>
+                          <div class="input-group">
+                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                              <i class="bi bi-option"></i>
+                            </button>
+                            <input type="text" id="shippingTerm"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'shippingTerm'"
+                                   [ngModel]="shippingTerm && shippingTerm?.shippingTermStatusTitle ? shippingTerm?.shippingTerm?.shippingTermTitle + ' (' + shippingTerm?.shippingTermStatusTitle + ')' : null"
+                                   [ngbTypeahead]="typeaheadSetShippingTermStatus"
+                                   [resultTemplate]="rtShippingTerm"
+                                   [readOnly]="false"
+                                   [editable]="!(allowedEdit)"
+                                   [disabled]="!(allowedEdit)"
+                                   (selectItem)="selectItemShippingTermStatusChanged($event)"
+                                   (focusout)="focusoutShippingTermStatus()"
+                                   [placeholder]="'Shipping Term'"
+                                   [required]="showValidation"
+                                   [class.is-invalid]="submitted && f.form.controls['shippingTerm']?.errors"/>
+                            @if (shippingTerm && shippingTerm.shippingTermStatusId && allowedEdit) {
+                              <span role="button" class="close-icon-typeahead badge"
+                                    (click)="resetShippingTermStatusSelection()">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                            }
+                            <button type="button"
+                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                    [disabled]="!(allowedEdit)"
+                                    (click)="buttonSelectShippingTermStatusClicked()"
+                                    [tabIndex]="'-1'">
+                              <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <!--                      Inco Term Input Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="inCoTerm">Inco Term</label>
+                          <div class="input-group">
+                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                              <i class="bi bi-option"></i>
+                            </button>
+                            <input type="text" id="inCoTerm"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'inCoTerm'"
+                                   [ngModel]="inCoTerm && inCoTerm.incotermCode ? inCoTerm.incotermCode : null"
+                                   [ngbTypeahead]="typeaheadSetInCoTerm"
+                                   [resultTemplate]="rtInCoTerm"
+                                   [readOnly]="false"
+                                   [editable]="!(allowedEdit)"
+                                   [disabled]="!(allowedEdit)"
+                                   (selectItem)="selectItemInCoTermChanged($event)"
+                                   (focusout)="focusoutInCoTerm()"
+                                   [placeholder]="'Inco Term'"
+                                   [required]="showValidation"
+                                   [class.is-invalid]="submitted && f.form.controls['inCoTerm']?.errors"/>
+                            @if (inCoTerm && inCoTerm.incotermId && allowedEdit) {
+                              <span role="button" class="close-icon-typeahead badge"
+                                    (click)="resetInCoTermSelection()">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                            }
+                            <button type="button"
+                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                    [disabled]="!(allowedEdit)"
+                                    (click)="buttonSelectInCoTermClicked()"
+                                    [tabIndex]="'-1'">
+                              <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                          </div>
+                        </div>
+
+
+                        <!--                      Customer Input Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <div class="d-flex justify-content-between align-items-bottom">
+                            <label class="form-label" for="customer">Customer</label>
+                            @if (customer && customer.customerId) {
+                              <div class="d-flex justify-content-between">
+                                <div class="form-check me-2">
+                                  <input class="form-check-input" type="checkbox" id="copyToShipper"
+                                         [disabled]="!(allowedEdit)" name="copyToShipper"
+                                         [(ngModel)]="copyToShipper"
+                                         (click)="onCheckboxClick('shipper', $event)">
+                                  <label class="form-check-label m-0" for="copyToShipper"><small>Shipper</small></label>
+                                </div>
+                                <div class="form-check">
+                                  <input class="form-check-input" type="checkbox" id="copyToConsignee"
+                                         [disabled]="!(allowedEdit)" name="copyToConsignee"
+                                         [(ngModel)]="copyToConsignee"
+                                         (click)="onCheckboxClick('consignee', $event)">
+                                  <label class="form-check-label m-0"
+                                         for="copyToConsignee"><small>Consignee</small></label>
+                                </div>
+                              </div>
+                            }
+                          </div>
+                          <div class="input-group">
+                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                              <i class="bi bi-person"></i>
+                            </button>
+                            <input type="text" id="customer"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'customer'"
+                                   [ngModel]="customer && customer.customerName  ? customer.customerName : null"
+                                   [ngbTypeahead]="typeaheadSetCompanyCustomer"
+                                   [resultTemplate]="rtCompanyCustomer"
+                                   [readOnly]="false"
+                                   [editable]="!(allowedEdit)"
+                                   [disabled]="!(allowedEdit)"
+                                   (selectItem)="selectItemCompanyCustomerChanged($event)"
+                                   (focusout)="focusoutCompanyCustomer()"
+                                   [placeholder]="'Customer'"
+                                   [required]="showValidation"
+                                   [class.is-invalid]="submitted && f.form.controls['customer']?.errors"/>
+                            <button type="button"
+                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                    [disabled]="!(allowedEdit)"
+                                    (click)="buttonSelectCompanyCustomerClicked()"
+                                    [tabIndex]="'-1'">
+                              <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                          </div>
+                        </div>
+
+                        <!--                      Quotation Input Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="quotation">Quotation</label>
+                          <div class="input-group">
+                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                              <i class="bi bi-person"></i>
+                            </button>
+                            <input type="text" id="quotation"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'quotation'"
+                                   [ngModel]="quotation && (quotation.masterQuoteNumber ? quotation.masterQuoteNumber : null)"
+                                   [ngbTypeahead]="typeaheadSetQuotation"
+                                   [resultTemplate]="rtQuotation"
+                                   [readOnly]="false"
+                                   [editable]="!(allowedEdit)"
+                                   [disabled]="!(allowedEdit)"
+                                   (selectItem)="selectItemQuotationChanged($event)"
+                                   (focusout)="focusoutQuotation()"
+                                   [placeholder]="'Quotation'"
+                                   [class.is-invalid]="submitted && f.form.controls['quotation']?.errors"/>
+                            <button type="button"
+                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                    [disabled]="!(allowedEdit)"
+                                    (click)="buttonSelectQuotationClicked()"
+                                    [tabIndex]="'-1'">
+                              <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="logisticService">Logistic Service</label>
+                          <div class="input-group">
+                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                              <i class="bi bi-arrows-angle-contract"></i>
+                            </button>
+                            <input type="text" id="logisticService"
+                                  [class]="'form-control form-control-sm pe-4'"
+                                  [name]="'logisticService'"
+                                  [ngModel]="logisticsService && logisticsService.logisticServiceTitle ? logisticsService.logisticServiceTitle : null"
+                                  [ngbTypeahead]="typeaheadSetLogisticService"
+                                  [resultTemplate]="rtLogisticService"
+                                  [readOnly]="false"
+                                  [editable]="!(allowedEdit)"
+                                  [disabled]="!(allowedEdit)"
+                                  (selectItem)="selectItemLogisticServiceChanged($event)"
+                                  (focusout)="focusoutLogisticService()"
+                                  [placeholder]="'Logistic Service'"
+                                  [required]="showValidation"
+                                  [class.is-invalid]="submitted && f.form.controls['logisticService']?.errors"/>
+                            @if (logisticsService && logisticsService.logisticServiceId && allowedEdit) {
+                              <span role="button" class="close-icon-typeahead badge"
+                                    (click)="resetLogisticServiceSelection()">
+                                <i class="bi bi-x-lg"></i>
+                              </span>
+                            }
+                            <button type="button"
+                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                    [disabled]="!(allowedEdit)"
+                                    (click)="buttonSelectLogisticServiceClicked()"
+                                    [tabIndex]="'-1'">
+                              <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                          </div>
+                        </div>
+
+                      </div>
+                      <hr>
+                      <!--                    Origin & Destination Section-->
+                      <div class="row">
+                        <label class="form-label h6 text-primary my-2">Origin & Destination</label>
+
+                        <!--                      Shipper Location Input Section-->
+                        <div class="col-sm-12 col-md-6 my-1">
+                          <div class="form-group">
+                            <label class="form-label" for="shipperLocationData">Shipper Location</label>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2"
+                                      [tabIndex]="'-1'">
+                                <i class="bi bi-geo-alt"></i>
+                              </button>
+                              <input type="text" id="shipperLocationData" [class]="'form-control form-control-sm pe-4'"
+                                     [name]="'shipperLocationData'"
+                                     [ngModel]="getShipperLocation()"
+                                     [ngbTypeahead]="typeaheadSetShipperLocation"
+                                     [resultTemplate]="rtConsigneeLocation"
+                                     [readOnly]="false"
+                                     [editable]="!(allowedEdit)"
+                                     [disabled]="!(allowedEdit)"
+                                     (selectItem)="selectItemShipperLocationChanged($event)"
+                                     (focusout)="focusoutShipperLocation()"
+                                     [placeholder]="'Shipper Location'"
+                                     [required]="showValidation"
+                                     [class.is-invalid]="submitted && f.form.controls['shipperLocationData']?.errors"/>
+                              @if (shipperLocationData && shipperLocationData?.country?.countryId && allowedEdit) {
+                                <span role="button" class="close-icon-typeahead badge"
+                                      (click)="resetShipperLocationSelection()">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                              }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      [disabled]="!(allowedEdit)"
+                                      (click)="buttonSelectShipperLocationClicked()"
+                                      [tabIndex]="'-1'">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                        <!--                      Consignee Location Input Section-->
+                        <div class="col-sm-12 col-md-6 my-1">
+                          <div class="form-group">
+                            <label class="form-label" for="consigneeLocationData">Consignee Location</label>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2"
+                                      [tabIndex]="'-1'">
+                                <i class="bi bi-geo-alt"></i>
+                              </button>
+                              <input type="text" id="consigneeLocationData" [class]="'form-control form-control-sm pe-4'"
+                                     [name]="'consigneeLocationData'"
+                                     [ngModel]="getConsigneeLocation()"
+                                     [ngbTypeahead]="typeaheadSetConsigneeLocation"
+                                     [resultTemplate]="rtConsigneeLocation"
+                                     [readOnly]="false"
+                                     [editable]="!(allowedEdit)"
+                                     [disabled]="!(allowedEdit)"
+                                     (selectItem)="selectItemConsigneeLocationChanged($event)"
+                                     (focusout)="focusoutConsigneeLocation()"
+                                     [placeholder]="'Consignee Location'"
+                                     [required]="showValidation"
+                                     [class.is-invalid]="submitted && f.form.controls['consigneeLocationData']?.errors"/>
+                              @if (consigneeLocationData && consigneeLocationData?.country?.countryId && allowedEdit) {
+                                <span role="button" class="close-icon-typeahead badge"
+                                      (click)="resetConsigneeLocationSelection()">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                              }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      [disabled]="!(allowedEdit)"
+                                      (click)="buttonSelectConsigneeLocationClicked()"
+                                      [tabIndex]="'-1'">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!--                      Shipper Input Section-->
+                        <div class="col-sm-12 col-md-6 my-1">
+                          <div class="form-group">
+                            <label class="form-label" for="shipperDescription">Shipper
+                              ({{ (maxDescriptionLength + 50) - (shipperDescription?.length ?? 0) }})</label>
+                            <textarea id="shipperDescription" class="form-control form-control-sm textarea-resize-none"
+                                      [name]="'shipperDescription'"
+                                      [placeholder]="'Shipper Description'"
+                                      [rows]="6"
+                                      [(ngModel)]="shipperDescription"
+                                      [maxlength]="maxDescriptionLength + 50"
+                                      [disabled]="!(allowedEdit)"
+                                      [class.is-invalid]="submitted && f.form.controls['shipperDescription']?.errors"
+                            >
+                          </textarea>
+                          </div>
+                        </div>
+                        <!--                      Consignee Input Section-->
+                        <div class="col-sm-12 col-md-6 my-1">
+                          <div class="form-group">
+                            <label class="form-label" for="consigneeDescription">Consignee
+                              ({{ (maxDescriptionLength + 50) - (consigneeDescription?.length ?? 0) }})</label>
+                            <textarea id="consigneeDescription" class="form-control form-control-sm textarea-resize-none"
+                                      [name]="'consigneeDescription'"
+                                      [placeholder]="'Consignee Description'"
+                                      [rows]="6"
+                                      [(ngModel)]="consigneeDescription"
+                                      [maxlength]="maxDescriptionLength + 50"
+                                      [disabled]="!(allowedEdit)"
+                                      [class.is-invalid]="submitted && f.form.controls['consigneeDescription']?.errors"
+                            >
+                          </textarea>
+                          </div>
+                        </div>
+
+                        <!--                      Place of Receipt Input Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="placeOfReceiptLocationData">Place of Receipt</label>
+                          <div class="input-group">
+                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                              <i class="bi bi-geo-alt"></i>
+                            </button>
+                            <input type="text" id="placeOfReceiptLocationData"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'placeOfReceiptLocationData'"
+                                   [ngModel]="getPlaceOfReceiptLocation()"
+                                   [ngbTypeahead]="typeaheadSetPlaceOfReceiptLocation"
+                                   [resultTemplate]="rtConsigneeLocation"
+                                   [readOnly]="false"
+                                   [editable]="!(allowedEdit)"
+                                   [disabled]="!(allowedEdit)"
+                                   (selectItem)="selectItemPlaceOfReceiptLocationChanged($event)"
+                                   (focusout)="focusoutPlaceOfReceiptLocation()"
+                                   [placeholder]="'Place Of Receipt Location'"
+                                   [required]="showValidation"
+                                   [class.is-invalid]="submitted && f.form.controls['placeOfReceiptLocationData']?.errors"/>
+                            @if (placeOfReceiptLocationData && placeOfReceiptLocationData?.country?.countryId && allowedEdit) {
+                              <span role="button" class="close-icon-typeahead badge"
+                                    (click)="resetPlaceOfReceiptLocationSelection()">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                            }
+                            <button type="button"
+                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                    [disabled]="!(allowedEdit)"
+                                    (click)="buttonSelectPlaceOfReceiptLocationClicked()"
+                                    [tabIndex]="'-1'">
+                              <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <!--                      Port/Site of loading Input Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="portOfLoading">Port/Site of Loading</label>
+                          <div class="input-group">
+                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                              <i class="bi bi-geo-alt"></i>
+                            </button>
+                            <input type="text" id="portOfLoading" [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'portOfLoading'"
+                                   [ngModel]="portOfLoading && portOfLoading.country ? (portOfLoading?.province?.provinceTitle + ',' + portOfLoading?.country?.countryTitle).toUpperCase() : null"
+                                   [ngbTypeahead]="typeaheadSetPortOfLoading"
+                                   [resultTemplate]="rtCompanySite"
+                                   [readOnly]="false"
+                                   [editable]="!(allowedEdit)"
+                                   [disabled]="!(allowedEdit)"
+                                   (selectItem)="selectItemPortOfLoadingChanged($event)"
+                                   (focusout)="focusoutPortOfLoading()"
+                                   [placeholder]="'Site'"
+                                   [required]="showValidation"
+                                   [class.is-invalid]="submitted && f.form.controls['portOfLoading']?.errors"/>
+                            @if (portOfLoading && portOfLoading.siteId && allowedEdit) {
+                              <span role="button" class="close-icon-typeahead badge"
+                                    (click)="resetPortOfLoadingSelection()">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                            }
+                            <button type="button"
+                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                    [disabled]="!(allowedEdit)"
+                                    (click)="buttonSelectPortOfLoadingClicked()"
+                                    [tabIndex]="'-1'">
+                              <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <!--                      Port/Site of Discharge Input Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="portOfDischarge">Port/Site of Discharge</label>
+                          <div class="input-group">
+                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                              <i class="bi bi-geo-alt"></i>
+                            </button>
+                            <input type="text" id="portOfDischarge" [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'portOfDischarge'"
+                                   [ngModel]="portOfDischarge && portOfDischarge.country && portOfDischarge.province ? (portOfDischarge.province.provinceTitle + ',' + portOfDischarge?.country?.countryTitle).toUpperCase() : null"
+                                   [ngbTypeahead]="typeaheadSetPortOfDischarge"
+                                   [resultTemplate]="rtCompanySite"
+                                   [readOnly]="false"
+                                   [editable]="!(allowedEdit)"
+                                   [disabled]="!(allowedEdit)"
+                                   (selectItem)="selectItemPortOfDischargeChanged($event)"
+                                   (focusout)="focusoutPortOfDischarge()"
+                                   [placeholder]="'Site'"
+                                   [required]="showValidation"
+                                   [class.is-invalid]="submitted && f.form.controls['portOfDischarge']?.errors"/>
+                            @if (portOfDischarge && portOfDischarge.siteId && allowedEdit) {
+                              <span role="button" class="close-icon-typeahead badge"
+                                    (click)="resetPortOfDischargeSelection()">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                            }
+                            <button type="button"
+                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                    [disabled]="!(allowedEdit)"
+                                    (click)="buttonSelectPortOfDischargeClicked()"
+                                    [tabIndex]="'-1'">
+                              <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <!--                      Place of Delivery Input Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="placeOfDeliveryLocationData">Place of Delivery</label>
+                          <div class="input-group">
+                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                              <i class="bi bi-geo-alt"></i>
+                            </button>
+                            <input type="text" id="placeOfDeliveryLocationData"
+                                   [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'placeOfDeliveryLocationData'"
+                                   [ngModel]="getPlaceOfDeliveryLocation()"
+                                   [ngbTypeahead]="typeaheadSetPlaceOfDeliveryLocation"
+                                   [resultTemplate]="rtConsigneeLocation"
+                                   [readOnly]="false"
+                                   [editable]="!(allowedEdit)"
+                                   [disabled]="!(allowedEdit)"
+                                   (selectItem)="selectItemPlaceOfDeliveryLocationChanged($event)"
+                                   (focusout)="focusoutPlaceOfDeliveryLocation()"
+                                   [placeholder]="'Place Of Delivery Location'"
+                                   [required]="showValidation"
+                                   [class.is-invalid]="submitted && f.form.controls['placeOfDeliveryLocationData']?.errors"/>
+                            @if (placeOfDeliveryLocationData && placeOfDeliveryLocationData?.country?.countryId && allowedEdit) {
+                              <span role="button" class="close-icon-typeahead badge"
+                                    (click)="resetPlaceOfDeliveryLocationSelection()">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                            }
+                            <button type="button"
+                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                    [disabled]="!(allowedEdit)"
+                                    (click)="buttonSelectPlaceOfDeliveryLocationClicked()"
+                                    [tabIndex]="'-1'">
+                              <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                          </div>
+                        </div>
+
+                        <!--                      Notify Party Input Section-->
+                        <div class="col-12 my-1">
+                          <div class="form-group">
+                            <div class="d-flex justify-content-between align-items-bottom">
+                              <label class="form-label" for="notifyDescription">Notify Party
+                                ({{ (maxDescriptionLength) - (notifyDescription?.length ?? 0) }})</label>
+                              @if (customer && customer.customerId) {
+                                <div class="d-flex justify-content-between">
+                                  <div class="form-check ">
+                                    <input class="form-check-input" type="checkbox" id="copyFromConsignee"
+                                           [disabled]="!(allowedEdit)" name="copyFromConsignee"
+                                           [(ngModel)]="copyFromConsignee"
+                                           (click)="onNotifyPartyCheckboxClick('consignee', $event)">
+                                    <label class="form-check-label m-0"
+                                           for="copyFromConsignee"><small>Consignee</small></label>
+                                  </div>
+                                </div>
+                              }
+                            </div>
+                            <textarea id="notifyDescription" class="form-control form-control-sm textarea-resize-none"
+                                      [name]="'notifyDescription'"
+                                      [placeholder]="'same as Consignee'"
+                                      [rows]="6"
+                                      [(ngModel)]="notifyDescription"
+                                      [maxlength]="maxDescriptionLength"
+                                      [disabled]="!(allowedEdit)"
+                                      [class.is-invalid]="submitted && f.form.controls['notifyDescription']?.errors"
+                            >
+                          </textarea>
+                          </div>
+                        </div>
+
+                      </div>
+
+                      <hr>
+                      <!--                    Remark Section-->
+                      <div class="row">
+
+                        <label class="form-label h6 text-primary my-2">Remark</label>
+
+                        <!--                      Shipping Mark Input Section-->
+                        <div class="col-sm-12 col-md-6 my-1">
+                          <div class="form-group">
+                            <label class="form-label" for="shippingMark">Shipping Mark
+                              ({{ (maxDescriptionLength + 250) - (shippingMark?.length ?? 0) }})</label>
+                            <textarea id="shippingMark" class="form-control form-control-sm textarea-resize-none"
+                                      [name]="'shippingMark'"
+                                      [placeholder]="'Shipper Mark'"
+                                      [rows]="6"
+                                      [(ngModel)]="shippingMark"
+                                      [maxlength]="maxDescriptionLength + 250"
+                                      [disabled]="!(allowedEdit)"
+                                      [class.is-invalid]="submitted && f.form.controls['shippingMark']?.errors">
+                          </textarea>
+                          </div>
+                        </div>
+                        <!--                      Cargo Remark Input Section-->
+                        <div class="col-sm-12 col-md-6 my-1">
+                          <div class="form-group">
+                            <label class="form-label" for="shipmentRemark">Description
+                              ({{ (maxDescriptionLength + 250) - (shipmentRemark?.length ?? 0) }})</label>
+                            <textarea id="shipmentRemark" class="form-control form-control-sm textarea-resize-none"
+                                      [name]="'shipmentRemark'"
+                                      [placeholder]="'Shipment Remark'"
+                                      [rows]="6"
+                                      [(ngModel)]="shipmentRemark"
+                                      [maxlength]="maxDescriptionLength + 250"
+                                      [disabled]="!(allowedEdit)"
+                                      [class.is-invalid]="submitted && f.form.controls['shipmentRemark']?.errors">
+                          </textarea>
+                          </div>
+                        </div>
+                        <!--                      Description Input Section-->
+                        <div class="col-12 my-1">
+                          <div class="form-group">
+                            <label class="form-label" for="shippingDescription">Description to Attach Sheet</label>
+                            <textarea id="shippingDescription" class="form-control form-control-sm textarea-resize-none"
+                                      [name]="'shippingDescription'"
+                                      [placeholder]="'Description'"
+                                      [rows]="6"
+                                      [(ngModel)]="shippingDescription"
+                                      [disabled]="!(allowedEdit)"
+                                      [class.is-invalid]="submitted && f.form.controls['shippingDescription']?.errors">
+                          </textarea>
+                          </div>
+                        </div>
+
+                      </div>
+
+                      <hr>
+
+                      <!--                    Billing Section-->
+                      <div class="row">
+                        <label class="form-label h6 text-primary my-2">Billing</label>
+
+                        <!--                      Currency Input Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="companyCurrency">Currency</label>
+                          <div class="input-group">
+                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                              <i class="bi bi-currency-exchange"></i>
+                            </button>
+                            <input type="text" id="companyCurrency" [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'companyCurrency'"
+                                   [ngModel]="companyCurrency && companyCurrency.currencyCode ? companyCurrency.currencyCode : null"
+                                   [ngbTypeahead]="typeaheadSetCompanyCurrency"
+                                   [resultTemplate]="rtCompanyCurrency"
+                                   [readOnly]="false"
+                                   [editable]="!(allowedEdit)"
+                                   [disabled]="!(allowedEdit)"
+                                   (selectItem)="selectItemCompanyCurrencyChanged($event)"
+                                   (focusout)="focusoutCompanyCurrency()"
+                                   [placeholder]="'Currency'"
+                                   [required]="showValidation"
+                                   [class.is-invalid]="submitted && f.form.controls['companyCurrency']?.errors"/>
+                            @if (companyCurrency && companyCurrency.currencyId && allowedEdit) {
+                              <span role="button" class="close-icon-typeahead badge"
+                                    (click)="resetCompanyCurrencySelection()">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                            }
+                            <button type="button"
+                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                    [disabled]="!(allowedEdit)"
+                                    (click)="buttonSelectCompanyCurrencyClicked()"
+                                    [tabIndex]="'-1'">
+                              <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <!--                      Payment Method Input Section-->
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="paymentMethod">Payment Method</label>
+                          <div class="input-group">
+                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                              <i class="bi bi-cash-coin"></i>
+                            </button>
+                            <input type="text" id="paymentMethod" [class]="'form-control form-control-sm pe-4'"
+                                   [name]="'paymentMethod'"
+                                   [ngModel]="paymentMethod && paymentMethod.paymentMethodTitle ? paymentMethod.paymentMethodTitle : null"
+                                   [ngbTypeahead]="typeaheadSetCompanyPaymentMethod"
+                                   [resultTemplate]="rtPaymentMethod"
+                                   [readOnly]="false"
+                                   [editable]="!(allowedEdit)"
+                                   [disabled]="!(allowedEdit)"
+                                   (selectItem)="selectItemCompanyPaymentMethodChanged($event)"
+                                   (focusout)="focusoutCompanyPaymentMethod()"
+                                   [placeholder]="'Payment Method'"
+                                   [required]="showValidation"
+                                   [class.is-invalid]="submitted && f.form.controls['paymentMethod']?.errors"/>
+                            @if (paymentMethod && paymentMethod.companyPaymentMethodId && allowedEdit) {
+                              <span role="button" class="close-icon-typeahead badge"
+                                    (click)="resetCompanyPaymentMethodSelection()">
+                                                                <i class="bi bi-x-lg"></i>
+                                                            </span>
+                            }
+                            <button type="button"
+                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                    [disabled]="!(allowedEdit)"
+                                    (click)="buttonSelectCompanyPaymentMethodClicked()"
+                                    [tabIndex]="'-1'">
+                              <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="col-sm-6 col-md-2 my-1" *ngIf="shipmentId">
+                          <label class="form-label" for="issuedBill">Issued Bill</label>
+                          <div class="form-check mb-3">
+                            <input id="issuedBill"
+                                   type="checkbox"
+                                   class="form-check-input"
+                                   [disabled]="!(allowedEdit) || issuedBillStatus"
+                                   name="enable status"
+                                   [(ngModel)]="issuedBillStatus"
+                                   (click)="onIssuedBillChange($event)">
+                            <label for="issuedBill"
+                                   [ngClass]="issuedBillStatus ? 'bg-success px-1 rounded text-white' : ''"
+                                   class="form-check-label">{{ issuedBillStatus ? 'Issued Bill' : 'Issue Bill' }}</label>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-12 my-2" *ngIf="showValidation">
+                          <div
+                            class="alert alert-warning d-flex flex-wrap gap-2 align-items-center p-2 font-size-10 border border-warning">
+                          <span *ngIf="!shippingService?.shippingServiceId"
+                                class="bg-warning text-white rounded px-2 py-1">Service</span>
+                            <span *ngIf="!consigneeLocationData?.country?.countryId"
+                                  class="bg-warning text-white rounded px-2 py-1">Origin</span>
+                            <span *ngIf="!companyCurrency?.currencyId" class="bg-warning text-white rounded px-2 py-1">Currency</span>
+                            <span *ngIf="!customer?.customerId"
+                                  class="bg-warning text-white rounded px-2 py-1">Customer</span>
+                            <span *ngIf="rowRouteData?.length <= 0" class="bg-warning text-white rounded px-2 py-1">Route Info</span>
+                            <span *ngIf="hblNumber?.length <= 0" class="bg-warning text-white rounded px-2 py-1">HBL Number</span>
+                            <span *ngIf="!shipperLocationData?.country?.countryId"
+                                  class="bg-warning text-white rounded px-2 py-1">Destination</span>
+                            <span *ngIf="!shippingTerm?.shippingTermStatusId"
+                                  class="bg-warning text-white rounded px-2 py-1">Shipping Term</span>
+                            <span *ngIf="!paymentMethod?.paymentMethodTitle"
+                                  class="bg-warning text-white rounded px-2 py-1">Payment Method</span>
+                            <span *ngIf="rowContainerData?.length <= 0" class="bg-warning text-white rounded px-2 py-1">Container Info</span>
+                            <span *ngIf="!placeOfReceiptLocationData?.country?.countryId"
+                                  class="bg-warning text-white rounded px-2 py-1">Place Of Receipt</span>
+                            <span *ngIf="!placeOfDeliveryLocationData?.country?.countryId"
+                                  class="bg-warning text-white rounded px-2 py-1">Place of Delivery</span>
+                            <span *ngIf="!portOfLoading?.siteId" class="bg-warning text-white rounded px-2 py-1">Port/Site of Loading</span>
+                            <span *ngIf="!portOfDischarge?.siteId" class="bg-warning text-white rounded px-2 py-1">Port/Site of Discharge</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <hr>
+                      <!--                    Authorize Section-->
+                      <div class="row"
+                           *ngIf="issuedBillStatus && shippingService?.shippingServiceTitle.includes('Import')">
+                        <label class="form-label h6 text-primary my-2">Authorization Letter</label>
+
+                        <div class="col-sm-6 col-md-2 my-1">
+                          <label class="form-label" for="authorization">Authorize Status</label>
+                          <div class="form-check mb-3">
+                            <input id="authorization"
+                                   type="checkbox"
+                                   class="form-check-input"
+                                   [disabled]="!(allowedEdit) || authorizationStatus"
+                                   name="authorization status"
+                                   [(ngModel)]="authorizationStatus"
+                                   (click)="onAuthorizationChange($event)">
+                            <label for="authorization"
+                                   [ngClass]="authorizationStatus ? 'bg-success px-1 rounded text-white' : ''"
+                                   class="form-check-label">{{ authorizationStatus ? 'Authorized' : 'Authorize' }}</label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <hr>
+                      <!--                    Container Section-->
+                      <div class="row">
+                        <label class="form-label h6 text-primary my-2">Container Information</label>
+                        <div class="row">
+                          <div class="d-flex flex-wrap align-items-end justify-content-between my-2">
+                            <div class="col-12 col-md-3  my-1">
+                              <label class="form-label" for="uom">UOM</label>
+                              <div class="input-group">
+                                <input type="text" id="uom" class="form-control form-control-sm pe-4"
+                                       name="uom"
+                                       [ngModel]="uom && uom.uomTitle ? uom.uomTitle : null"
+                                       [ngbTypeahead]="typeaheadSetUom"
+                                       [resultTemplate]="rtUom"
+                                       [readOnly]="false"
+                                       [editable]="!(allowedEdit)"
+                                       [disabled]="!(allowedEdit)"
+                                       (selectItem)="selectItemUomChanged($event)"
+                                       (focusout)="focusoutUom()"
+                                       placeholder="UOM"
+                                       [class.is-invalid]="submitted && f.form.controls['uom']?.errors"/>
+                                <span *ngIf="uom && uom.uomId && allowedEdit && rowContainerData.length === 0"
+                                      role="button"
+                                      class="close-icon-typeahead badge"
+                                      (click)="resetUomSelection()">
+                                  <i class="bi bi-x-lg"></i>
+                              </span>
+                                <button type="button" class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                                        [disabled]="!(allowedEdit)"
+                                        (click)="buttonSelectUomClicked()"
+                                        tabindex="-1">
+                                  <i class="bi bi-three-dots-vertical"></i>
+                                </button>
+                              </div>
+                            </div>
+                            <div class="col-12 col-md-6 my-1 text-end ">
+                              <div class="d-flex align-items-center justify-content-end gap-2">
+                                <button type="button" class="btn btn-primary btn-sm "
+                                        [disabled]="!allowedEdit || !uom?.uomId"
+                                        (click)="batchAddContainerAction()">
+                                  <i class="bi bi-plus-lg"></i> Batch Add
+                                </button>
+                                <button type="button" class="btn btn-primary btn-sm "
+                                        [disabled]="!allowedEdit || !uom?.uomId"
+                                        (click)="addContainerAction()">
+                                  <i class="bi bi-plus-lg"></i> Add
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <one-grid
+                            [ngStyle]="{ 'height': 200 + 'px' }"
+                            [defaultColumnDef]="defaultColumnDef"
+                            [columnDefs]="columnDefs"
+                            [allowedEdit]="allowedEdit"
+                            [submitted]="submitted"
+                            [rowSelection]="'multiple'"
+                            [context]="context"
+                            [rowData]="rowData"
+                            [rowNumber]="true"
+                            [masterDetail]="true"
+                            [detailRowHeight]="detailRowHeight"
+                            [detailCellRendererParams]="detailCellRendererParams"
+                            [groupDefaultExpanded]="groupDefaultExpanded"
+                            (onRowOption)="onModalSelectionChanged($event)"
+                            (onRowAddNew)="onAddNewAction($event)"
+                            (onRowDelete)="onDeleteAction($event)"
+                            (expansionChanged)="onExpansionChanged($event)"
+                            (onGridReady)="onGridReady($event)">
+                          </one-grid>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-template>
+
+                </li>
+                <li [ngbNavItem]="2">
+                  <a ngbNavLink><span class="d-block d-sm-none">
+                                    <i class="bi bi-compass"></i></span>
+                    <span class="d-none d-sm-block">Route</span>
+                  </a>
+
+                  <ng-template ngbNavContent>
+                    <div class="custom-dropdown-typeahead">
+                      <div class="d-flex justify-content-end mb-2">
+                        <div class="col-6 col-md-3 text-start">
+                        </div>
+                        <div class="d-flex align-items-center text-end">
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm px-2 me-1'"
+                                  [disabled]="!(shipmentId)"
+                                  (click)="addShipmentRouteAction()">
+                            <i class="bi bi-plus-lg"></i>
+                          </button>
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm px-2'"
+                                  [disabled]="!(shipmentId)"
+                                  (click)="refreshShipmentCheckPointAction()">
+                            <i class="bi bi-arrow-clockwise"></i>
+                          </button>
+                        </div>
+
+                      </div>
+                      <div class="row">
+                        <one-grid
+                          [ngStyle]="{ 'height': height }"
+                          [defaultColumnDef]="defaultColumnDef"
+                          [columnDefs]="columnRouteDefs"
+                          [allowedEdit]="allowedEdit"
+                          [submitted]="submitted"
+                          [rowSelection]="'multiple'"
+                          [context]="context"
+                          [rowData]="rowRouteData"
+                          [rowNumber]="true"
+                          (onRowGotoDetail)="rowActionSelected($event)"
+                          (onRowOption)="onModalSectionActionChange($event)"
+                          (onRowDelete)="rowActionDeleted($event)"
+                          (onRowGotoList)="routeSelectionChanged($event)"
+                          (onGridReady)="onRouteGridReady($event)">
+                        </one-grid>
+
+                      </div>
+                    </div>
+                  </ng-template>
+
+                </li>
+                <li [ngbNavItem]="3">
+                  <a ngbNavLink><span class="d-block d-sm-none">
+                                    <i class="bi bi-diagram-2"></i></span>
+                    <span class="d-none d-sm-block">Check Point</span>
+                  </a>
+
+                  <ng-template ngbNavContent>
+                    <div class="custom-dropdown-typeahead">
+                      <div class="d-flex justify-content-end mb-2">
+                        <div class="col-6 col-md-3 text-start">
+                        </div>
+                        <div class="d-flex align-items-center text-end">
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm px-2 me-1'"
+                                  [disabled]="!(shipmentId)"
+                                  (click)="updateShipmentCheckPointAction()">
+                            <i class="bi bi-plus-lg"></i>
+                          </button>
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm px-2'"
+                                  [disabled]="!(shipmentId)"
+                                  (click)="refreshShipmentCheckPointAction()">
+                            <i class="bi bi-arrow-clockwise"></i>
+                          </button>
+                        </div>
+
+                      </div>
+
+                      <div class="row">
+                        <one-grid
+                          [ngStyle]="{ height }"
+                          [rowSelection]="'single'"
+                          [defaultColumnDef]="defaultDef"
+                          [columnDefs]="columnCheckPointDefs"
+                          [context]="context"
+                          [rowData]="rowShipmentCheckPointsData"
+                          (onRowGotoDetail)="rowActionSelected($event)"
+                          (onGridReady)="onGridShipmentCheckPointReady($event)">
+                        </one-grid>
+
+                      </div>
+                    </div>
+                  </ng-template>
+
+                </li>
+                <li [ngbNavItem]="4">
+                  <a ngbNavLink><span class="d-block d-sm-none">
+                                    <i class="bi bi-diagram-2"></i></span>
+                    <span class="d-none d-sm-block">Statement Amount</span>
+                  </a>
+
+                  <ng-template ngbNavContent>
+                    <div class="custom-dropdown-typeahead">
+
+                      <div class="d-flex justify-content-between mb-2">
+                        <div class="col-6 col-md-9 text-start">
+                          <label for="form-label pt-2">Total
+                            : {{ grandTotal }}  {{ companyCurrency?.currencyCode ? companyCurrency?.currencyCode : '' }}</label>
+                        </div>
+                        <div class="d-flex text-end">
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm px-2 me-1'"
+                                  [disabled]="!(shipmentId)"
+                                  (click)="updateStatementAmountAction()">
+                            <i class="bi bi-plus"></i>
+                          </button>
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm px-2'"
+                                  [disabled]="!(shipmentId)"
+                                  (click)="refreshCargoStatementAction()">
+                            <i class="bi bi-arrow-clockwise"></i>
+                          </button>
+                        </div>
+
+                      </div>
+
+                      <div class="row">
+
+                        <one-grid
+                          [ngStyle]="{ height }"
+                          [defaultColumnDef]="defaultDef"
+                          [columnDefs]="columnStatementAmountDefs"
+                          [rowSelection]="'single'"
+                          [context]="context"
+                          [rowData]="rowStatementData"
+                          (onRowGotoDetail)="rowActionSelected($event)"
+                          (onGridReady)="onGridStatementReady($event)">
+                        </one-grid>
+
+                      </div>
+                    </div>
+                  </ng-template>
+
+                </li>
+                <li [ngbNavItem]="5">
+                  <a ngbNavLink><span class="d-block d-sm-none">
+                                    <i class="bi bi-compass"></i></span>
+                    <span class="d-none d-sm-block">Advance</span>
+                  </a>
+
+                  <ng-template ngbNavContent>
+                    <div class="custom-dropdown-typeahead">
+
+                      <!--                    Route Information Section-->
+                      <div class="d-flex justify-content-end mb-2">
+                        <div class="col-6 col-md-3 text-start">
+                        </div>
+                        <div class="d-flex align-items-center text-end">
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm px-2 me-1'"
+                                  [disabled]="!(shipmentId)"
+                                  (click)="addAdvanceClearanceAction()">
+                            <i class="bi bi-plus-lg"></i>
+                          </button>
+                          <button type="button"
+                                  [class]="'btn btn-primary btn-sm px-2'"
+                                  [disabled]="!(shipmentId)"
+                                  (click)="refreshShipmentCheckPointAction()">
+                            <i class="bi bi-arrow-clockwise"></i>
+                          </button>
+                        </div>
+
+                      </div>
+                      <div class="row">
+
+                        <one-grid
+                          [ngStyle]="{ 'height': height }"
+                          [defaultColumnDef]="defaultColumnDef"
+                          [columnDefs]="columnAdvanceDefs"
+                          [allowedEdit]="allowedEdit"
+                          [submitted]="submitted"
+                          [rowSelection]="'multiple'"
+                          [context]="context"
+                          [rowData]="rowAdvanceData"
+                          [rowNumber]="true"
+                          (onRowGotoDetail)="rowActionSelected($event)"
+                          (onRowOption)="onModalSectionActionChange($event)"
+                          (onRowDelete)="rowActionDeleted($event)"
+                          (onRowGotoList)="routeSelectionChanged($event)"
+                          (onGridReady)="onRouteGridReady($event)">
+                        </one-grid>
+                      </div>
+
+                    </div>
+                  </ng-template>
+
+                </li>
+                <li [ngbNavItem]="6">
+                  <a ngbNavLink><span class="d-block d-sm-none">
+                                    <i class="bi bi-compass"></i></span>
+                    <span class="d-none d-sm-block">Receive Payment</span>
+                  </a>
+
+                  <ng-template ngbNavContent>
+                    <div class="custom-dropdown-typeahead">
+
+                      <!--                    Route Information Section-->
+                      <div class="row">
+                        <div class="row">
+                          <div class="d-flex align-items-center justify-content-end my-2">
+                            <button type="button"
+                                    class="btn btn-primary btn-sm" [disabled]="!allowedEdit"
+                                    (click)="addRouteAction()">
+                              Add
+                            </button>
+                          </div>
+                        </div>
+                        <div class="row">
+
+                          <one-grid
+                            [ngStyle]="{ 'height': height }"
+                            [defaultColumnDef]="defaultColumnDef"
+                            [columnDefs]="columnReceivePaymentDefs"
+                            [allowedEdit]="allowedEdit"
+                            [submitted]="submitted"
+                            [rowSelection]="'multiple'"
+                            [context]="context"
+                            [rowData]="rowReceivePaymentData"
+                            [rowNumber]="true"
+                            (onRowOption)="onModalSectionActionChange($event)"
+                            (onRowDelete)="rowActionDeleted($event)"
+                            (onRowGotoList)="routeSelectionChanged($event)"
+                            (onGridReady)="onRouteGridReady($event)">
+                          </one-grid>
+                        </div>
+
+                      </div>
+
+                    </div>
+                  </ng-template>
+
+                </li>
+              }
+
+            </ul>
+          </div>
+        </div>
+        <div class="card-body">
+          <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+        </div>
+      </form>
+    </div>
+    <div class="card m-3" *ngIf="shipmentId">
+      <div class="card-header">
+        <div class="row">
+          <div class="col-6 col-md-9 d-flex align-items-center">
+            <h5 class="my-0">Operation</h5>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-sm-6 my-1">
+            <div class="col-sm-12 mb-3">
+              <table>
+                <tbody>
+                <tr>
+                  <td class="pr-3">Created By</td>
+                  <td class="pr-3">:&nbsp;{{ (shipmentData?.createdBy) ? shipmentData?.createdBy?.username : 'N/A' }}
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pr-3">Created Date</td>
+                  <td class="pr-3">
+                    :&nbsp;{{ (shipmentData?.createdAt) ? (shipmentData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pr-3">Updated By</td>
+                  <td class="pr-3">:&nbsp;{{ (shipmentData?.updatedBy) ? shipmentData?.updatedBy?.username : 'N/A' }}
+                  </td>
+                </tr>
+                <tr>
+                  <td class="pr-3">Updated Date</td>
+                  <td class="pr-3">
+                    :&nbsp;{{ (shipmentData?.updatedAt) ? (shipmentData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Fix font Load for printing-->
+<span style="font-family: 'Battambang', system-ui !important; font-weight: 400;"></span>
+<span style="font-family: 'Moul', serif !important;"></span>
+
+<div class="print-area">
+  @if (printAreaStatus === 1 && shipmentId) {
+    <fwf-air-waybill [shipmentBillData]="shipmentBillData"></fwf-air-waybill>
+  } @else if (printAreaStatus === 2 && shipmentId) {
+    <fwf-bill-of-loading [shipmentBillData]="shipmentBillData"></fwf-bill-of-loading>
+  } @else if (printAreaStatus === 3 && shipmentId) {
+    <nissin-bill-of-loading [shipmentBillData]="shipmentBillData"></nissin-bill-of-loading>
+  } @else if (printAreaStatus === 4 && shipmentId) {
+    <american-cargocare-bill-of-loading [shipmentBillData]="shipmentBillData"></american-cargocare-bill-of-loading>
+  } @else if (printAreaStatus === 5 && shipmentId) {
+    <authorize-letter [shipmentBillData]="shipmentBillData"></authorize-letter>
+  }
+</div>

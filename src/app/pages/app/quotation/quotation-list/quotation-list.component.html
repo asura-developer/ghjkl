@@ -1,0 +1,422 @@
+<div class="app-content">
+  <content-header
+    [functionStatus]="1"
+    [title]="'Quotation List'"
+    [newFunctionCode]="'NEWQTT'"
+    [unlockFunctionCode]="'UNLQTT'"
+    [copyFunctionCode]="'CPYQTT'"
+    [saveFunctionCode]="'SAVQTT'"
+    [printFunctionCode]="'PRNQTT'"
+    [deleteFunctionCode]="'DTLQTT'"
+    [importFunctionCode]="'IMPQTT'"
+    [exportFunctionCode]="'EXPQTT'"
+    [unLockPrintFunction]="true"
+    (newAction)="newAction($event)"
+    (printAction)="printAction($event)">
+  </content-header>
+
+  <div class="card m-3 z-index-0">
+    <div class="card-header">
+      <div class="row">
+        <div class="col-6 col-md-9 d-flex align-items-center">
+          <button type="button" class="btn btn-primary btn-sm" (click)="openFilterContent(content)"
+                  [attr.aria-expanded]="!isCollapsed" aria-controls="collapseExample">
+            <i class="bi bi-list-check"></i>
+          </button>
+        </div>
+        <div class="col-6 col-md-3 app-search px-2 py-0">
+          <div class="position-relative">
+            <input type="text" class="form-control" [(ngModel)]="search" (keypress)="searchKeyPressed($event)"
+                   placeholder="{{ '_search' | translate }}...">
+            <button type="button" class="btn btn-soft-link waves-effect" (click)="searchAction()">
+              <i class="fas fa-search" style="color: #949494;"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="row position-relative">
+        <ng-container *ngIf="!isMobileScreen">
+          <div *ngTemplateOutlet="filterContent"></div>
+        </ng-container>
+
+        <ng-template #content let-offcanvas>
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Quotation Filter</h5>
+            <button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss()"></button>
+          </div>
+          <div class="offcanvas-body pt-0">
+            <ng-container *ngTemplateOutlet="filterContent"></ng-container>
+          </div>
+        </ng-template>
+
+        <ng-template #filterContent>
+          <div class="custom-ngb-collapse" [class.position-absolute]="!isMobileScreen">
+            <div class="custom-dropdown-typeahead">
+              <ng-template #rtCustomer let-r="result" let-t="term">
+                <ngb-highlight [result]="r.accountNumber" [term]="t"></ngb-highlight>
+                <ngb-highlight
+                  [result]="r.customerName ? ((r.accountNumber ? ', ' : '') + r.customerName) : null"
+                  [term]="t"></ngb-highlight>
+              </ng-template>
+
+              <ng-template #rtCompanyAgent let-r="result" let-t="term">
+                <ngb-highlight [result]="r.agentCode" [term]="t"></ngb-highlight>
+                <ngb-highlight
+                  [result]="r.agentName ? ((r.agentCode ? ', ' : '') + r.agentName) : null"
+                  [term]="t"></ngb-highlight>
+              </ng-template>
+
+              <ng-template #rtShipmentService let-r="result" let-t="term">
+                <ngb-highlight [result]="r.shipmentServiceCode" [term]="t"></ngb-highlight>
+                <ngb-highlight
+                  [result]="r.shippingServiceTitle ? ((r.shipmentServiceCode ? ', ' : '') + r.shippingServiceTitle) : null"
+                  [term]="t"></ngb-highlight>
+              </ng-template>
+
+              <ng-template #rtSalesmanTeam let-r="result" let-t="term">
+                <ngb-highlight [result]="r.salesReferenceId" [term]="t"></ngb-highlight>
+                <ngb-highlight [result]="r.salesman.fullName ? ((r.salesReferenceId? ', ' : '') + r.salesman.fullName) : null" [term]="t"></ngb-highlight>
+              </ng-template>
+
+              <ng-template #rtUserAuth let-r="result" let-t="term">
+                <ngb-highlight [result]="r.contactPhone" [term]="t"></ngb-highlight>
+                <ngb-highlight [result]="r.username ? ((r.contactPhone ? ', ' : '') + r.username) : null"
+                               [term]="t"></ngb-highlight>
+              </ng-template>
+
+
+              <div [ngStyle]="!isMobileScreen && { 'height': height, 'overflow': 'auto', 'margin-left': '12px' }">
+                <div ngbAccordion #accordion="ngbAccordion">
+                  <div class="custom-ngb-accorddion-item" ngbAccordionItem="generalPanel" [collapsed]="false">
+                    <h2 ngbAccordionHeader>
+                      <button ngbAccordionButton>General</button>
+                    </h2>
+                    <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                      <div class="p-2" ngbAccordionBody>
+                        <ng-template>
+                          <div class="my-1">
+                            <label class="form-label">Customer</label>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                <i class="bi bi-person"></i>
+                              </button>
+                              <input type="text"
+                                     class="form-control form-control-sm pe-4"
+                                     name="{{ 'customer' }}"
+                                     [ngModel]="customer && customer.customerName ? customer.customerName : null"
+                                     [ngbTypeahead]="typeaheadSetCustomer"
+                                     [resultTemplate]="rtCustomer"
+                                     [readOnly]="false"
+                                     [editable]="true"
+                                     (selectItem)="selectItemCustomerChanged($event)"
+                                     (focusout)="focusoutCustomer()"
+                                     placeholder="Customer"/>
+                              @if (customer && customer.customerId) {
+                                <span role="button" class="close-icon-typeahead badge"
+                                      (click)="resetCustomerSelection()">
+                                                                                              <i class="bi bi-x-lg"></i>
+                                                                                          </span>
+                              }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      [disabled]="(notAllowEdit)"
+                                      (click)="buttonSelectCustomerClicked()">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="my-1">
+                            <label class="form-label">Shipment Service</label>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                <i class="bi bi-link-45deg"></i>
+                              </button>
+                              <input type="text"
+                                     class="form-control form-control-sm pe-4"
+                                     name="{{ 'shipmentServices' }}"
+                                     [ngModel]="shipmentServices && shipmentServices.shippingServiceTitle ? shipmentServices.shippingServiceTitle : null"
+                                     [ngbTypeahead]="typeaheadSetShipmentService"
+                                     [resultTemplate]="rtShipmentService"
+                                     [readOnly]="false"
+                                     [editable]="true"
+                                     (selectItem)="selectItemShipmentServiceChanged($event)"
+                                     (focusout)="focusoutShipmentService()"
+                                     placeholder="Shipment Service"/>
+                              @if (shipmentServices && shipmentServices.shippingServiceId) {
+                                <span role="button" class="close-icon-typeahead badge"
+                                      (click)="resetShipmentServiceSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                              }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      [disabled]="(notAllowEdit)"
+                                      (click)="buttonSelectShipmentServiceClicked()">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="my-1">
+                            <label class="form-label">Sales Reference </label>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                @if (salesmanTeamTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-link-45deg"></i> }
+                              </button>
+                              <input type="text"
+                                     [class]="'form-control form-control-sm pe-4'"
+                                     [name]="'salesmanTeam'"
+                                     [ngModel]="salesmanTeam && salesmanTeam.salesReferenceId ? salesmanTeam.salesReferenceId : null"
+                                     [ngbTypeahead]="typeaheadSetSalesmanTeam"
+                                     [resultTemplate]="rtSalesmanTeam"
+                                     [readOnly]="false"
+                                     [editable]="true"
+                                     (selectItem)="selectItemSalesmanTeamChanged($event)"
+                                     (focusout)="focusoutSalesmanTeam()"
+                                     [placeholder] = "'Sales Reference'" />
+                              @if(salesmanTeam && salesmanTeam.salesReferenceId) {
+                                <span role="button" class="close-icon-typeahead badge" (click)="resetSalesmanTeamSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                              }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      [disabled]="(notAllowEdit)"
+                                      (click)="buttonSelectSalesmanTeamClicked()"
+                                      [tabIndex]="'-1'">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="my-1">
+                            <label class="form-label">Created by </label>
+                            <div class="input-group">
+                              <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                @if (userAuthTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-link-45deg"></i> }
+                              </button>
+                              <input type="text" [class]="'form-control form-control-sm pe-4'"
+                                     [name]="'useAuth'"
+                                     [ngModel]="userAuth && userAuth.username ? userAuth.username : null"
+                                     [ngbTypeahead]="typeaheadSetUserAuth"
+                                     [resultTemplate]="rtUserAuth"
+                                     [readOnly]="false"
+                                     (selectItem)="selectItemUserAuthChanged($event)"
+                                     (focusout)="focusoutUserAuth()"
+                                     [placeholder]="'Check Point'"/>
+                                                        @if (userAuth && userAuth.userAuthId) {
+                                                          <span role="button" class="close-icon-typeahead badge"
+                                                                (click)="resetUserAuthSelection()">
+                                                                                              <i class="bi bi-x-lg"></i>
+                                                                                          </span>
+                                                        }
+                              <button type="button"
+                                      [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                      (click)="buttonSelectUserAuthClicked()"
+                                      [tabIndex]="'-1'">
+                                <i class="bi bi-three-dots-vertical"></i>
+                              </button>
+                            </div>
+                          </div>
+                          <div class="my-1">
+                            <label class="form-label">Quotation Number ({{ quotationNumbers.length ?? 0 }})</label>
+                            <div class="form-control form-control-sm d-flex overflow-auto cs-scrollbar-none px-1">
+                              @if (quotationNumbers && quotationNumbers.length > 0) {
+                                <ul class="d-flex list-unstyled m-0 p-0">
+                                  @for (masterQuoteNumber of quotationNumbers; track masterQuoteNumber) {
+                                    <li class="d-flex bg-light rounded px-1 me-1 cs-white-space-nowrap">
+                                      <a class="text-body" href="javascript:void(0);">{{ masterQuoteNumber }}</a>
+                                      <span role="button" class="tab-close ps-1"
+                                            (click)="removeQuotationNumberTag(masterQuoteNumber)">
+                                                                                <i class="bi bi-x"></i>
+                                                                            </span>
+                                    </li>
+                                  }
+                                </ul>
+                              }
+                              <input type="text"
+                                     name="{{ 'masterQuoteNumber' }}"
+                                     class="border-0 cs-input-tag-width"
+                                     [disabled]="(notAllowEdit)"
+                                     [(ngModel)]="masterQuoteNumber"
+                                     (keydown)="addQuotationNumberTag($event)"
+                                     (paste)="pasteQuotationNumberTag($event)"
+                                     [placeholder]="quotationNumbers.length > 0 ? '' : 'Quotation Number'"/>
+                            </div>
+                          </div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="custom-ngb-accorddion-item" ngbAccordionItem="createDatePanel" [collapsed]="true">
+                    <h2 ngbAccordionHeader>
+                      <button ngbAccordionButton>Create Date</button>
+                    </h2>
+                    <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                      <div class="p-2" ngbAccordionBody>
+                        <ng-template>
+                          <div class="my-1">
+                            <div>
+                              <label class="form-label">From Date</label>
+                              <input type="datetime-local"
+                                     [name]="'createdFromAt'"
+                                     [class]="'form-control form-control-sm'"
+                                     [(ngModel)]="createdFromAt">
+                            </div>
+                          </div>
+                          <div class="my-1">
+                            <div>
+                              <label class="form-label">To Date</label>
+                              <input type="datetime-local"
+                                     [name]="'createdToAt'"
+                                     [class]="'form-control form-control-sm'"
+                                     [(ngModel)]="createdToAt">
+                            </div>
+                          </div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="custom-ngb-accorddion-item" ngbAccordionItem="ActiveDatePanel" [collapsed]="true">
+                    <h2 ngbAccordionHeader>
+                      <button ngbAccordionButton>Active Date</button>
+                    </h2>
+                    <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                      <div class="p-2" ngbAccordionBody>
+                        <ng-template>
+                          <div class="my-1">
+                            <div>
+                              <label class="form-label">From Date</label>
+                              <input type="datetime-local"
+                                     [name]="'activeFromAt'"
+                                     [class]="'form-control form-control-sm'"
+                                     [(ngModel)]="activeFromAt">
+                            </div>
+                          </div>
+                          <div class="my-1">
+                            <div>
+                              <label class="form-label">To Date</label>
+                              <input type="datetime-local"
+                                     [name]="'activeToAt'"
+                                     [class]="'form-control form-control-sm'"
+                                     [(ngModel)]="activeToAt">
+                            </div>
+                          </div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="custom-ngb-accorddion-item" ngbAccordionItem="ExpireDatePanel" [collapsed]="true">
+                    <h2 ngbAccordionHeader>
+                      <button ngbAccordionButton>Expired Date</button>
+                    </h2>
+                    <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                      <div class="p-2" ngbAccordionBody>
+                        <ng-template>
+                          <div class="my-1">
+                            <div>
+                              <label class="form-label">From Date</label>
+                              <input type="datetime-local"
+                                     [name]="'expiredFromAt'"
+                                     [class]="'form-control form-control-sm'"
+                                     [(ngModel)]="expiredFromAt">
+                            </div>
+                          </div>
+                          <div class="my-1">
+                            <div>
+                              <label class="form-label">To Date</label>
+                              <input type="datetime-local"
+                                     [name]="'expiredToAt'"
+                                     [class]="'form-control form-control-sm'"
+                                     [(ngModel)]="expiredToAt">
+                            </div>
+                          </div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="custom-ngb-accorddion-item" ngbAccordionItem="statusPanel" [collapsed]="true">
+                    <h2 ngbAccordionHeader>
+                      <button ngbAccordionButton>Status</button>
+                    </h2>
+                    <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                      <div class="p-2" ngbAccordionBody>
+                        <ng-template>
+                          <div class="my-1">
+                            <label class="form-label">Active & Enable Status</label>
+                            <div class="input-group">
+                              <select class="form-select form-select-sm"
+                                      [name]="'activeStatus'"
+                                      [(ngModel)]="activeStatus"
+                                      (ngModelChange)="onActiveStatusSelectionChanged($event)">
+                                <option *ngFor="let active of activeStatusOption" [value]="active.value">{{active.text}}</option>
+                              </select>
+<!--                              <select class="form-select form-select-sm"-->
+<!--                                      [name]="'enableStatus'"-->
+<!--                                      [(ngModel)]="enableStatus"-->
+<!--                                      (ngModelChange)="onEnableStatusSelectionChanged($event)">-->
+<!--                                <option *ngFor="let enable of enableStatusOption" [value]="enable.value">{{enable.text}}</option>-->
+<!--                              </select>-->
+                            </div>
+                          </div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  [ngClass]="isMobileScreen ? 'w-100': 'accordion-filter-bg position-sticky bottom-0 z-index-10 w-100'">
+                  <div class="btn-group w-100 mt-3">
+                    <button type="button" class="btn btn-primary btn-sm" (click)="searchAction()"><i
+                      class="bi bi-search align-middle"></i>&nbsp;Search
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" (click)="resetAction()"><i
+                      class="bi bi-x align-middle"></i>&nbsp;Reset
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+
+        <div [class.cs-content-filter-active]="!isCollapsed && !isMobileScreen" class="col cs-content-filter">
+
+
+          <one-grid
+            [ngStyle]="{ height }"
+            [defaultColumnDef]="defaultColumnDef"
+            [columnDefs]="columnQuotationDefs"
+            [rowSelection]="'multiple'"
+            [context]="context"
+            [rowData]="rowData"
+            [pagination]="true"
+            [paginate]="paginate"
+            (onRowGotoDetail)="rowActionSelected($event)"
+            (onRowDelete)="rowActionDeleted($event)"
+            (goToFirst)="goToFirst($event)"
+            (goToLast)="goToLast($event)"
+            (goToPrevious)="goToPrevious($event)"
+            (goToNext)="goToNext($event)"
+            (pageSizeChange)="pageSizeChanged($event)"
+            (onGridReady)="onGridReady($event)">
+          </one-grid>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Fix font Load for printing-->
+<span style="font-family: 'Battambang', system-ui !important; font-weight: 400;"></span>
+<span style="font-family: 'Moul', serif !important;"></span>
+
+
+<div class="print-area">
+  @if(printAreaStatus) {
+    <quotation-bill [quotationBillData]="quotationBillData"></quotation-bill>
+  }
+</div>

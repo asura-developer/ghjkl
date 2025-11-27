@@ -1,0 +1,8 @@
+
+<div class="multiple-file-upload rounded" role="button" dragDropFile [class.not-allowed-edit]="!(allowedEdit)" (onFileDropped)="onDropped($event)" (click)="onInputDragDropFileRefClick()">
+    <form enctype="multipart/form-data" class="text-center">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAABw0lEQVR4nO3ZTUsCQRgHcAnqC/kNdnWmSyqhHe3lUN/AunkpyILcW2/QTBYGHergdaOu7clbghXMNyhCoqAmHqPLluPa7jy7wjzwwCIjzM/9zwuYSpkypbcc701q6s2xBRy03/EQjgZA5+lDHmIhHA0A0fvEQziaAGgIRyNAYCB0A4RuBAZA6ERgAYQuBCZA6EBgA4QPkUjAKJ0yAM+8AWkiFKZMhDwToXBlIuSZCIUrEyHPRCj5Earf9mTFdWX5YkPmz5YkaeT7Dc82I80Mp3Ol89JUIgGr7rWcac5Lm1N1M3KfOaKziQHUvVe53NodPvFfELpdrVYnYgf8a/L8p0ktVgDEZtDk/DVonMVIIRYALNicIvPBAfQx0MKOGgC7jSoe/lKNtdh0CR1QvlyPDsDpKTog11xUTnhY+RZzBx1AG4XoAIy+jDXAYuR5rCNkcXqHDoD7TlSL2GbkBB1Qca8i3IWyRXTATv8gWwh/kHH6EMtBBr3m3oR/A8c0P3TyugDQK609db6V2ac4f5KrCq7EFidbowNIbaTrtO6yGCnYjHYD/OrdwLHBrvR+ehIuZnC3gb0dTlhoeP7+LFuEMX99+Qt2tfKgzZwwMAAAAABJRU5ErkJggg==" alt="add-file">
+        <div class="h6 mt-3">{{ title ?? 'Drag & Drop File Here...' }}</div>
+        <input type="file" [multiple]="multiple" [disabled]="!(allowedEdit)" (change)="onChanged($event)" (click)="inputDragDropFileRef.value = ''" #inputDragDropFileRef hidden />
+    </form>
+</div>

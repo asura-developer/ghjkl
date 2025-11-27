@@ -1,0 +1,7 @@
+<div class="one-grid-checkbox one-cell-margin-right">
+    <input type="checkbox"
+        [class.disabled]="(rowNodes | headerCheckboxDisabled:selectionMode:allowedEdit)"
+        [checked]="(rowNodes | headerCheckboxChecked:selectionMode:state)"
+        [indeterminate]="rowNodes | headerCheckboxIndeterminate:selectionMode:state"
+        (change)="toggleSelectionAll($event)"/>
+</div>

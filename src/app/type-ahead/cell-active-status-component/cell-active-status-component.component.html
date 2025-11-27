@@ -1,0 +1,7 @@
+<div class="cell-wrapper">
+    <span class="px-2 py-1 rounded shadow-sm"
+          [ngClass]="{
+              'bg-success text-white': activeStatus === 'Active',
+              'bg-warning text-dark': activeStatus === 'Inactive'
+          }"> {{ activeStatus }} </span>
+</div>

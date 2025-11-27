@@ -1,0 +1,36 @@
+$spacing-small: 5px;
+$spacing-medium: 10px;
+$image-size: 30px;
+$border-radius: 3px;
+$padding-small: 4px 8px;
+$border-radius-small: 8px;
+
+.profile-cell {
+  display: flex;
+  align-items: center;
+  gap: $spacing-small;
+  height: 40px;
+  width: 100%;
+  padding: 3px;
+  .profile-image {
+    min-width: $image-size;
+    height: $image-size;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #74788D;
+  }
+  .profile-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    line-height: 1.5;
+    .profile-name {
+      font-weight: bold;
+      font-size: 10px;
+    }
+    .profile-position {
+      font-size: 10px;
+      color: #74788D;
+    }
+  }
+}

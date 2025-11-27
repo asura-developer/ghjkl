@@ -1,0 +1,307 @@
+@use "ag-grid-community/styles" as ag;
+@include ag.grid-styles((theme: alpine));
+
+.ag-theme-alpine {
+    /* bright green, 10% opacity */
+    // --ag-selected-row-background-color: #deeffe;
+    --ag-selected-row-background-color: rgba(13, 110, 253, 0.1);
+    --ag-odd-row-background-color: var(--#{$prefix}ag-odd-row-background-color);
+    --ag-cell-horizontal-border: solid var(--#{prefix}ag-cell-horizontal-border);
+
+    --ag-header-column-resize-handle-height: 100%;
+    --ag-header-column-resize-handle-width: 1px;
+    --ag-header-column-resize-handle-color: var(--#{prefix}ag-border-color);
+    --ag-icon-size: 18px;
+    --ag-font-size: 11px;
+    --ag-grid-size: 4.5px;
+    --ag-border-color: var(--#{prefix}ag-border-color);
+    --ag-row-border-color: var(--#{prefix}ag-row-border-color);
+    --ag-background-color: var(--#{$prefix}header-bg);
+    --ag-foreground-color: var(--#{$prefix}title-header-color);
+    --ag-header-foreground-color: var(--#{$prefix}title-header-color);
+    --ag-header-background-color: var(--#{$prefix}ag-header-background-color);
+    --ag-font-family: $font-family-sans-serif;
+
+    .ag-menu {
+        background-color: var(--#{$prefix}header-bg);
+    }
+
+    .ag-root-wrapper {
+        border-radius: 0.2rem 0.2rem 0 0;
+    }
+
+    .ag-header-row {
+        font-size: 12px;
+    }
+
+    /* Cell containing dropdown-typeahead component */
+    .ag-cell:has(.custom-dropdown-typeahead) {
+      --ag-internal-padded-row-height: unset;
+      overflow: visible !important;
+      position: relative;
+
+      /* When the dropdown is shown, increase the z-index */
+      &:has(.dropdown-menu.show) {
+        z-index: 2 !important; /* Higher z-index to ensure it's above other elements */
+      }
+    }
+
+    /* Ensure rows with active dropdowns are visible and above other rows */
+    .ag-row:has(.dropdown-menu.show) {
+      overflow: visible !important;
+      z-index: 2 !important;
+    }
+
+    /* Make detail rows have proper stacking context */
+    .ag-details-row {
+      position: relative !important;
+      overflow: visible !important;
+
+      &:has(.dropdown-menu.show) {
+        z-index: 2 !important;
+      }
+    }
+
+    /* Ensure proper z-index for nested-field wrapper */
+    .nested-field {
+      position: relative;
+
+      /* Fix for input-group that might cover the dropdown */
+      .input-group {
+        position: relative;
+        z-index: 1;
+      }
+    }
+
+    // /* Ensure auto-height layout doesn't clip dropdowns */
+    .ag-layout-auto-height {
+      &:has(.dropdown-menu.show) {
+        overflow: visible !important;
+      }
+
+      .ag-center-cols-viewport,
+      .ag-center-cols-clipper,
+      .ag-center-cols-container {
+        &:has(.dropdown-menu.show) {
+          overflow: visible !important;
+        }
+      }
+    }
+
+
+}
+
+.ag-details-row {
+  padding: 0 0 0 calc(var(--ag-grid-size) * 2.5) !important; // only left padding
+  background-color: var(--ag-background-color);
+  position: relative !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  border: none !important;
+
+  &.ag-details-row-auto-height {
+    overflow: visible !important;
+    z-index: auto;
+
+    &:has(.dropdown-menu.show) {
+      z-index: 2 !important;
+    }
+  }
+}
+
+
+.ag-theme-alpine .ag-layout-auto-height .ag-center-cols-viewport, .ag-theme-alpine .ag-layout-auto-height .ag-center-cols-container, .ag-theme-alpine .ag-layout-print .ag-center-cols-viewport, .ag-theme-alpine .ag-layout-print .ag-center-cols-container, .ag-theme-alpine-dark .ag-layout-auto-height .ag-center-cols-viewport, .ag-theme-alpine-dark .ag-layout-auto-height .ag-center-cols-container, .ag-theme-alpine-dark .ag-layout-print .ag-center-cols-viewport, .ag-theme-alpine-dark .ag-layout-print .ag-center-cols-container, .ag-theme-alpine-auto-dark .ag-layout-auto-height .ag-center-cols-viewport, .ag-theme-alpine-auto-dark .ag-layout-auto-height .ag-center-cols-container, .ag-theme-alpine-auto-dark .ag-layout-print .ag-center-cols-viewport, .ag-theme-alpine-auto-dark .ag-layout-print .ag-center-cols-container {
+    min-height: 0px;
+}
+
+.ag-cell:has(.nested-field) {
+
+    padding: 0 !important;
+}
+
+
+.ag-cell {
+
+  &:has(.nested-field input.form-control.is-invalid) {
+      border-color: $form-feedback-invalid-color;
+  }
+
+  .nested-field {
+
+      input.form-control,.input-group>.form-select {
+          border: 1px solid transparent;
+          background-color: transparent;
+
+          &:focus {
+              background-color: $input-bg;
+          }
+          &:nth-of-type(2) {
+            border-left: 1px solid var(--#{prefix}ag-cell-horizontal-border);
+          }
+      }
+      &:has(> .form-control:nth-of-type(2)) {
+        > .form-control:nth-of-type(1):focus {
+          border-right: 1px solid var(--#{prefix}ag-cell-horizontal-border);
+        }
+      }
+      .group-action-btn {
+          position: absolute;
+          right: 8px;
+          height: 100%;
+          z-index: 11;
+
+          .action-btn {
+              padding: 0.18rem 0.5rem;
+              border-radius: 0.15rem;
+              box-shadow: none;
+
+              &.btn-close {
+                  border: none;
+                  font-size: 10px;
+              }
+          }
+      }
+  }
+
+  .nested-field:has(input.form-control:focus) {
+
+      background-color: #{$input-bg};
+  }
+}
+
+.custom-input-group {
+
+    .form-control {
+        padding-left: 1.4rem; border-radius: 0.2rem;
+    }
+
+    .prefix {
+        position: absolute;
+        left: 4px;
+        height: 100%;
+        z-index: 11;
+        display: flex;
+        align-items: center !important;
+
+        button {
+            border-radius: 0.15rem;
+            box-shadow: none;
+        }
+    }
+
+    .suffix {
+        position: absolute;
+        right: 4px;
+        height: 100%;
+        z-index: 11;
+        display: flex;
+        align-items: center;
+
+        button {
+            border-radius: 0.15rem;
+            box-shadow: none;
+        }
+    }
+}
+
+.custom-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-style: none solid solid;
+    border-width: 1px;
+    border-color: var(--#{prefix}ag-cell-horizontal-border);
+    color: var(--#{prefix}text-body);
+    height: calc(6px * 8);
+    border-radius: 0 0 3px 3px;
+    background-color: var(--#{$prefix}card-bg);
+    z-index: 10;
+
+    .paging-page-summary-panel {
+        display: flex;
+        align-items: center;
+        margin: 0 calc(6px * 2);
+
+        .paging-row-summary-panel-number {
+            font-weight: 500;
+        }
+
+        .paging-button,
+        .paging-description {
+            margin: 0 6px;
+        }
+
+        .paging-button {
+            cursor: pointer;
+
+            &.disabled {
+                cursor: default;
+                color: var(--#{$prefix}action-button-disabled);
+            }
+
+            .icon {
+                font-family: agGridAlpine;
+                display: block;
+                speak-as: none;
+
+                &.icon-first {
+                    &::before {
+                        content: "\f116";
+                    }
+                }
+
+                &.icon-previous {
+                    &::before {
+                        content: "\f126";
+                    }
+                }
+
+                &.icon-next {
+                    &::before {
+                        content: "\f120";
+                    }
+                }
+
+                &.icon-last {
+                    &::before {
+                        content: "\f119";
+                    }
+                }
+            }
+        }
+
+        .paging-description {
+            display: flex;
+            align-items: center;
+        }
+    }
+}
+
+// Print Page
+.print-area {
+    display: none;
+}
+
+@media print {
+
+  body * {
+      visibility: hidden;
+  }
+
+  .print-area, .print-area * {
+      visibility: visible;
+  }
+
+  .print-area {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 0;
+  }
+
+  .app-content {
+    display: none;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}

@@ -1,0 +1,166 @@
+<div class="app-content">
+
+    <content-header
+        [functionStatus]="2"
+        [operationStatus]="operationStatus"
+        [id]="customerFileManagerId ?? null"
+        [saved]="saved"
+        [title]="'Document Detail'"
+        [newFunctionCode]="'NEWCDC'"
+        [unlockFunctionCode]=""
+        [copyFunctionCode]="'CPYCDC'"
+        [saveFunctionCode]="'SAVCDC'"
+        [printFunctionCode]="'PRNCDC'"
+        [deleteFunctionCode]="'DTLCDC'"
+        [importFunctionCode]="'IMPCDC'"
+        [exportFunctionCode]="'EXPCDC'"
+        (newAction)="newAction($event)"
+        (saveAction)="saveAction($event)"
+        (unlockAction)="unlockAction($event)">
+    </content-header>
+
+    <div class="container-xl">
+        <div class="card m-3">
+            <form #f="ngForm">
+                <div class="card-header align-items-center d-flex">
+                    <!-- <div class="card-title mb-0 flex-grow-1">
+                        <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                            <i class="bi bi-list-check"></i>
+                        </button>
+                        <span>&nbsp;&nbsp;</span>
+                    </div> -->
+                    
+                    <div class="flex-shrink-0">
+                        <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                            (navChange)="navItemIndexChanged($event)"
+                            class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+                            <li [ngbNavItem]="1">
+                                <a ngbNavLink>
+                                    <span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                                    <span class="d-none d-sm-block">Data</span>
+                                </a>
+                                <ng-template ngbNavContent>
+                                    <div class="custom-dropdown-typeahead">
+                                        <ng-template #rtCustomer let-r="result" let-t="term">
+                                            <ngb-highlight [result]="r.accountNumber" [term]="t"></ngb-highlight>
+                                            <ngb-highlight [result]="r.customerName ? ((r.accountNumber ? ', ' : '') + r.customerName) : null" [term]="t"></ngb-highlight>
+                                        </ng-template>
+                                        
+                                        <div class="row">
+                                            <label class="form-label h6 text-primary my-2">Customer Information</label>
+                                            
+                                            <div class="col-sm-6 col-md-3 my-1">
+                                                <label class="form-label">Customer</label>
+                                                <div class="input-group">
+                                                    <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2" [tabIndex]="'-1'">
+                                                        @if (customerTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-person"></i> }
+                                                    </button>
+                                                    <input type="text"
+                                                        [class]="'form-control form-control-sm pe-4'"
+                                                        [name]="'customer'"
+                                                        [ngModel]="customer && customer.customerName ? customer.customerName : null"
+                                                        [ngbTypeahead]="typeaheadSetCustomer"
+                                                        [resultTemplate]="rtCustomer"
+                                                        [readOnly]="false"
+                                                        [editable]="notAllowEditCustomer"
+                                                        [disabled]="notAllowEditCustomer"
+                                                        (selectItem)="selectItemCustomerChanged($event)"
+                                                        (focusout)="focusoutCustomer()"
+                                                        [placeholder] = "'Customer'"/>
+                                                    @if(customer?.customerId && !notAllowEditCustomer && allowedEdit) {
+                                                        <span role="button" class="close-icon-typeahead badge" (click)="resetCustomerSelection()">
+                                                            <i class="bi bi-x-lg"></i>
+                                                        </span>
+                                                    }
+                                                    <button type="button"
+                                                        [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                        [disabled]="notAllowEditCustomer"
+                                                        (click)="buttonSelectCustomerClicked()"
+                                                        [tabIndex]="'-1'">
+                                                        <i class="bi bi-three-dots-vertical"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <hr>
+                                        <div class="row">
+                                            <div class="d-flex justify-content-between mb-2">
+                                                <label class="form-label h6 text-primary">File Information</label>
+                                                <input type="file" name="fileUpload" [disabled]="!(allowedEdit)" (change)="onFileChanged($event)" (click)="selectFileRef.value = ''" #selectFileRef hidden multiple/>
+                                                <button type="button"
+                                                    [class]="'btn btn-primary btn-sm px-2'"
+                                                    [disabled]="!(allowedEdit)"
+                                                    (click)="selectFileAction()">
+                                                    <i class="bi bi-plus"></i>
+                                                    Select File
+                                                </button>
+                                            </div>
+
+                                            <ag-grid-angular
+                                                [ngStyle]="{'height': height}"
+                                                [class]="'ag-theme-alpine'"
+                                                [context]="context"
+                                                [columnDefs]="columnCustomerDocumentDefs"
+                                                [defaultColDef]="defaultColDef"
+                                                [suppressRowClickSelection]="true"
+                                                [suppressCutToClipboard]="true"
+                                                [enableRangeSelection]="true"
+                                                [suppressClipboardPaste]="true"
+                                                [rowData]="rowCustomerDocumentData"
+                                                [rowSelection]="'single'"
+                                                (gridReady)="onGridCustomerDocumentReady($event)">
+                                            </ag-grid-angular>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card m-3" *ngIf="customerFileManagerId">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-6 col-md-9 d-flex align-items-center">
+                        <h5 class="my-0">Operation</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-6 my-1">
+                        <div class="col-sm-12 mb-3">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td class="pr-3">Created By</td>
+                                        <td class="pr-3">:&nbsp;{{ (customerFileManagerData?.createdBy) ? customerFileManagerData?.createdBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Created Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (customerFileManagerData?.createdAt) ? (customerFileManagerData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated By</td>
+                                        <td class="pr-3">:&nbsp;{{ (customerFileManagerData?.updatedBy) ? customerFileManagerData?.updatedBy?.username : 'N/A' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="pr-3">Updated Date</td>
+                                        <td class="pr-3">:&nbsp;{{ (customerFileManagerData?.updatedAt) ? (customerFileManagerData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

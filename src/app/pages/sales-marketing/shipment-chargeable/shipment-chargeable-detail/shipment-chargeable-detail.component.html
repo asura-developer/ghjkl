@@ -1,0 +1,508 @@
+<div class="app-content">
+
+    <content-header
+          [functionStatus]="2"
+          [operationStatus]="operationStatus"
+          [id]="shipmentChargeableId ?? null"
+          [saved]="saved"
+          [title]="'Chargeable Detail'"
+          [newFunctionCode]=" 'NEWSCHG'"
+          [unlockFunctionCode]="'UNLSCHG'"
+          [copyFunctionCode]="'CPYSCHG'"
+          [saveFunctionCode]="'SAVSCHG'"
+          [printFunctionCode]="'PRNSCHG'"
+          [deleteFunctionCode]="'DTLSCHG'"
+          [importFunctionCode]="'IMPSCHG'"
+          [exportFunctionCode]="'EXPSCHG'"
+          (newAction)="newAction($event)"
+          (saveAction)="saveAction($event)"
+          (unlockAction)="unlockAction($event)">
+      </content-header>
+      <!-- end content-header -->
+    <div class="container-xl">
+      <div class="card m-3">
+        <form #f="ngForm">
+           <!-- card header -->
+          <div class="card-header align-items-center d-flex">
+            <!-- <div class="card-title mb-0 flex-grow-1">
+              <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                <i class="bi bi-list-check"></i>
+              </button>
+              <span>&nbsp;&nbsp;</span>
+            </div> -->
+  
+            <div class="flex-shrink-0">
+              <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                  (navChange)="navItemIndexChanged($event)"
+                  class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+                <li [ngbNavItem]="1">
+                  <a ngbNavLink><span class="d-block d-sm-none">
+                      <i class="fas fa-home"></i></span>
+                    <span class="d-none d-sm-block">Data</span>
+                  </a>
+                  <ng-template ngbNavContent>
+                    <div class="custom-dropdown-typeahead">
+                      <div class="row">
+                        <label class="form-label h6 text-primary my-2">General Information</label>
+  
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label" for="form-label">Shipment Chargeable Code<span class="text-danger">*</span> ({{maxCodeLength - (shipmentChargeableCode?.length ?? 0)}})</label>
+                          <div class="position-relative">
+                            <input type="text"
+                              appInputValidator
+                              [validationType]="'code'"
+                              [name]="'shipmentChargeableCode'"
+                              [class]="'form-control form-control-sm pe-4'"
+                              [disabled]="!(notAllowEdit)"
+                              [(ngModel)]="shipmentChargeableCode"
+                              [placeholder]="'Shipment Chargeable Code'"
+                              [maxlength]="maxCodeLength"
+                              [class.is-invalid]="submitted && f.form.controls['shipmentChargeableCode']?.errors" required/>
+                            @if(shipmentChargeableCode && shipmentChargeableCode.length > 0 && notAllowEdit) {
+                              <span role="button" class="close-icon-input-text badge" (click)="shipmentChargeableCode=''">
+                                  <i class="bi bi-x-lg"></i>
+                              </span>
+                            }
+                          </div>
+                        </div>
+                        
+                        <div class="col-sm-6 col-md-3 my-1">
+                            <label class="form-label">Shipment Chargeable Title<span class="text-danger">*</span> ({{ maxTitleLength - (shipmentChargeableTitle?.length ?? 0)}})</label>
+                            <div class="input-group">
+                                <input type="text"
+                                    [name]="'shipmentChargeableTitle'"
+                                    [class]="'form-control form-control-sm pe-4'"
+                                    [disabled]="!(allowedEdit)"
+                                    [(ngModel)]="shipmentChargeableTitle"
+                                    [placeholder]="'Shipment Chargeable Title'"
+                                    [maxlength]="maxTitleLength"
+                                    [class.is-invalid]="submitted && f.form.controls['shipmentChargeableTitle']?.errors" required/>
+                                @if(shipmentChargeableTitle && shipmentChargeableTitle.length > 0 && allowedEdit) {
+                                    <span role="button" class="close-icon-typeahead badge" (click)="shipmentChargeableTitle=''">
+                                        <i class="bi bi-x-lg"></i>
+                                    </span>
+                                }
+                                <button type="button"
+                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                    [disabled]="!(allowedEdit && shipmentChargeableId)"
+                                    (click)="addTitleLanguageShipmentChargeableTitleAction()"><i class="bi bi-translate"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-md-3 my-1">
+                            <label class="form-label"> Chargeable Status<span class="text-danger">*</span></label>
+
+                            <select class="form-select form-select-sm"
+                                [name]="'chargeableStatus'"
+                                [disabled]="!(allowedEdit)"
+                                [(ngModel)]="chargeableStatus"
+                                (ngModelChange)="chargeableStatusChange($event)"
+                                [class.is-invalid]="submitted && f.form.controls['chargeableStatus']?.errors" required>
+
+                                <option *ngFor="let status of chargeableStatusOptions" [value]="status.value">{{ status.text }}</option>
+                            </select>
+                        </div>
+                      </div>
+                      <hr>
+                      <div class="row">
+                        <label class="form-label h6 text-primary my-2">Single Chargeable</label>
+                        
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">Volume Weight<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                              <button type="button"
+                                [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                > KG = Dimensions / 
+                              </button>
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'sDimensionWeight'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="sDimensionWeight"
+                                  [placeholder]="'Dimension Weight'"
+                                  [class.is-invalid]="submitted && f.form.controls['sDimensionWeight']?.errors" required/>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">CBM Weight<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                              <button type="button"
+                                [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                > m<sup>3</sup> = 
+                              </button>
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'sWeightCbmM3'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="sWeightCbmM3"
+                                  [placeholder]="'Weight CBM'"
+                                  [class.is-invalid]="submitted && f.form.controls['sWeightCbmM3']?.errors" required/>
+                          </div>
+                        </div>
+
+                      </div>
+                      <div class="row">
+                        
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">KG Ceiling Value<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="kgsCeilingValue"
+                                  [placeholder]="'KG Ceiling Value'"
+                                  [class.is-invalid]="submitted && f.form.controls['kgsCeilingValue']?.errors" required/>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">KG Min Charge Value<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'kgsMinChargeValue'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="kgsMinChargeValue"
+                                  [placeholder]="'KG Min Charge Value'"
+                                  [class.is-invalid]="submitted && f.form.controls['kgsMinChargeValue']?.errors" required/>
+                          </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">KG Min Charge Value(PCs)<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                            
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'kgsMinChargeablePcs'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="kgsMinChargeablePcs"
+                                  [placeholder]="'KG Min Chargeable PCs'"
+                                  [class.is-invalid]="submitted && f.form.controls['kgsMinChargeablePcs']?.errors" required/>
+                          </div>
+                        </div>
+
+                      </div>
+                      <div class="row">
+                        
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">CMB Ceiling Value<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                            
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'cbmsCeilingValue'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="cbmsCeilingValue"
+                                  [placeholder]="'CBM Ceiling Value'"
+                                  [class.is-invalid]="submitted && f.form.controls['cbmsCeilingValue']?.errors" required/>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">CBM Min Charge Value<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                            
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'cbmsMinChargeValue'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="cbmsMinChargeValue"
+                                  [placeholder]="'CBM Min Charge Value'"
+                                  [class.is-invalid]="submitted && f.form.controls['cbmsMinChargeValue']?.errors" required/>
+                          </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">CBM Min Charge Value(PCs)<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                            
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'cbmsMinChargeablePcs'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="cbmsMinChargeablePcs"
+                                  [placeholder]="'CBM Min Chargeable PCs'"
+                                  [class.is-invalid]="submitted && f.form.controls['cbmsMinChargeablePcs']?.errors" required/>
+                          </div>
+                        </div>
+
+                      </div>
+                      <hr>
+                      <div class="row">
+                        <label class="form-label h6 text-primary my-2">Console Chargeable</label>
+                        
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">Volume Weight<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                              <button type="button"
+                                [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                > KG = Dimensions / 
+                              </button>
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'cDimensionWeight'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="cDimensionWeight"
+                                  [placeholder]="'Dimension Weight'"
+                                  [class.is-invalid]="submitted && f.form.controls['cDimensionWeight']?.errors" required/>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">CBM Weight<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                              <button type="button"
+                                [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                > m<sup>3</sup> = 
+                              </button>
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'cWeightCbmM3'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="cWeightCbmM3"
+                                  [placeholder]="'Weight CBM'"
+                                  [class.is-invalid]="submitted && f.form.controls['cWeightCbmM3']?.errors" required/>
+                          </div>
+                        </div>
+
+                      </div>
+                      <div class="row">
+                        
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">KG Ceiling Value<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                            
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'kgcCeilingValue'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="kgcCeilingValue"
+                                  [placeholder]="'KG Ceiling Value'"
+                                  [class.is-invalid]="submitted && f.form.controls['kgcCeilingValue']?.errors" required/>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">KG Min Charge Value<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                            
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'kgcMinChargeValue'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="kgcMinChargeValue"
+                                  [placeholder]="'KG Min Charge Value'"
+                                  [class.is-invalid]="submitted && f.form.controls['kgcMinChargeValue']?.errors" required/>
+                          </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">KG Min Charge Value(PCs)<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                            
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'kgcMinChargeablePcs'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="kgcMinChargeablePcs"
+                                  [placeholder]="'KG Min Chargeable PCs'"
+                                  [class.is-invalid]="submitted && f.form.controls['kgcMinChargeablePcs']?.errors" required/>
+
+                          </div>
+                        </div>
+
+                      </div>
+                      <div class="row">
+                        
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">CMB Ceiling Value<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                            
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'cbmcCeilingValue'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="cbmcCeilingValue"
+                                  [placeholder]="'CBM Ceiling Value'"
+                                  [class.is-invalid]="submitted && f.form.controls['cbmcCeilingValue']?.errors" required/>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">CBM Min Charge Value<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                            
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'cbmcMinChargeValue'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="cbmcMinChargeValue"
+                                  [placeholder]="'CBM Min Charge Value'"
+                                  [class.is-invalid]="submitted && f.form.controls['cbmcMinChargeValue']?.errors" required/>
+                          </div>
+                        </div>
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">CBM Min Charge Value(PCs)<span class="text-danger">*</span></label>
+                          
+                          <div class="input-group">
+                            
+                              <input type="text"
+                                  appInputValidator
+                                  [validationType]="'number'"
+                                  [name]="'cbmcMinChargeablePcs'"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="cbmcMinChargeablePcs"
+                                  [placeholder]="'CBM Min Chargeable PCs'"
+                                  [class.is-invalid]="submitted && f.form.controls['cbmcMinChargeablePcs']?.errors" required/>
+                          </div>
+                        </div>
+
+                      </div>
+                      <hr>
+                      <div class="row">
+                        <label class="form-label h6 text-primary my-2">Status</label>
+  
+                        <div class="col-sm-6 col-md-3 my-1">
+                            <div>
+                                <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                                <input type="datetime-local"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)" 
+                                  [name]="'activeAt'"
+                                  [(ngModel)]="activeAt"
+                                  [class.is-invalid]="submitted && f.form.controls['activeAt']?.errors" required/>
+                            </div>
+                        </div>
+  
+                        <div class="col-sm-6 col-md-3 my-1">
+                            <div>
+                                <label class="form-label">Expired Date</label>
+                                <input type="datetime-local"
+                                  [class]="'form-control form-control-sm'"
+                                  [disabled]="!(allowedEdit)"
+                                  [name]="'expireAt'"
+                                  [(ngModel)]="expireAt">
+                            </div>
+                        </div>
+                      </div>
+  
+                      <br>
+                      <div class="row">
+                        <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">Chargeable Status</label>
+                          <div class="form-check mb-3">
+                              <input type="checkbox" id="enableShipmentChargeableStatus"
+                                class="form-check-input"
+                                [disabled]="!(allowedEdit)"
+                                [name]="'enableShipmentChargeableStatus'"
+                                [(ngModel)]="enableStatus">
+                              <label for="enableShipmentChargeableStatus" class="form-check-label">{{ enableStatus ? 'Enabled' : 'Disabled' }}</label>
+                          </div>
+                      </div>
+                      </div>
+                    </div>
+  
+                  </ng-template>
+                </li>
+              </ul>
+            </div>
+  
+          </div>
+          <!-- end card header -->
+  
+          <!-- card-body -->
+          <div class="card-body">
+            <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+          </div>
+          <!-- end card-body -->
+        </form>
+      </div>
+      <!-- operation -->
+      <div class="card m-3" *ngIf="shipmentChargeableId">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-6 col-md-9 d-flex align-items-center">
+                    <h5 class="my-0">Operation</h5>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-sm-6 my-1">
+                    <div class="col-sm-12 mb-3">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td class="pr-3">Created By</td>
+                                    <td class="pr-3">:&nbsp;{{ (shipmentChargeableData?.createdBy) ? shipmentChargeableData?.createdBy?.username : 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="pr-3">Created Date</td>
+                                    <td class="pr-3">:&nbsp;{{ (shipmentChargeableData?.createdAt) ? (shipmentChargeableData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="pr-3">Updated By</td>
+                                    <td class="pr-3">:&nbsp;{{ (shipmentChargeableData?.updatedBy) ? shipmentChargeableData?.updatedBy?.username : 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="pr-3">Updated Date</td>
+                                    <td class="pr-3">:&nbsp;{{ (shipmentChargeableData?.updatedAt) ? (shipmentChargeableData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+      <!-- end operation -->
+
+    </div>
+  </div>
+  

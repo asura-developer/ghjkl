@@ -1,0 +1,120 @@
+$text-color: #101010;
+$bg-color: white;
+
+* {
+  margin: 0;
+  padding: 0;
+  color: $text-color;
+  background-color: $bg-color;
+}
+
+.bill-of-lading {
+  padding: 10mm;
+  width: 210mm;
+  height: 297mm;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  page-break-after: always;
+  break-after: page;
+
+  .header-title {
+    color: #0070DF;
+  }
+
+  table {
+
+    td, th {
+      vertical-align: top;
+      padding: 0.1rem;
+      border: 1px solid $text-color;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+
+    // Borders
+    .border-top-bold td,
+    .border-top-bold th {
+      border-top: 2px solid $text-color !important;
+    }
+
+    .border-bold td,
+    .border-bold th {
+      border-top: 2px solid $text-color !important;
+      border-bottom: 2px solid $text-color !important;
+
+      &:not(.border-start-0) {
+        border-left: 2px solid $text-color !important;
+      }
+
+      &:not(.border-end-0) {
+        border-right: 2px solid $text-color !important;
+      }
+
+      &.border-start-0 {
+        border-left: 0 !important;
+      }
+
+      &.border-end-0 {
+        border-right: 0 !important;
+      }
+
+      &.border-top-0 {
+        border-top: 0 !important;
+      }
+
+      &.border-bottom-0 {
+        border-bottom: 0 !important;
+      }
+    }
+
+    .border-left-bold {
+      border-left: 2px solid $text-color !important;
+    }
+
+    // Text wrapping
+    .text-wrap-break {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+
+    // Width utility classes
+    .width-10 { width: 10%; }
+    .width-12 { width: 12%; }
+    .width-28 { width: 28%; }
+    .width-40 { width: 40%; }
+    .width-50 { width: 50%; }
+
+    // Height utility classes
+    .row-40 { height: 40px; }
+    .row-120 { height: 120px; }
+    .row-300 { height: 300px; }
+
+    // Cell height utility classes
+    .cell-min-height-60 {
+      height: 80px;
+      min-height: 100px;
+      max-height: 100px;
+    }
+  }
+}
+
+.table-bold-border > tbody > tr > td {
+  border: 2px solid $text-color;
+}
+
+.attach-sheet {
+  width: 210mm;
+  height: auto;
+  padding: 10mm;
+
+  table {
+    width: 100%;
+
+    th, td {
+      border: none;
+    }
+  }
+}

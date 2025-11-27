@@ -1,0 +1,236 @@
+<ng-container *ngFor="let item of shipmentBillData">
+  <div class="quotation-container">
+    <div class="header-table" >
+      <table>
+        <colgroup>
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+
+        </colgroup>
+        <tbody>
+        <tr>
+          <td colspan="3">
+            <div class="text-center pt-2">
+              <img src="./assets/images/logos/fwf_logo.png" alt="FWF Logo" class="img-fluid"
+                   style="width: 160px; height: auto;">
+            </div>
+          </td>
+          <td colspan="6">
+            <div class="text-center lh-sm pe-2">
+              <span class="font-size-15 fw-bold" style="font-family: 'Moul', serif !important;">អេហ្វ ដាប់បែលយូ អេហ្វ ហ៊្វុល វែល អេន នីស៊ីន ឡូជីស្ទីក </span><br>
+              <span class="font-size-15 fw-bold">FWF Full Well AND NISSHIN LOGISTICS Co.,Ltd</span><br>
+              <span class="font-size-11 battambang-thin" style="font-family: 'Battambang', system-ui !important; font-weight: 400;">លេខអត្តសញ្ញាណកម្ម អតប (VATTIN) : <span
+                class="font-size-11">L001-100098630</span></span><br>
+              <span class="font-size-10 battambang-thin" style="font-family: 'Battambang', system-ui !important; font-weight: 400;">អាសយដ្ធាន:#អគារ Time Square III ជាន់ទី១០ បន្ទាប់ E.F.G.H.I.J.K</span><br>
+              <span class="font battambang-thin" style="font-family: 'Battambang', system-ui !important; font-weight: 400;">ផ្លូវ ៣១៧ & ៣៥៥ សង្កាត់បឹងកក់១ ខណ្ឌទួលគោក, រាជធានីភ្នំពេញ</span><br>
+              <span class="font-size-10">Address: Building Time Square 3 , 10th Floor, Unit (E to K), St 317 & 355,</span><br>
+              <span class="font-size-10">Sangkat Boeung Kok 1, Khan Toul Kork, Phnom Penh, Cambodia</span><br>
+              <span class="font-size-10">Email : contact&#64;fullwell.biz &nbsp; &nbsp;website : www.fullwell.biz &nbsp;&nbsp; Tel : 855 23 882 528/628 </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="10" class="border-bottom border-black">
+
+          </td>
+        </tr>
+        <tr>
+          <td colspan="10" class="text-center p-3 text-decoration-underline font-size-16 fw-bold">AUTHORIZATION LETTER</td>
+        </tr>
+        <tr class="cell-height">
+          <td colspan="3">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span class="fw-bold text-decoration-underline font-size-14 fw-bold">To Whom It May Concern</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="7" class="fw-bold"></td>
+        </tr>
+        <tr class="cell-height">
+          <td colspan="10" class="font-size-16 fw-bold">FULL WELL AND NISSHIN LOGISTICS CO., LTD</td>
+        </tr>
+        <tr class="cell-height">
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span class=" font-size-12">Give full authorization to</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="8" class="fw-bold">{{item?.authorizationTo}}</td>
+        </tr>
+        <tr class="cell-height">
+          <td colspan="7">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span class=" font-size-12">To take delivery and to do customs clearance and formality for the cargo arrived</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="3" class="fw-bold"></td>
+        </tr>
+        <tr class="cell-height">
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span class="font-size-12" *ngIf="item?.shippingService?.shippingServiceTitle?.includes('Air')">Flight </span>
+              <span class="font-size-12" *ngIf="item?.shippingService?.shippingServiceTitle?.includes('Land') || item?.shippingService?.shippingServiceTitle?.includes('Sea')">Vessel </span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="8" class="fw-bold">{{item?.shipmentRoute?.vesselName}}</td>
+        </tr>
+        <tr *ngIf="item?.shippingService?.shippingServiceTitle?.includes('Land') || item?.shippingService?.shippingServiceTitle?.includes('Sea')" class="cell-height">
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span class="font-size-12">Voyage </span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="8" class="fw-bold">{{item?.shipmentRoute?.voyageNumber}}</td>
+        </tr>
+        <tr class="cell-height">
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span class=" font-size-12">Arrival date</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="8" class="fw-bold">{{ item?.shipmentRoute?.etaAt | date: 'dd-MMM-yyyy' }}</td>
+        </tr>
+        <tr class="cell-height">
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span class="font-size-12" *ngIf="item?.shippingService?.shippingServiceTitle?.includes('Air')">MAWB No </span>
+              <span class="font-size-12" *ngIf="item?.shippingService?.shippingServiceTitle?.includes('Land') || item?.shippingService?.shippingServiceTitle?.includes('Sea')">MBL No </span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="8" class="fw-bold">{{item?.mblNumber}}</td>
+        </tr>
+        <tr class="cell-height">
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span class="font-size-12" *ngIf="item?.shippingService?.shippingServiceTitle?.includes('Air')">HAWB No </span>
+              <span class="font-size-12" *ngIf="item?.shippingService?.shippingServiceTitle?.includes('Land') || item?.shippingService?.shippingServiceTitle?.includes('Sea')">HBL No </span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="8" class="fw-bold">{{item?.hblNumber}}</td>
+        </tr>
+        <tr class="cell-height">
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span class=" font-size-12">Volume </span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="8" class="fw-bold">{{getContainerSizeSummary()}}</td>
+        </tr>
+        <tr class="cell-height" *ngIf="item?.shippingService?.shippingServiceTitle?.includes('Land') || item?.shippingService?.shippingServiceTitle?.includes('Sea')">
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span class=" font-size-12">Containers No</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="8" class="fw-bold">{{ getContainerNumbers(item?.shipmentContainers) }}</td>
+        </tr>
+        <tr class="cell-height" *ngIf="item?.shippingService?.shippingServiceTitle?.includes('Air')">
+          <td colspan="2">
+            <div class="d-flex flex-row justify-content-between align-items-center">
+              <span class=" font-size-12">Gross Weight</span>
+              <span>:</span>
+            </div>
+          </td>
+          <td colspan="8" class="fw-bold">{{item?.totalWeight.toFixed(2)}} KGS</td>
+        </tr>
+        <tr class="cell-height">
+          <td colspan="10">Therefore, please kindly release cargo to consignee accordingly.</td>
+        </tr>
+        <tr class="cell-height">
+          <td colspan="10">Thank you for your kind co-operation.</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="signature-section pt-5">
+      <table>
+        <colgroup>
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+          <col class="col-width-10">
+        </colgroup>
+        <tbody>
+
+        <tr>
+          <td colspan="4"></td>
+          <td colspan="2"></td>
+          <td colspan="4"><span class="fw-bold font-size-13">{{item?.authorizationBranch?.province?.provinceTitle}}</span>  {{item?.authorizationAr | date: 'dd/MMM/yyyy' }}</td>
+        </tr>
+
+        <tr>
+          <td colspan="4"></td>
+          <td colspan="2"></td>
+          <td colspan="4">Signature</td>
+        </tr>
+
+        <tr>
+          <td colspan="4" ></td>
+          <td colspan="2" ></td>
+          <td colspan="4"> &nbsp;</td>
+        </tr>
+
+        <tr>
+          <td colspan="4" ></td>
+          <td colspan="2" ></td>
+          <td colspan="4"> &nbsp;</td>
+        </tr>
+
+        <tr>
+          <td colspan="4" ></td>
+          <td colspan="2" ></td>
+          <td colspan="4"> &nbsp;</td>
+        </tr>
+        <tr>
+          <td colspan="4" ></td>
+          <td colspan="2" ></td>
+          <td colspan="4"> &nbsp;</td>
+        </tr>
+        <tr>
+          <td colspan="4" ></td>
+          <td colspan="2" ></td>
+          <td colspan="4"> &nbsp;</td>
+        </tr>
+
+        <tr>
+          <td colspan="4">
+          </td>
+          <td colspan="2"></td>
+          <td colspan="4">
+            <hr class="border-2">
+          </td>
+        </tr>
+
+        <tr>
+          <td colspan="4" class="fw-bold"></td>
+          <td colspan="2"></td>
+          <td colspan="4" class="fw-bold">{{item?.authorizationBy?.fullName}}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ng-container>

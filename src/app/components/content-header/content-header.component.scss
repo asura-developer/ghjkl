@@ -1,0 +1,59 @@
+.content-header {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+
+  .d-flex {
+    min-width: 0;
+  }
+
+  // Button group styling
+  .btn-group {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+
+    .btn {
+      min-width: 36px;
+    }
+  }
+
+  .search-container {
+    min-width: 200px;
+    max-width: 400px;
+    width: 100%;
+    //margin-right: 500px;
+    margin: auto;
+    text-align: end;
+
+    input[type="text"] {
+      padding-right: 30px; // Make room for clear button
+      transition: all 0.2s ease-in-out;
+
+      &:focus {
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+        border-color: #86b7fe;
+      }
+
+      &::placeholder {
+        color: #6c757d;
+        font-style: italic;
+      }
+    }
+
+    .btn-link {
+      text-decoration: none;
+      padding: 0.25rem 0.5rem;
+      margin-right: 0.25rem;
+
+      &:hover {
+        i {
+          color: #dc3545 !important;
+        }
+      }
+
+      &:focus {
+        box-shadow: none;
+      }
+    }
+  }
+}

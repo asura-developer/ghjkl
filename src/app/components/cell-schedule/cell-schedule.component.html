@@ -1,0 +1,11 @@
+<div class="gradient-background">
+  <div *ngIf="workingSchedule && workingSchedule.workingTimes">
+    <li class="lh-sm" *ngFor="let workingTime of workingSchedule.workingTimes"
+        [ngStyle]="{'color': workingTime.color, '--marker-color': workingTime.colorMarker}">
+      {{ workingTime.timetableTitle }}
+    </li>
+  </div>
+  <div *ngIf="!workingSchedule.workingTimes || workingSchedule.workingTimes.length === 0">
+    No schedule available.
+  </div>
+</div>

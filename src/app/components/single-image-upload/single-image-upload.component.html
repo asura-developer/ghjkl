@@ -1,0 +1,18 @@
+<form enctype="multipart/form-data">
+    <div class="card shadow-sm p-1 rounded">
+        <div [class]="ratio + ' cs-single-image-upload rounded'" [style.cursor]="disabled ? '' : 'pointer'" (click)="onInputRefClick()">
+            <div [ngClass]="!file?.fileUrl && ['d-flex justify-content-center align-items-center']">
+                <img [ngClass]="file?.fileUrl ? ['rounded shadow-sm w-100 h-100'] : ['w-25']"
+                    [ngStyle]="{ objectFit: 'cover' }"
+                    [src]="file?.fileUrl ?? '../../../assets/images/image-icon-bg.png'" 
+                    [alt]="'Image not found!'"/>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" [name]="'singleImageUpload'" class="form-control" accept="image/*" [disabled]="disabled" (change)="onChange($event)" hidden #inputRef/>
+
+    @if (!hideButton) {
+        <button type="button" class="btn btn-sm btn-primary mt-2" (click)="onInputRefClick()" [disabled]="disabled"><i class="bi bi-card-image me-2"></i>Select Image</button>
+    }
+</form>

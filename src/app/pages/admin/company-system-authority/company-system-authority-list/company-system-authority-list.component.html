@@ -1,0 +1,203 @@
+<div class="app-content">
+    <content-header
+        [functionStatus]="1"
+        [title]="'System Authority List'"
+        [unlockFunctionCode]="'UNLCSA'"
+        [copyFunctionCode]="'CPYCSA'"
+        [saveFunctionCode]="'SAVCSA'"
+        [printFunctionCode]="'PRNCSA'"
+        [deleteFunctionCode]="'DTLCSA'"
+        [importFunctionCode]="'IMPCSA'"
+        [exportFunctionCode]="'EXPCSA'"
+        (newAction)="newAction($event)">
+    </content-header>
+
+    <div class="card m-3 z-index-0">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-6 col-md-9 d-flex align-items-center">
+                    <button type="button" class="btn btn-primary btn-sm" (click)="openFilterContent(content)" [attr.aria-expanded]="!isCollapsed" aria-controls="collapseExample">
+                        <i class="bi bi-list-check"></i>
+                    </button>
+                </div>
+                <div class="col-6 col-md-3 app-search px-2 py-0">
+                    <div class="position-relative">
+                        <input type="text" class="form-control" [(ngModel)]="search" (keypress)="searchKeyPressed($event)" placeholder="{{ '_search' | translate }}...">
+                        <button type="button" class="btn btn-soft-link waves-effect" (click)="searchAction()">
+                            <i class="fas fa-search" style="color: #949494;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="row position-relative">
+                <ng-container *ngIf="!isMobileScreen">
+                    <div *ngTemplateOutlet="filterContent"></div>
+                </ng-container>
+
+                <ng-template #content let-offcanvas>
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title">System Authority Filter</h5>
+                        <button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss()"></button>
+                    </div>
+                    <div class="offcanvas-body pt-0">
+                        <ng-container *ngTemplateOutlet="filterContent"></ng-container>
+                    </div>
+                </ng-template>
+
+                <ng-template #filterContent>
+                    <div class="custom-ngb-collapse " [class.position-absolute]="!isMobileScreen">
+                        <div class="custom-dropdown-typeahead">
+
+                            <ng-template #rtCompanySystemModule let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.systemModuleCode" [term]="t"></ngb-highlight>
+                                <ngb-highlight [result]="r.moduleTitle ? ((r.systemModuleCode ? ', ' : '') + r.moduleTitle) : null" [term]="t"></ngb-highlight>
+                            </ng-template>
+
+                            <div class="cs-scrollbar-none" [ngStyle]="!isMobileScreen && { 'height': height, 'overflow': 'auto', 'margin-left': '12px' }">
+                                <div ngbAccordion #accordion="ngbAccordion">
+                                    <div class="custom-ngb-accorddion-item" ngbAccordionItem="generalPanel" [collapsed]="false">
+                                        <h2 ngbAccordionHeader>
+                                            <button ngbAccordionButton>General</button>
+                                        </h2>
+                                        <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                                            <div class="p-2" ngbAccordionBody>
+                                                <ng-template>
+                                                    <div class="my-1">
+                                                        <label class="form-label">System Mobule</label>
+
+                                                        <div class="input-group">
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                                                @if (companySystemModuleTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-gear"></i> }
+                                                            </button>
+                                                            <input type="text"
+                                                                [class]="'form-control form-control-sm pe-4'"
+                                                                [name]="'companySystemModule'"
+                                                                [ngModel]="companySystemModule && companySystemModule.moduleTitle ? companySystemModule.moduleTitle : null"
+                                                                [ngbTypeahead]="typeaheadSetCompanySystemModule"
+                                                                [resultTemplate]="rtCompanySystemModule"
+                                                                [readOnly]="false"
+                                                                [editable]="true"
+                                                                (selectItem)="selectItemCompanySystemModuleChanged($event)"
+                                                                (focusout)="focusoutCompanySystemModule()"
+                                                                [placeholder]="'System module'"/>
+                                                            @if(companySystemModule && companySystemModule.companySystemModuleId) {
+                                                                <span role="button" class="close-icon-typeahead badge" (click)="resetCompanySystemModuleSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                            <button type="button"
+                                                                [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                                [disabled]="(notAllowEdit)"
+                                                                (click)="buttonSelectCompanySystemModuleClicked()">
+                                                                <i class="bi bi-three-dots-vertical"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="my-1">
+                                                        <label class="form-label">Authority Code ({{ systemAuthorityCodes.length ?? 0 }})</label>
+                                                        <div class="form-control form-control-sm d-flex overflow-auto cs-scrollbar-none px-1">
+                                                            @if (systemAuthorityCodes && systemAuthorityCodes.length > 0) {
+                                                                <ul class="d-flex list-unstyled m-0 p-0">
+                                                                    @for (authorityCode of systemAuthorityCodes; track authorityCode) {
+                                                                        <li class="d-flex bg-light rounded px-1 me-1 cs-white-space-nowrap">
+                                                                            <a class="text-body" href="javascript:void(0);">{{authorityCode}}</a>
+                                                                            <span role="button" class="tab-close ps-1" (click)="removeSystemAuthorityCodeTag(authorityCode)">
+                                                                                <i class="bi bi-x"></i>
+                                                                            </span>
+                                                                        </li>
+                                                                    }
+                                                                </ul>
+                                                            }
+                                                            <input type="text"
+                                                                name="{{ 'systemAuthorityCode' }}"
+                                                                class="border-0 cs-input-tag-width"
+                                                                [disabled]="(notAllowEdit)"
+                                                                [(ngModel)]="systemAuthorityCode"
+                                                                (keydown)="addSystemAuthorityCodeTag($event)"
+                                                                (paste)="pasteSystemAuthorityCodeTag($event)"
+                                                                [placeholder]="systemAuthorityCodes.length > 0 ? '' : 'Authority code'"/>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="my-1">
+                                                        <label class="form-label">Authority Title</label>
+                                                        <input type="text"
+                                                            name="{{ 'authorityTitle' }}"
+                                                            class="form-control form-control-sm"
+                                                            placeholder="Authority title"
+                                                            [disabled]="false"
+                                                            [(ngModel)]="authorityTitle">
+                                                    </div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="custom-ngb-accorddion-item" ngbAccordionItem="statusPanel" [collapsed]="true">
+                                        <h2 ngbAccordionHeader>
+                                            <button ngbAccordionButton>Status</button>
+                                        </h2>
+                                        <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                                            <div class="p-2" ngbAccordionBody>
+                                                <ng-template>
+                                                    <div class="my-1">
+                                                        <label class="form-label">Active & Enable Status</label>
+                                                        <div class="input-group">
+                                                            <select name="{{ 'active status' }}"
+                                                                class="form-select form-select-sm"
+                                                                [(ngModel)]="activeStatus"
+                                                                (ngModelChange)="onActiveStatusSelectionChanged($event)">
+                                                                <option *ngFor="let active of activeStatusOption" [value]="active.value">{{active.text}}</option>
+                                                            </select>
+                                                            <select name="{{ 'enable status' }}"
+                                                                class="form-select form-select-sm"
+                                                                [(ngModel)]="enableStatus"
+                                                                (ngModelChange)="onEnableStatusSelectionChanged($event)">
+                                                                <option *ngFor="let enable of enableStatusOption" [value]="enable.value">{{enable.text}}</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div [ngClass]="isMobileScreen ? 'w-100': 'accordion-filter-bg position-sticky bottom-0 z-index-10 w-100'">
+                                    <div class="btn-group w-100 mt-3">
+                                        <button type="button" class="btn btn-primary btn-sm" (click)="searchAction()"><i class="bi bi-search align-middle"></i>&nbsp;Search</button>
+                                        <button type="button" class="btn btn-primary btn-sm" (click)="resetAction()"><i class="bi bi-x align-middle"></i>&nbsp;Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+
+                <div [class.cs-content-filter-active]="!isCollapsed && !isMobileScreen" class="col cs-content-filter">
+                    <one-grid
+                        [ngStyle]="{ height }"
+                        [defaultColumnDef]="defaultColumnDef"
+                        [columnDefs]="columnDefs"
+                        [rowSelection]="'multiple'"
+                        [context]="context"
+                        [rowData]="rowData"
+                        [pagination]="true"
+                        [paginate]="paginate"
+                        (onRowGotoDetail)="rowActionSelected($event)"
+                        (goToFirst)="goToFirst($event)"
+                        (goToLast)="goToLast($event)"
+                        (goToPrevious)="goToPrevious($event)"
+                        (goToNext)="goToNext($event)"
+                        (pageSizeChange)="pageSizeChanged($event)"
+                        (onGridReady)="onGridReady($event)">
+                    </one-grid>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,123 @@
+<div class="app-content">
+  <content-header
+    [functionStatus]="2"
+    [operationStatus]="operationStatus"
+    [id]="quotationInvoiceStatementId ?? null"
+    [saved]="saved"
+    [title]="'Quotation Invoice Statement Detail'"
+    [newFunctionCode]="allowedEdit ?'NEWQTT' : ''"
+    [unlockFunctionCode]="allowedEdit ? 'UNLQTT':''"
+    [copyFunctionCode]=" allowedEdit ? 'CPYQTT' : ''"
+    [saveFunctionCode]=" allowedEdit ? 'SAVQTT' : ''"
+    [printFunctionCode]="allowedEdit ? 'PRNQTT':''"
+    [deleteFunctionCode]="allowedEdit ? 'DTLQTT' : ''"
+    [importFunctionCode]=" allowedEdit ? 'IMPQTT' : ''"
+    [exportFunctionCode]="allowedEdit ? 'EXPQTT' : ''"
+    (newAction)="newAction($event)"
+    (saveAction)="saveAction($event)"
+    (unlockAction)="unlockAction($event)">
+  </content-header>
+
+  <div class="container-xl">
+    <div class="card m-3">
+      <div class="card-body">
+        <h5 class="card-title">Summary</h5>
+        <table>
+          <tbody>
+          <tr>
+            <td class="pr-3">Quotation Number</td>
+            <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData.data?.quotationData?.masterQuoteNumber ?? 'N/A' }}</td>
+          </tr>
+          <tr>
+            <td class="pr-3">Quotation Key</td>
+            <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData?.data?.quotationData?.quotationKey ?? 'N/A' }}</td>
+          </tr>
+          <tr>
+          <td class="pr-3">Customer Name</td>
+          <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData?.data?.quotationData?.customer?.customerName ?? 'N/A' }}
+          </td>
+          </tr>
+          <tr>
+            <td class="pr-3">Customer Position</td>
+            <td class="pr-3">&nbsp;&nbsp;:&nbsp;&nbsp;{{ mainData?.data?.quotationData?.customerPosition ?? 'N/A' }}</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card m-3">
+      <form #f="ngForm">
+        <div class="card-header align-items-center d-flex">
+          <!-- <div class="card-title mb-0 flex-grow-1">
+              <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                  <i class="bi bi-list-check"></i>
+              </button>
+              <span>&nbsp;&nbsp;</span>
+          </div> -->
+
+          <div class="flex-shrink-0">
+            <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                (navChange)="navItemIndexChanged($event)"
+                class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+              <li [ngbNavItem]="1">
+                <a ngbNavLink>
+                                    <span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">Data</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead">
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Statement Information</label>
+                      <div class="row">
+                        <div class="d-flex align-items-center justify-content-end my-2">
+                          <button type="button"
+                                  class="btn btn-primary btn-sm" [disabled]="!allowedEdit"
+                                  (click)="addStatementAmountAction()">
+                            <i class="bi bi-plus-lg"></i> Add Statement
+                          </button>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <ag-grid-angular
+                          style="width: 100%;"
+                          [ngStyle]="{'height': height}"
+                          class="ag-theme-alpine"
+                          [context]="context"
+                          [columnDefs]="columnQuotationInvoiceStatementDefs"
+                          [defaultColDef]="defaultColDef"
+                          [suppressRowClickSelection]="false"
+                          [suppressCutToClipboard]="true"
+                          [enableRangeSelection]="true"
+                          [rowData]="rowQuotationInvoiceStatementData"
+                          [rowSelection]="'multiple'"
+                          (selectionChanged)="routeSelectionChanged($event)"
+                          (gridReady)="onGridStatementReady($event)"
+                        >
+                        </ag-grid-angular>
+                      </div>
+
+                    </div>
+                  </div>
+                </ng-template>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-body">
+          <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="card m-3" *ngIf="quotationInvoiceStatementId">
+      <div class="card-header">
+        <div class="row">
+          <div class="col-6 col-md-9 d-flex align-items-center">
+            <h5 class="my-0">Operation</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

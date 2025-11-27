@@ -1,0 +1,186 @@
+<div class="app-content">
+
+  <content-header
+    [functionStatus]="2"
+    [operationStatus]="operationStatus"
+    [id]="salesGroupId ?? null"
+    [saved]="saved"
+    [title]="'Sales Group Detail'"
+    [newFunctionCode]=" 'NEWSLG'"
+    [unlockFunctionCode]="'UNLSLG'"
+    [copyFunctionCode]="'CPYSLG'"
+    [saveFunctionCode]="'SAVSLG'"
+    [printFunctionCode]="'PRNSLG'"
+    [deleteFunctionCode]="'DTLSLG'"
+    [importFunctionCode]="'IMPSLG'"
+    [exportFunctionCode]="'EXPSLG'"
+    (newAction)="newAction($event)"
+    (saveAction)="saveAction($event)"
+    (unlockAction)="unlockAction($event)">
+  </content-header>
+
+  <div class="container-xl">
+    <div class="card m-3">
+      <form #f="ngForm">
+         <!-- card header -->
+        <div class="card-header align-items-center d-flex">
+          <!-- <div class="card-title mb-0 flex-grow-1">
+            <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+              <i class="bi bi-list-check"></i>
+            </button>
+            <span>&nbsp;&nbsp;</span>
+          </div> -->
+
+          <div class="flex-shrink-0">
+            <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                (navChange)="navItemIndexChanged($event)"
+                class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+              <li [ngbNavItem]="1">
+                <a ngbNavLink><span class="d-block d-sm-none">
+                    <i class="fas fa-home"></i></span>
+                  <span class="d-none d-sm-block">Data</span>
+                </a>
+                <ng-template ngbNavContent>
+                  <div class="custom-dropdown-typeahead">
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">General Information</label>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label" for="form-label">Sales Group Code<span class="text-danger">*</span> ({{maxCodeLength - (salesGroupCode?.length ?? 0)}})</label>
+                        <div class="position-relative">
+                          <input type="text"
+                            appInputValidator
+                            [validationType]="'code'"
+                            [name]="'salesGroupCode'"
+                            [class]="'form-control form-control-sm pe-4'"
+                            [disabled]="!(notAllowEdit)"
+                            [(ngModel)]="salesGroupCode"
+                            [placeholder]="'Sales Group Code'"
+                            [class.is-invalid]="submitted && f.form.controls['salesGroupCode']?.errors" required/>
+                          @if(salesGroupCode && salesGroupCode.length > 0 && notAllowEdit) {
+                            <span role="button" class="close-icon-input-text badge" (click)="salesGroupCode=''">
+                                <i class="bi bi-x-lg"></i>
+                            </span>
+                          }
+                        </div>
+                      </div>
+                      
+                      <div class="col-sm-6 col-md-3 my-1">
+                          <label class="form-label">Sales Group Title<span class="text-danger">*</span> ({{ maxTitleLength - (salesGroupTitle?.length ?? 0)}})</label>
+                          <div class="input-group">
+                              <input type="text"
+                                  [name]="'salesGroupTitle'"
+                                  [class]="'form-control form-control-sm pe-4'"
+                                  [disabled]="!(allowedEdit)"
+                                  [(ngModel)]="salesGroupTitle"
+                                  [placeholder]="'Sales Group Title'"
+                                  [maxlength]="maxTitleLength"
+                                  [class.is-invalid]="submitted && f.form.controls['salesGroupTitle']?.errors" required/>
+                              @if(salesGroupTitle && salesGroupTitle.length > 0 && allowedEdit) {
+                                  <span role="button" class="close-icon-typeahead badge" (click)="salesGroupTitle=''">
+                                      <i class="bi bi-x-lg"></i>
+                                  </span>
+                              }
+                              <button type="button"
+                                  [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                  [disabled]="!(allowedEdit && salesGroupId)"
+                                  (click)="addTitleLanguageSalesGroupTitleAction()"><i class="bi bi-translate"></i>
+                              </button>
+                          </div>
+                      </div>
+                    </div>
+
+                    <hr>
+                    <div class="row">
+                      <label class="form-label h6 text-primary my-2">Status</label>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                        <input type="datetime-local" 
+                          [class]="'form-control form-control-sm'"
+                          [name]="'activeAt'"
+                          [disabled]="!(allowedEdit)"
+                          [(ngModel)]="activeAt"
+                          [class.is-invalid]="submitted && f.form.controls['active at']?.errors" required/>
+                      </div>
+
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Expired Date</label>
+                        <input type="datetime-local"
+                          [class]="'form-control form-control-sm'"
+                          [name]="'expireAt'"
+                          [disabled]="!(allowedEdit)"
+                          [(ngModel)]="expireAt">
+                      </div>
+                    </div>
+
+                    <br>
+                    <div class="row">
+                      <div class="col-sm-6 col-md-3 my-1">
+                        <label class="form-label">Sales Group Status</label>
+                        <div class="form-check mb-3">
+                          <input id="enableSalesGroupStatus"
+                            type="checkbox"
+                            class="form-check-input"
+                            [disabled]="!(allowedEdit)"
+                            [name]="'enableSalesGroupStatus'"
+                            [(ngModel)]="enableStatus">
+                          <label for="enableSalesGroupStatus" class="form-check-label">{{ enableStatus ? 'Enabled' : 'Disabled' }}</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-template>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- end card header -->
+
+        <!-- card-body -->
+        <div class="card-body">
+          <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+        </div>
+        <!-- end card-body -->
+      </form>
+    </div>
+    <!-- operation -->
+    <div class="card m-3" *ngIf="salesGroupId">
+      <div class="card-header">
+        <div class="row">
+          <div class="col-6 col-md-9 d-flex align-items-center">
+            <h5 class="my-0">Operation</h5>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-sm-6 my-1">
+            <div class="col-sm-12 mb-3">
+              <table>
+                <tbody>
+                  <tr>
+                    <td class="pr-3">Created By</td>
+                    <td class="pr-3">:&nbsp;{{ (salesGroupData?.createdBy) ? salesGroupData?.createdBy?.username : 'N/A' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="pr-3">Created Date</td>
+                    <td class="pr-3">:&nbsp;{{ (salesGroupData?.createdAt) ? (salesGroupData?.createdAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="pr-3">Updated By</td>
+                    <td class="pr-3">:&nbsp;{{ (salesGroupData?.updatedBy) ? salesGroupData?.updatedBy?.username : 'N/A' }}</td>
+                  </tr>
+                  <tr>
+                    <td class="pr-3">Updated Date</td>
+                    <td class="pr-3">:&nbsp;{{ (salesGroupData?.updatedAt) ? (salesGroupData?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss') : 'N/A' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

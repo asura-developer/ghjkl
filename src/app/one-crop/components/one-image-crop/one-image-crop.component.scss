@@ -1,0 +1,1810 @@
+/* ========================================================================
+   THEME SYSTEM - CSS CUSTOM PROPERTIES
+   ======================================================================== */
+
+/**
+ * ROOT THEME VARIABLES - LIGHT MODE (DEFAULT)
+ * -------------------------------------------
+ * Defines the complete color palette and visual properties for light theme.
+ * All components use these CSS custom properties for consistent theming.
+ */
+:root {
+  /* Background Colors - 3-tier system for depth */
+  --one-bg-primary: #ffffff;      /* Main backgrounds, cards, modals */
+  --one-bg-secondary: #f8fafc;    /* Secondary backgrounds, dropzones */
+  --one-bg-tertiary: #f1f5f9;     /* Tertiary backgrounds, disabled states */
+
+  /* Text Colors - 3-tier hierarchy for readability */
+  --one-text-primary: #1e293b;    /* Headlines, primary text */
+  --one-text-secondary: #475569;  /* Body text, labels */
+  --one-text-tertiary: #64748b;   /* Muted text, placeholders */
+
+  /* Border Colors - Progressive contrast levels */
+  --one-border-primary: #e2e8f0;   /* Subtle borders, cards */
+  --one-border-secondary: #cbd5e1; /* Standard borders, inputs */
+  --one-border-tertiary: #94a3b8;  /* Prominent borders, focus states */
+
+  /* Interactive & Effect Colors */
+  --one-shadow: rgba(15, 23, 42, 0.6);     /* Drop shadows, overlays */
+  --one-accent: #3b82f6;                   /* Primary accent (blue) */
+  --one-accent-hover: #2563eb;             /* Accent hover state */
+  --one-accent-active: #1d4ed8;            /* Accent active/pressed state */
+
+  /* Surface Interaction States */
+  --one-surface-hover: #f8fafc;            /* Hover state for surfaces */
+  --one-surface-active: #f1f5f9;           /* Active/pressed surface state */
+
+  /* Crop-Specific Colors */
+  --one-crop-overlay: rgba(59, 130, 246, 0.08);  /* Crop area overlay */
+  --one-crop-grid: rgba(59, 130, 246, 0.4);      /* Crop grid lines */
+  --one-mask-overlay: rgba(0, 0, 0, 0.5);        /* Image masking overlay */
+  --one-backdrop-blur: blur(8px);                 /* Modal backdrop blur */
+}
+
+/**
+ * DARK MODE - AUTOMATIC SYSTEM PREFERENCE
+ * ---------------------------------------
+ * Automatically applied when user's system is set to dark mode.
+ * Provides high contrast while maintaining visual hierarchy.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark Background Colors */
+    --one-bg-primary: #1e293b;      /* Dark slate for main surfaces */
+    --one-bg-secondary: #0f172a;    /* Darker slate for secondary areas */
+    --one-bg-tertiary: #334155;     /* Lighter slate for tertiary areas */
+
+    /* Light Text Colors for Dark Backgrounds */
+    --one-text-primary: #f8fafc;    /* Near-white for primary text */
+    --one-text-secondary: #cbd5e1;  /* Light gray for secondary text */
+    --one-text-tertiary: #94a3b8;   /* Medium gray for tertiary text */
+
+    /* Dark Mode Border Colors */
+    --one-border-primary: #334155;   /* Subtle dark borders */
+    --one-border-secondary: #475569; /* Standard dark borders */
+    --one-border-tertiary: #64748b;  /* Prominent dark borders */
+
+    /* Enhanced Dark Mode Effects */
+    --one-shadow: rgba(0, 0, 0, 0.8);           /* Deeper shadows */
+    --one-accent: #60a5fa;                      /* Lighter blue for better contrast */
+    --one-accent-hover: #3b82f6;                /* Blue hover state */
+    --one-accent-active: #2563eb;               /* Blue active state */
+    --one-surface-hover: #334155;               /* Dark surface hover */
+    --one-surface-active: #475569;              /* Dark surface active */
+    --one-crop-overlay: rgba(96, 165, 250, 0.12); /* Enhanced crop overlay */
+    --one-crop-grid: rgba(96, 165, 250, 0.6);     /* Brighter crop grid */
+    --one-mask-overlay: rgba(0, 0, 0, 0.7);       /* Darker mask overlay */
+    --one-backdrop-blur: blur(12px);               /* Enhanced backdrop blur */
+  }
+}
+
+/**
+ * BOOTSTRAP THEME COMPATIBILITY
+ * ----------------------------
+ * Integrates seamlessly with Bootstrap's theme system using data-bs-theme attributes.
+ * Allows Bootstrap applications to control the component's theme programmatically.
+ */
+
+/* Bootstrap Dark Theme Override */
+[data-bs-theme="dark"],
+[data-bs-theme="dark"] * {
+  --one-bg-primary: #1e293b;
+  --one-bg-secondary: #0f172a;
+  --one-bg-tertiary: #334155;
+  --one-text-primary: #f8fafc;
+  --one-text-secondary: #cbd5e1;
+  --one-text-tertiary: #94a3b8;
+  --one-border-primary: #334155;
+  --one-border-secondary: #475569;
+  --one-border-tertiary: #64748b;
+  --one-shadow: rgba(0, 0, 0, 0.8);
+  --one-accent: #60a5fa;
+  --one-accent-hover: #3b82f6;
+  --one-accent-active: #2563eb;
+  --one-surface-hover: #334155;
+  --one-surface-active: #475569;
+  --one-crop-overlay: rgba(96, 165, 250, 0.12);
+  --one-crop-grid: rgba(96, 165, 250, 0.6);
+  --one-mask-overlay: rgba(0, 0, 0, 0.7);
+  --one-backdrop-blur: blur(12px);
+}
+
+/* Bootstrap Light Theme Override */
+[data-bs-theme="light"],
+[data-bs-theme="light"] * {
+  --one-bg-primary: #ffffff;
+  --one-bg-secondary: #f8fafc;
+  --one-bg-tertiary: #f1f5f9;
+  --one-text-primary: #1e293b;
+  --one-text-secondary: #475569;
+  --one-text-tertiary: #64748b;
+  --one-border-primary: #e2e8f0;
+  --one-border-secondary: #cbd5e1;
+  --one-border-tertiary: #94a3b8;
+  --one-shadow: rgba(15, 23, 42, 0.6);
+  --one-accent: #3b82f6;
+  --one-accent-hover: #2563eb;
+  --one-accent-active: #1d4ed8;
+  --one-surface-hover: #f8fafc;
+  --one-surface-active: #f1f5f9;
+  --one-crop-overlay: rgba(59, 130, 246, 0.08);
+  --one-crop-grid: rgba(59, 130, 246, 0.4);
+  --one-mask-overlay: rgba(0, 0, 0, 0.5);
+  --one-backdrop-blur: blur(8px);
+}
+
+/**
+ * LEGACY THEME SUPPORT
+ * --------------------
+ * Maintains backward compatibility with older theme switching implementations
+ * that use data-theme attributes instead of Bootstrap's data-bs-theme.
+ */
+
+/* Legacy Dark Theme Support */
+[data-theme="dark"] {
+  --one-bg-primary: #1e293b;
+  --one-bg-secondary: #0f172a;
+  --one-bg-tertiary: #334155;
+  --one-text-primary: #f8fafc;
+  --one-text-secondary: #cbd5e1;
+  --one-text-tertiary: #94a3b8;
+  --one-border-primary: #334155;
+  --one-border-secondary: #475569;
+  --one-border-tertiary: #64748b;
+  --one-shadow: rgba(0, 0, 0, 0.8);
+  --one-accent: #60a5fa;
+  --one-accent-hover: #3b82f6;
+  --one-accent-active: #2563eb;
+  --one-surface-hover: #334155;
+  --one-surface-active: #475569;
+  --one-crop-overlay: rgba(96, 165, 250, 0.12);
+  --one-crop-grid: rgba(96, 165, 250, 0.6);
+  --one-mask-overlay: rgba(0, 0, 0, 0.7);
+  --one-backdrop-blur: blur(12px);
+}
+
+/* Legacy Light Theme Support */
+[data-theme="light"] {
+  --one-bg-primary: #ffffff;
+  --one-bg-secondary: #f8fafc;
+  --one-bg-tertiary: #f1f5f9;
+  --one-text-primary: #1e293b;
+  --one-text-secondary: #475569;
+  --one-text-tertiary: #64748b;
+  --one-border-primary: #e2e8f0;
+  --one-border-secondary: #cbd5e1;
+  --one-border-tertiary: #94a3b8;
+  --one-shadow: rgba(15, 23, 42, 0.6);
+  --one-accent: #3b82f6;
+  --one-accent-hover: #2563eb;
+  --one-accent-active: #1d4ed8;
+  --one-surface-hover: #f8fafc;
+  --one-surface-active: #f1f5f9;
+  --one-crop-overlay: rgba(59, 130, 246, 0.08);
+  --one-crop-grid: rgba(59, 130, 246, 0.4);
+  --one-mask-overlay: rgba(0, 0, 0, 0.5);
+  --one-backdrop-blur: blur(8px);
+}
+
+/* ========================================================================
+   GLOBAL RESET & BASE STYLES
+   ======================================================================== */
+
+/**
+ * PERFORMANCE-OPTIMIZED RESET
+ * ---------------------------
+ * Removes all transitions and animations for optimal performance during
+ * intensive operations like image manipulation and cropping.
+ */
+* {
+  box-sizing: border-box;      /* Consistent box model */
+  transition: none !important; /* Disable transitions for performance */
+  animation: none !important;  /* Disable animations for performance */
+}
+
+/* ========================================================================
+   LEGACY FILE INPUT COMPONENT
+   ======================================================================== */
+
+/**
+ * LEGACY FILE INPUT STYLING
+ * -------------------------
+ * Traditional file input styling - kept for backward compatibility.
+ * Most applications should use the modern .one-upload component instead.
+ *
+ * USAGE: <input type="file" class="one-file-input" accept="image/*">
+ */
+.one-file-input {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 24px auto;
+  padding: 16px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--one-text-secondary);
+  background: var(--one-bg-primary);
+  border: 2px dashed var(--one-border-secondary);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.one-file-input:hover {
+  border-color: var(--one-accent);
+  background: var(--one-bg-secondary);
+  color: var(--one-text-primary);
+}
+
+.one-file-input:focus {
+  outline: none;
+  border-color: var(--one-accent);
+}
+
+/* ========================================================================
+   MODAL SYSTEM - MAIN INTERFACE CONTAINER
+   ======================================================================== */
+
+/**
+ * MODAL OVERLAY - FULL SCREEN CONTAINER
+ * ------------------------------------
+ * Creates a full-screen overlay with backdrop blur for the crop interface.
+ * Optimized for smaller modal sizes while maintaining professional appearance.
+ *
+ * STRUCTURE:
+ * .one-modal (overlay)
+ *   .one-modal-backdrop (blur background)
+ *   .one-modal-content (main container)
+ *     .one-modal-header
+ *     .one-controls-section
+ *     .one-image-crop-container
+ *     .rotate-section
+ *     .one-modal-footer
+ */
+.one-modal {
+  position: fixed;
+  inset: 0;                    /* Full screen coverage */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;              /* High z-index for overlay */
+  padding: 12px;
+  overflow-y: auto;           /* Scroll if content exceeds screen */
+  overscroll-behavior: contain; /* Prevent background scroll */
+}
+
+/**
+ * MODAL BACKDROP - BLUR EFFECT
+ * ----------------------------
+ * Provides visual separation and focus by blurring background content.
+ */
+.one-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--one-shadow);        /* Semi-transparent overlay */
+  backdrop-filter: var(--one-backdrop-blur); /* Modern blur effect */
+}
+
+/**
+ * MODAL CONTENT CONTAINER
+ * ----------------------
+ * Main modal window with optimized dimensions for efficient image editing.
+ * Uses flexbox layout for responsive content organization.
+ */
+.one-modal-content {
+  position: relative;
+  background: var(--one-bg-primary);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 800px;           /* Optimized width for desktop */
+  max-height: 90vh;           /* Prevents overflow on small screens */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--one-border-primary);
+}
+
+/* ========================================================================
+   MODAL HEADER - TITLE AND CLOSE BUTTON
+   ======================================================================== */
+
+/**
+ * MODAL HEADER SECTION
+ * -------------------
+ * Contains title, subtitle, and close button with reduced padding for compact design.
+ *
+ * COMPONENTS:
+ * - .one-header-content: Title and subtitle container
+ * - .one-modal-close: Close button with hover effects
+ */
+.one-modal-header {
+  padding: 16px 20px 12px;    /* Reduced padding for compact design */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--one-border-primary);
+  background: var(--one-bg-primary);
+}
+
+.one-header-content {
+  flex: 1;
+}
+
+/**
+ * MODAL TITLES
+ * -----------
+ * Hierarchical typography for modal header information.
+ */
+.one-modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--one-text-primary);
+  margin: 0 0 2px 0;
+  line-height: 1.3;
+}
+
+.one-modal-subtitle {
+  font-size: 13px;
+  color: var(--one-text-tertiary);
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/**
+ * MODAL CLOSE BUTTON
+ * -----------------
+ * Accessible close button with hover and focus states.
+ */
+.one-modal-close {
+  background: var(--one-bg-secondary);
+  border: 1px solid var(--one-border-primary);
+  border-radius: 6px;
+  color: var(--one-text-tertiary);
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -6px -6px 0 12px;   /* Negative margins for optical alignment */
+}
+
+.one-modal-close:hover {
+  background: var(--one-surface-hover);
+  color: var(--one-text-secondary);
+  border-color: var(--one-border-secondary);
+}
+
+.one-modal-close:focus {
+  outline: none;
+  border-color: var(--one-accent);
+}
+
+/* ========================================================================
+   CONTROL SECTION - TRANSFORM AND FITTING CONTROLS
+   ======================================================================== */
+
+/**
+ * CONTROLS SECTION LAYOUT
+ * ----------------------
+ * Grid-based layout for image transformation controls with reduced padding.
+ * Automatically adjusts column count based on available space.
+ *
+ * CONTAINS:
+ * - Transform controls (rotate, flip, reset)
+ * - Fit controls (fill, fit, stretch)
+ * - Aspect ratio selector
+ * - Zoom controls
+ */
+.one-controls-section {
+  padding: 14px 20px;         /* Reduced padding for compact design */
+  background: var(--one-bg-secondary);
+  border-bottom: 1px solid var(--one-border-primary);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); /* Responsive columns */
+  gap: 14px;
+}
+
+/**
+ * CONTROL GROUP CONTAINER
+ * ----------------------
+ * Vertical layout for control labels and their associated buttons/inputs.
+ */
+.one-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/**
+ * CONTROL LABELS
+ * -------------
+ * Small caps styling for control group labels.
+ */
+.one-control-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--one-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin: 0;
+}
+
+/**
+ * CONTROL BUTTON GROUPS
+ * --------------------
+ * Horizontal flex containers for related control buttons.
+ */
+.one-transform-controls,
+.one-fit-controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/**
+ * INDIVIDUAL CONTROL BUTTONS
+ * -------------------------
+ * Interactive buttons for image transformations with hover and active states.
+ * Square design optimized for icons and symbols.
+ */
+.one-control-btn {
+  background: var(--one-bg-primary);
+  border: 1px solid var(--one-border-primary);
+  border-radius: 6px;
+  padding: 8px;
+  color: var(--one-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;           /* Square buttons for consistency */
+}
+
+.one-control-btn:hover {
+  background: var(--one-surface-hover);
+  border-color: var(--one-border-secondary);
+  color: var(--one-text-primary);
+}
+
+.one-control-btn:active {
+  background: var(--one-surface-active);
+  transform: translateY(1px);   /* Subtle press effect */
+}
+
+.one-control-btn:focus {
+  outline: none;
+  border-color: var(--one-accent);
+}
+
+/**
+ * ASPECT RATIO SELECT DROPDOWN
+ * ---------------------------
+ * Custom-styled select dropdown for aspect ratio presets.
+ * Uses a wrapper for custom arrow styling.
+ */
+.one-select-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.one-aspect-select {
+  appearance: none;             /* Remove default browser styling */
+  background: var(--one-bg-primary);
+  border: 1px solid var(--one-border-primary);
+  border-radius: 6px;
+  padding: 8px 36px 8px 10px;  /* Extra padding for custom arrow */
+  font-size: 13px;
+  color: var(--one-text-primary);
+  cursor: pointer;
+  width: 100%;
+}
+
+.one-aspect-select:hover {
+  border-color: var(--one-border-secondary);
+  background: var(--one-bg-secondary);
+}
+
+.one-aspect-select:focus {
+  outline: none;
+  border-color: var(--one-accent);
+}
+
+/**
+ * CUSTOM SELECT ARROW
+ * ------------------
+ * Positioned arrow icon for custom select styling.
+ */
+.one-select-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--one-text-tertiary);
+  pointer-events: none;         /* Allow clicks to pass through */
+}
+
+/**
+ * ZOOM CONTROL COMPONENT
+ * ---------------------
+ * Integrated zoom control with decrease/increase buttons and value display.
+ * Horizontal layout with consistent button styling.
+ */
+.one-zoom-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--one-bg-primary);
+  border: 1px solid var(--one-border-primary);
+  border-radius: 6px;
+  padding: 3px;                 /* Minimal padding for tight layout */
+}
+
+/**
+ * ZOOM BUTTONS
+ * -----------
+ * Smaller buttons for zoom increment/decrement operations.
+ */
+.one-zoom-btn {
+  background: var(--one-bg-secondary);
+  border: 1px solid var(--one-border-primary);
+  border-radius: 4px;
+  color: var(--one-text-secondary);
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;                /* Smaller than regular control buttons */
+}
+
+.one-zoom-btn:hover {
+  background: var(--one-surface-hover);
+  color: var(--one-text-primary);
+  border-color: var(--one-border-secondary);
+}
+
+.one-zoom-btn:active {
+  background: var(--one-surface-active);
+  transform: translateY(1px);
+}
+
+/**
+ * ZOOM VALUE DISPLAY
+ * -----------------
+ * Shows current zoom percentage between zoom buttons.
+ */
+.one-zoom-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--one-text-primary);
+  min-width: 45px;
+  text-align: center;
+}
+
+/* ========================================================================
+   IMAGE CROP CONTAINER - MAIN EDITING AREA
+   ======================================================================== */
+
+/**
+ * IMAGE CROP CONTAINER - OPTIMIZED DIMENSIONS
+ * ------------------------------------------
+ * Main container for image display and cropping operations.
+ * Height optimization balances usability with modal compactness.
+ * Dynamic classes adjust dimensions based on image orientation.
+ *
+ * ORIENTATION CLASSES:
+ * - .one-vertical-image: For portrait/tall images
+ * - .one-horizontal-image: For landscape/wide images
+ */
+.one-image-crop-container {
+  position: relative;
+  flex: 1;                      /* Grows to fill available space */
+  margin: 0;
+  overflow: hidden;
+  background: var(--one-bg-tertiary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  max-height: 420px;            /* Base maximum height */
+}
+
+/* Orientation-specific height adjustments */
+.one-image-crop-container.one-vertical-image {
+  min-height: 360px;
+  max-height: 480px;
+}
+
+.one-image-crop-container.one-horizontal-image {
+  min-height: 320px;
+  max-height: 440px;
+}
+
+/**
+ * IMAGE CROP WRAPPER
+ * -----------------
+ * Intermediate wrapper that provides border and background for the image area.
+ */
+.one-image-crop-wrapper {
+  position: relative;
+  background: var(--one-bg-primary);
+  border: 1px solid var(--one-border-primary);
+  overflow: hidden;
+  display: block;
+}
+
+/**
+ * IMAGE CONTAINER - VIEWPORT
+ * -------------------------
+ * Contains the actual image and handles overflow for panning operations.
+ * Optimized for performance with contain property.
+ */
+.one-image-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  contain: layout paint size;   /* Performance optimization */
+}
+
+/**
+ * IMAGE WRAPPER - TRANSFORM CONTAINER
+ * ----------------------------------
+ * Handles all image transformations (scale, rotate, translate).
+ * Touch-friendly interaction settings for mobile devices.
+ */
+.one-image-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-origin: center center; /* Center point for transformations */
+  min-width: 0;
+  min-height: 0;
+  cursor: grab;
+  touch-action: none;           /* Prevent default touch behaviors */
+}
+
+/**
+ * ACTUAL CROP IMAGE ELEMENT
+ * ------------------------
+ * The main image element with performance optimizations and user interaction controls.
+ */
+.one-crop-image {
+  display: block;
+  user-select: none;           /* Prevent text selection */
+  -webkit-user-drag: none;     /* Prevent image dragging */
+  object-fit: contain;         /* Maintain aspect ratio */
+  max-width: none;
+  max-height: none;
+  transform-origin: center center;
+  backface-visibility: hidden; /* Performance optimization */
+  will-change: transform;      /* Hint for GPU optimization */
+}
+
+/* ========================================================================
+   MASK OVERLAY SYSTEM - CROP AREA VISUALIZATION
+   ======================================================================== */
+
+/**
+ * MASK OVERLAY - SINGLE ELEMENT SOLUTION
+ * -------------------------------------
+ * Creates a "hole" effect around the crop area using CSS masking.
+ * The hole is cut out using padding + mask-composite for efficient rendering.
+ *
+ * TECHNIQUE:
+ * - Uses -webkit-mask-composite: xor to create a hole
+ * - Padding on the mask creates the hole dimensions
+ * - backdrop-filter adds subtle blur to non-cropped areas
+ */
+.one-mask-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;        /* Don't interfere with interactions */
+  background: var(--one-mask-overlay);
+  backdrop-filter: blur(5px);  /* Subtle blur for visual focus */
+
+  /* CSS Masking for hole effect */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; /* Creates hole by excluding overlap */
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;     /* Standard property for other browsers */
+}
+
+/* ========================================================================
+   CROP AREA - INTERACTIVE SELECTION RECTANGLE
+   ======================================================================== */
+
+/**
+ * CROP AREA - MAIN SELECTION RECTANGLE
+ * -----------------------------------
+ * Interactive rectangle that users can move and resize to define crop bounds.
+ * Includes visual feedback, accessibility features, and touch support.
+ *
+ * INTERACTION CAPABILITIES:
+ * - Click and drag to move entire crop area
+ * - Resize using corner and edge handles
+ * - Keyboard navigation support
+ * - Touch-friendly for mobile devices
+ * - Visual feedback for focus states
+ */
+.one-crop-area {
+  position: absolute;
+  border: 2px solid var(--one-accent);
+  border-radius: 4px;
+  background: var(--one-crop-overlay); /* Semi-transparent blue tint */
+  box-sizing: border-box;
+  cursor: move;
+  z-index: 2;                  /* Above image but below handles */
+  min-width: 50px;
+  min-height: 50px;            /* Minimum usable crop size */
+  touch-action: none;          /* Prevent default touch behaviors */
+}
+
+/* Focus state for keyboard navigation */
+.one-crop-area:focus {
+  outline: none;
+  border-color: var(--one-accent-active);
+  border-width: 3px;          /* Thicker border for focus visibility */
+}
+
+/**
+ * CROP OVERLAY - INNER VISUAL LAYER
+ * --------------------------------
+ * Additional visual layer within the crop area for enhanced appearance.
+ */
+.one-crop-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--one-crop-overlay);
+  border-radius: 2px;         /* Slightly smaller radius than parent */
+}
+
+/**
+ * CROP GRID - RULE OF THIRDS GUIDE
+ * -------------------------------
+ * Container for grid lines that help users compose their crop using the rule of thirds.
+ * Grid lines are non-interactive visual guides only.
+ */
+.one-crop-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;        /* Don't interfere with crop area interactions */
+}
+
+/**
+ * GRID LINES - COMPOSITION GUIDES
+ * ------------------------------
+ * Individual grid lines for rule of thirds composition assistance.
+ * Vertical and horizontal lines positioned at 1/3 and 2/3 points.
+ */
+.one-grid-line {
+  position: absolute;
+  background: var(--one-crop-grid);
+  opacity: 0.7;               /* Subtle visibility to avoid distraction */
+}
+
+/* Vertical grid lines */
+.one-grid-line-v {
+  width: 1px;
+  height: 100%;
+  top: 0;
+}
+
+/* Horizontal grid lines */
+.one-grid-line-h {
+  height: 1px;
+  width: 100%;
+  left: 0;
+}
+
+/* ========================================================================
+   RESIZE HANDLES - INTERACTIVE CROP ADJUSTMENT
+   ======================================================================== */
+
+/**
+ * RESIZE HANDLES - BASE STYLING
+ * ----------------------------
+ * Interactive handles for resizing the crop area. Positioned absolutely
+ * around the crop rectangle's perimeter for precise control.
+ *
+ * HANDLE TYPES:
+ * - Corner handles (.one-corner-*): Resize width and height simultaneously
+ * - Edge handles (.one-edge-*): Resize single dimension
+ *
+ * ACCESSIBILITY:
+ * - Keyboard focusable with visible focus states
+ * - Appropriate cursor indicators for resize direction
+ * - Large enough touch targets for mobile users
+ */
+.one-resize-handle {
+  position: absolute;
+  background: var(--one-accent);
+  border: 2px solid var(--one-bg-primary);
+  border-radius: 3px;
+  z-index: 3;                 /* Above crop area and image */
+}
+
+/**
+ * CORNER HANDLES - DIAGONAL RESIZE
+ * -------------------------------
+ * Square handles at crop area corners for proportional resizing.
+ * Larger size for better touch accessibility.
+ */
+.one-resize-handle.one-corner-tl,
+.one-resize-handle.one-corner-tr,
+.one-resize-handle.one-corner-bl,
+.one-resize-handle.one-corner-br {
+  width: 12px;
+  height: 12px;
+}
+
+/* Individual corner positioning and cursor types */
+.one-resize-handle.one-corner-tl {
+  left: -6px;
+  top: -6px;
+  cursor: nwse-resize;
+}
+
+.one-resize-handle.one-corner-tr {
+  right: -6px;
+  top: -6px;
+  cursor: nesw-resize;
+}
+
+.one-resize-handle.one-corner-bl {
+  left: -6px;
+  bottom: -6px;
+  cursor: nesw-resize;
+}
+
+.one-resize-handle.one-corner-br {
+  right: -6px;
+  bottom: -6px;
+  cursor: nwse-resize;
+}
+
+/**
+ * EDGE HANDLES - SINGLE DIMENSION RESIZE
+ * -------------------------------------
+ * Smaller handles positioned at the midpoints of crop area edges.
+ * Allow resizing in single dimensions (width or height only).
+ */
+.one-resize-handle.one-edge-t,
+.one-resize-handle.one-edge-b {
+  width: 8px;
+  height: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: ns-resize;          /* North-south resize cursor */
+}
+
+.one-resize-handle.one-edge-l,
+.one-resize-handle.one-edge-r {
+  width: 8px;
+  height: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: ew-resize;          /* East-west resize cursor */
+}
+
+/* Individual edge positioning */
+.one-resize-handle.one-edge-t { top: -4px; }
+.one-resize-handle.one-edge-b { bottom: -4px; }
+.one-resize-handle.one-edge-l { left: -4px; }
+.one-resize-handle.one-edge-r { right: -4px; }
+
+/**
+ * RESIZE HANDLE INTERACTIONS
+ * -------------------------
+ * Hover and focus states for enhanced user feedback.
+ */
+.one-resize-handle:hover {
+  background: var(--one-accent-hover);
+  transform: scale(1.1);      /* Subtle growth on hover */
+}
+
+.one-resize-handle:focus,
+.one-resize-handle:focus-visible {
+  outline: 2px solid var(--one-accent-active);
+  background: var(--one-accent-active);
+}
+
+/* ========================================================================
+   ROTATE SECTION - ROTATION SLIDER INTERFACE
+   ======================================================================== */
+
+/**
+ * ROTATE SECTION - CONTAINER
+ * -------------------------
+ * Bottom section of the modal containing rotation controls.
+ * Compact design with reduced height for modal space efficiency.
+ *
+ * COMPONENTS:
+ * - .rotate-angle: Current rotation angle display
+ * - .rotate-track: Interactive slider track
+ * - .rotate-ticks: Degree markers and labels
+ * - .rotate-thumb: Draggable slider control
+ */
+.rotate-section {
+  background: var(--one-bg-primary);
+  color: var(--one-text-primary);
+  padding: 8px;               /* Reduced height for compactness */
+  border-top: 1px solid var(--one-border-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/**
+ * ROTATION ANGLE DISPLAY
+ * ---------------------
+ * Shows current rotation value in degrees.
+ */
+.rotate-angle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--one-text-primary);
+  opacity: 0.95;
+}
+
+/**
+ * ROTATION TRACK - SLIDER BASE
+ * ---------------------------
+ * Interactive slider track for rotation input. Responsive width
+ * adapts to container size while maintaining usability.
+ *
+ * INTERACTION:
+ * - Click anywhere on track to set rotation
+ * - Keyboard navigation support
+ * - Touch-friendly for mobile devices
+ */
+.rotate-track {
+  position: relative;
+  width: min(700px, 90%);     /* Responsive width with maximum */
+  height: 32px;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  background: var(--one-bg-secondary);
+  box-shadow: inset 0 0 0 1px var(--one-border-primary);
+}
+
+.rotate-track:focus {
+  box-shadow: inset 0 0 0 1px var(--one-accent), 0 0 0 2px var(--one-crop-overlay);
+}
+
+/**
+ * BASELINE REFERENCE LINE
+ * ----------------------
+ * Horizontal line showing the zero-degree reference point.
+ * Created using ::before pseudo-element for efficiency.
+ */
+.rotate-track::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: var(--one-border-primary);
+  border-radius: 2px;
+}
+
+/**
+ * ROTATION TICK MARKS
+ * ------------------
+ * Container for degree markers along the rotation track.
+ * Ticks provide visual reference for common rotation angles.
+ */
+.rotate-ticks {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+/**
+ * INDIVIDUAL TICK MARKS
+ * --------------------
+ * Degree markers with different heights based on significance.
+ *
+ * TICK TYPES:
+ * - .tick: Standard 5-degree marks
+ * - .tick.major: Enhanced 15-degree marks
+ * - .tick.zero: Prominent zero-degree mark with label
+ */
+.tick {
+  position: absolute;
+  width: 2px;
+  height: 6px;
+  top: -2px;
+  transform: translateX(-1px);
+  background: var(--one-text-tertiary);
+  border-radius: 2px;
+  opacity: 0.9;
+}
+
+/* Major tick marks for significant angles */
+.tick.major {
+  height: 8px;
+  top: -3px;
+  background: var(--one-text-secondary);
+}
+
+/* Zero degree reference tick with label */
+.tick.zero {
+  height: 10px;
+  top: -4px;
+  background: var(--one-text-primary);
+}
+
+/**
+ * ZERO DEGREE LABEL
+ * ----------------
+ * Text label for the zero-degree reference point.
+ */
+.tick.zero .tick-label {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--one-text-primary);
+  font-weight: 600;
+}
+
+/**
+ * ROTATION SLIDER THUMB
+ * --------------------
+ * Draggable control for setting rotation angle.
+ * Enhanced visual design with multiple shadow layers.
+ */
+.rotate-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background: var(--one-accent);
+  border: 2px solid var(--one-bg-primary);
+  border-radius: 999px;       /* Perfect circle */
+  box-shadow: 0 0 0 2px var(--one-crop-overlay), 0 1px 2px rgba(0,0,0,0.06);
+}
+
+/* ========================================================================
+   MODAL FOOTER - ACTION BUTTONS
+   ======================================================================== */
+
+/**
+ * MODAL FOOTER - ACTION CONTAINER
+ * ------------------------------
+ * Contains primary and secondary action buttons with reduced padding.
+ * Right-aligned layout with consistent spacing.
+ */
+.one-modal-footer {
+  padding: 12px 20px;         /* Reduced padding for compactness */
+  background: var(--one-bg-primary);
+  border-top: 1px solid var(--one-border-primary);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/**
+ * BUTTON BASE STYLING
+ * ------------------
+ * Shared button styles for consistent appearance and behavior.
+ * Includes accessibility features and interaction states.
+ *
+ * BUTTON TYPES:
+ * - .one-btn-primary: Main action buttons (Save, Apply, etc.)
+ * - .one-btn-secondary: Secondary actions (Cancel, Reset, etc.)
+ */
+.one-btn {
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  text-decoration: none;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;           /* Contain any future effects */
+}
+
+.one-btn:focus {
+  outline: none;
+  border-width: 2px;          /* Enhanced focus visibility */
+}
+
+.one-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/**
+ * PRIMARY BUTTON STYLING
+ * ---------------------
+ * Prominent styling for main actions using accent colors.
+ */
+.one-btn-primary {
+  background: var(--one-accent);
+  border-color: var(--one-accent);
+  color: var(--one-bg-primary);  /* High contrast text */
+}
+
+.one-btn-primary:hover:not(:disabled) {
+  background: var(--one-accent-hover);
+  border-color: var(--one-accent-hover);
+}
+
+.one-btn-primary:active:not(:disabled) {
+  background: var(--one-accent-active);
+  border-color: var(--one-accent-active);
+  transform: translateY(1px);    /* Subtle press effect */
+}
+
+.one-btn-primary:focus {
+  border-color: var(--one-accent-active);
+}
+
+/**
+ * SECONDARY BUTTON STYLING
+ * -----------------------
+ * Subtle styling for secondary actions using neutral colors.
+ */
+.one-btn-secondary {
+  background: var(--one-bg-primary);
+  border-color: var(--one-border-primary);
+  color: var(--one-text-secondary);
+}
+
+.one-btn-secondary:hover:not(:disabled) {
+  background: var(--one-bg-secondary);
+  border-color: var(--one-border-secondary);
+  color: var(--one-text-primary);
+}
+
+.one-btn-secondary:active:not(:disabled) {
+  background: var(--one-surface-hover);
+  border-color: var(--one-border-tertiary);
+  transform: translateY(1px);
+}
+
+.one-btn-secondary:focus {
+  border-color: var(--one-accent);
+}
+
+/* ========================================================================
+   UPLOAD COMPONENT - MODERN DROPZONE INTERFACE
+   ======================================================================== */
+
+/**
+ * UPLOAD COMPONENT - MAIN CONTAINER
+ * --------------------------------
+ * Modern drag-and-drop upload interface with square aspect ratio design.
+ * Replaces traditional file inputs with a more intuitive card-based approach.
+ *
+ * USAGE EXAMPLE:
+ * <div class="one-upload">
+ *   <input type="file" class="one-upload-input" id="imageUpload" accept="image/*">
+ *   <label for="imageUpload" class="one-dropzone">
+ *     <div class="one-dropzone-inner">
+ *       <!-- Upload prompt content -->
+ *     </div>
+ *   </label>
+ * </div>
+ */
+.one-upload {
+  padding: 2px;
+  width: 100%;
+  // max-width: 248px;           /* Square card optimal size */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/**
+ * ACCESSIBLE FILE INPUT
+ * --------------------
+ * Hidden file input following accessibility best practices.
+ * Screen readers can still access it while it's visually hidden.
+ */
+.one-upload-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/**
+ * DROPZONE INTERFACE
+ * -----------------
+ * Interactive drop target with square aspect ratio design.
+ * Supports both click-to-select and drag-and-drop interactions.
+ *
+ * STATES:
+ * - Default: Neutral appearance inviting interaction
+ * - Hover: Enhanced visibility on mouse over
+ * - Dragging: Active state during drag operations
+ * - Has Image: Modified appearance when image is loaded
+ */
+.one-dropzone {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;        /* Perfect square */
+  border-radius: 5px;
+  background: var(--one-bg-secondary);
+  border: 1px solid var(--one-border-primary);
+  cursor: pointer;
+  position: relative;
+  box-shadow: inset 0 0 0 1px var(--one-bg-tertiary); /* Subtle inner border */
+}
+
+.one-dropzone:hover {
+  border-color: var(--one-border-secondary);
+  background: var(--one-surface-hover);
+}
+
+/* Active drag state */
+.one-dropzone.dragging {
+  background: var(--one-crop-overlay);
+  border-color: var(--one-accent);
+  box-shadow: inset 0 0 0 2px var(--one-crop-overlay);
+}
+
+/* State when image is loaded */
+.one-dropzone.has-image {
+  background: var(--one-bg-primary);
+  border: 1px solid var(--one-border-primary);
+  box-shadow: none;
+}
+
+/**
+ * DROPZONE CONTENT AREA
+ * --------------------
+ * Inner content area for upload prompts and loaded images.
+ * Flexbox centering for optimal content positioning.
+ */
+.one-dropzone-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--one-text-tertiary);
+  gap: 8px;
+  flex-direction: column;
+  text-align: center;
+  padding: 16px;
+}
+
+/**
+ * DROPZONE LABEL TEXT
+ * ------------------
+ * Instructional text for upload interaction.
+ */
+.one-dropzone-label {
+  font-size: 14px;
+  color: var(--one-text-tertiary);
+  font-weight: 500;
+}
+
+/**
+ * UPLOADED IMAGE PREVIEW
+ * ---------------------
+ * Image element for displaying uploaded files within the dropzone.
+ * Maintains aspect ratio while filling the available space.
+ */
+.one-dropzone-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* Fill space while maintaining aspect ratio */
+  border-radius: 4px;         /* Slightly smaller radius than container */
+  background: var(--one-bg-primary);
+}
+
+/* ========================================================================
+   RESULT PREVIEW - CROP OUTPUT DISPLAY
+   ======================================================================== */
+
+/**
+ * RESULT PREVIEW CARD
+ * ------------------
+ * Displays the final cropped image result in a card format.
+ * Matches the upload component's square design for consistency.
+ *
+ * USAGE: Shows the output of crop operations before final save/export.
+ */
+.one-result-card {
+  width: 100%;
+  max-width: 420px;
+  margin: 16px auto 32px;
+  background: var(--one-bg-secondary);
+  border: 1px solid var(--one-border-primary);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/**
+ * RESULT FRAME CONTAINER
+ * ---------------------
+ * Square container for the result image with consistent styling.
+ */
+.one-result-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;        /* Square aspect ratio */
+  background: var(--one-bg-tertiary);
+  border-radius: 10px;
+  border: 1px dashed var(--one-border-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/**
+ * RESULT IMAGE ELEMENT
+ * -------------------
+ * Final cropped image display with cover fitting.
+ */
+.one-result-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/**
+ * EMPTY STATE STYLING
+ * ------------------
+ * Placeholder appearance when no result is available.
+ */
+.one-result-empty svg {
+  color: var(--one-text-tertiary);
+}
+
+/* ========================================================================
+   ACCESSIBILITY UTILITIES
+   ======================================================================== */
+
+/**
+ * SCREEN READER ONLY TEXT
+ * ----------------------
+ * Utility class for text that should be available to screen readers
+ * but not visible on screen. Follows accessibility best practices.
+ *
+ * USAGE: <span class="sr-only">Additional context for screen readers</span>
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================================================
+   RESPONSIVE DESIGN - MOBILE AND TABLET ADAPTATIONS
+   ======================================================================== */
+
+/**
+ * DESKTOP AND LARGE TABLET OPTIMIZATIONS (max-width: 1024px)
+ * ---------------------------------------------------------
+ * Adjustments for medium-sized screens and tablets in landscape orientation.
+ */
+@media (max-width: 1024px) {
+  .one-modal-content {
+    max-width: 95vw;          /* Use more available screen width */
+  }
+
+  .one-controls-section {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  /* Enhanced image area for larger tablets */
+  .one-image-crop-container.one-vertical-image {
+    min-height: 380px;
+    max-height: 520px;
+  }
+
+  .one-image-crop-container.one-horizontal-image {
+    min-height: 340px;
+    max-height: 460px;
+  }
+}
+
+/**
+ * TABLET AND SMALL LAPTOP ADAPTATIONS (max-width: 768px)
+ * -----------------------------------------------------
+ * Comprehensive responsive adjustments for tablet devices and smaller laptops.
+ */
+@media (max-width: 768px) {
+  /* Modal positioning and sizing */
+  .one-modal {
+    padding: 8px;
+    align-items: flex-start;   /* Top-aligned for better mobile UX */
+  }
+
+  .one-modal-content {
+    max-width: 100%;
+    max-height: 95vh;
+    border-radius: 8px;
+    margin-top: 8px;
+  }
+
+  /* Header adjustments */
+  .one-modal-header {
+    padding: 16px 16px 12px;
+  }
+
+  .one-modal-title {
+    font-size: 16px;
+  }
+
+  .one-modal-subtitle {
+    font-size: 12px;
+  }
+
+  /* Controls layout changes */
+  .one-controls-section {
+    padding: 12px 16px;
+    gap: 12px;
+    grid-template-columns: 1fr;  /* Single column layout */
+  }
+
+  .one-transform-controls,
+  .one-fit-controls {
+    justify-content: center;     /* Center button groups */
+  }
+
+  /* Image area optimization for tablets */
+  .one-image-crop-container {
+    padding: 10px;
+  }
+
+  .one-image-crop-container.one-vertical-image {
+    min-height: 320px;
+    max-height: 420px;
+  }
+
+  .one-image-crop-container.one-horizontal-image {
+    min-height: 280px;
+    max-height: 360px;
+  }
+
+  /* Enhanced touch targets for resize handles */
+  .one-resize-handle.one-corner-tl,
+  .one-resize-handle.one-corner-tr,
+  .one-resize-handle.one-corner-bl,
+  .one-resize-handle.one-corner-br {
+    width: 16px;
+    height: 16px;
+  }
+
+  .one-resize-handle.one-corner-tl { left: -8px; top: -8px; }
+  .one-resize-handle.one-corner-tr { right: -8px; top: -8px; }
+  .one-resize-handle.one-corner-bl { left: -8px; bottom: -8px; }
+  .one-resize-handle.one-corner-br { right: -8px; bottom: -8px; }
+
+  .one-resize-handle.one-edge-t,
+  .one-resize-handle.one-edge-b,
+  .one-resize-handle.one-edge-l,
+  .one-resize-handle.one-edge-r {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* Footer button layout for mobile */
+  .one-modal-footer {
+    padding: 12px 16px;
+    flex-direction: column-reverse; /* Stack buttons vertically */
+  }
+
+  .one-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/**
+ * MOBILE PHONE OPTIMIZATIONS (max-width: 480px)
+ * ---------------------------------------------
+ * Comprehensive mobile-first optimizations for smartphone devices.
+ */
+@media (max-width: 480px) {
+  /* Minimal modal margins for small screens */
+  .one-modal {
+    padding: 4px;
+  }
+
+  .one-modal-content {
+    margin-top: 4px;
+    border-radius: 6px;
+  }
+
+  /* Compact header for mobile */
+  .one-modal-header {
+    padding: 12px 12px 10px;
+  }
+
+  .one-modal-title {
+    font-size: 15px;
+  }
+
+  /* Tighter control spacing */
+  .one-controls-section {
+    padding: 10px 12px;
+  }
+
+  .one-control-btn {
+    min-width: 32px;
+    height: 32px;
+    padding: 6px;
+  }
+
+  /* Optimized image area for mobile screens */
+  .one-image-crop-container {
+    padding: 8px;
+  }
+
+  .one-image-crop-container.one-vertical-image {
+    min-height: 300px;
+    max-height: 380px;
+  }
+
+  .one-image-crop-container.one-horizontal-image {
+    min-height: 240px;
+    max-height: 320px;
+  }
+
+  /* Mobile-optimized footer */
+  .one-modal-footer {
+    padding: 10px 12px;
+  }
+
+  .one-btn {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+}
+
+/* ========================================================================
+   ACCESSIBILITY ENHANCEMENTS
+   ======================================================================== */
+
+/**
+ * HIGH CONTRAST MODE SUPPORT
+ * -------------------------
+ * Enhanced visibility for users who prefer high contrast interfaces.
+ * Increases border widths and opacity values for better definition.
+ */
+@media (prefers-contrast: more) {
+  .one-crop-area {
+    border-width: 3px;
+    background: var(--one-crop-overlay);
+  }
+
+  .one-resize-handle {
+    border-width: 3px;
+  }
+
+  .one-grid-line {
+    background: var(--one-crop-grid);
+    opacity: 1;               /* Full opacity for high contrast */
+  }
+}
+
+/**
+ * REDUCED MOTION SUPPORT
+ * ---------------------
+ * Removes motion effects for users who prefer reduced animation.
+ * Disables transforms and transitions that could cause discomfort.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .one-resize-handle:hover {
+    transform: none;
+  }
+
+  .one-btn:active,
+  .one-control-btn:active,
+  .one-zoom-btn:active {
+    transform: none;
+  }
+}
+
+/**
+ * ENHANCED FOCUS VISIBILITY
+ * ------------------------
+ * Modern focus-visible pseudo-class for better keyboard navigation.
+ * Provides clear focus indicators only when needed.
+ */
+.one-crop-area:focus-visible {
+  border-color: var(--one-accent-active);
+  border-width: 3px;
+}
+
+/* ========================================================================
+   USER INTERACTION ENHANCEMENTS
+   ======================================================================== */
+
+/**
+ * TEXT SELECTION STYLING
+ * ---------------------
+ * Custom selection colors that match the component's theme.
+ */
+::selection {
+  background: var(--one-crop-overlay);
+  color: inherit;
+}
+
+/**
+ * CUSTOM SCROLLBAR STYLING
+ * -----------------------
+ * Themed scrollbars for webkit-based browsers.
+ * Maintains visual consistency with the component design.
+ */
+.one-modal::-webkit-scrollbar {
+  width: 8px;
+}
+
+.one-modal::-webkit-scrollbar-track {
+  background: var(--one-surface-hover);
+}
+
+.one-modal::-webkit-scrollbar-thumb {
+  background: var(--one-border-secondary);
+  border-radius: 4px;
+}
+
+.one-modal::-webkit-scrollbar-thumb:hover {
+  background: var(--one-border-tertiary);
+}
+
+/* ========================================================================
+   DISABLED STATES - COMPREHENSIVE COVERAGE
+   ======================================================================== */
+
+/**
+ * DISABLED COMPONENT STATES
+ * ------------------------
+ * Consistent disabled styling across all interactive components.
+ * Provides clear visual feedback when functionality is temporarily unavailable.
+ */
+
+/* Disabled dropzone and modal states */
+.one-dropzone.disabled,
+.one-modal-content.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.one-dropzone.disabled:hover {
+  border-color: var(--one-border-primary);
+  background: var(--one-bg-secondary);
+}
+
+/* Disabled crop area */
+.one-crop-area.disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.one-crop-area.disabled:focus {
+  border-color: var(--one-border-secondary);
+  border-width: 2px;
+}
+
+/**
+ * DISABLED BUTTON STATES
+ * ---------------------
+ * Comprehensive disabled styling for all button types.
+ * Prevents interaction and provides clear visual feedback.
+ */
+.one-control-btn:disabled,
+.one-zoom-btn:disabled,
+.one-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;       /* Completely disable interaction */
+}
+
+.one-aspect-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: var(--one-bg-tertiary);
+}
+
+/* ========================================================================
+   BOOTSTRAP INTEGRATION - THEME COMPATIBILITY
+   ======================================================================== */
+
+/**
+ * BOOTSTRAP THEME COMPATIBILITY OVERRIDES
+ * --------------------------------------
+ *
+
+/* Bootstrap theme compatibility */
+/* Override Bootstrap's data-bs-theme when using our component */
+[data-bs-theme="dark"] .one-modal,
+[data-bs-theme="dark"] .one-upload {
+  --one-bg-primary: #1e293b;
+  --one-bg-secondary: #0f172a;
+  --one-bg-tertiary: #334155;
+  --one-text-primary: #f8fafc;
+  --one-text-secondary: #cbd5e1;
+  --one-text-tertiary: #94a3b8;
+  --one-border-primary: #334155;
+  --one-border-secondary: #475569;
+  --one-border-tertiary: #64748b;
+  --one-shadow: rgba(0, 0, 0, 0.8);
+  --one-accent: #60a5fa;
+  --one-accent-hover: #3b82f6;
+  --one-accent-active: #2563eb;
+  --one-surface-hover: #334155;
+  --one-surface-active: #475569;
+  --one-crop-overlay: rgba(96, 165, 250, 0.12);
+  --one-crop-grid: rgba(96, 165, 250, 0.6);
+  --one-mask-overlay: rgba(0, 0, 0, 0.7);
+  --one-backdrop-blur: blur(12px);
+}
+
+[data-bs-theme="light"] .one-modal,
+[data-bs-theme="light"] .one-upload {
+  --one-bg-primary: #ffffff;
+  --one-bg-secondary: #f8fafc;
+  --one-bg-tertiary: #f1f5f9;
+  --one-text-primary: #1e293b;
+  --one-text-secondary: #475569;
+  --one-text-tertiary: #64748b;
+  --one-border-primary: #e2e8f0;
+  --one-border-secondary: #cbd5e1;
+  --one-border-tertiary: #94a3b8;
+  --one-shadow: rgba(15, 23, 42, 0.6);
+  --one-accent: #3b82f6;
+  --one-accent-hover: #2563eb;
+  --one-accent-active: #1d4ed8;
+  --one-surface-hover: #f8fafc;
+  --one-surface-active: #f1f5f9;
+  --one-crop-overlay: rgba(59, 130, 246, 0.08);
+  --one-crop-grid: rgba(59, 130, 246, 0.4);
+  --one-mask-overlay: rgba(0, 0, 0, 0.5);
+  --one-backdrop-blur: blur(8px);
+}
+
+/* High specificity overrides for Bootstrap integration */
+.one-modal .one-modal-content,
+.one-upload .one-dropzone {
+  color: var(--one-text-primary) !important;
+  background: var(--one-bg-primary) !important;
+}

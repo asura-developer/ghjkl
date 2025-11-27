@@ -1,0 +1,7 @@
+@if (node.expandable) {
+    <span class="cell-group-renderer" [style.paddingLeft.px]="12" (click)="invokeChangedClick()" [style.width.px]="node.level | cellLevelPadding:18">
+        @if (node.children?.length > 0 || masterDetail) {
+            <i [class.node-expanded]="node.expanded" class="bi bi-chevron-right expansion-icon"></i>
+        }
+    </span>
+}

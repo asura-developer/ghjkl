@@ -1,0 +1,143 @@
+<div class="app-content">
+
+    <content-header [functionStatus]="2"
+        [operationStatus]="operationStatus"
+        [id]="freightCardZoneId ?? null"
+        [saved]="saved"
+        [title]="'Freight Card Zone'"
+        [newFunctionCode]="'NEWFRC'"
+        [unlockFunctionCode]="'UNLFRC'"
+        [copyFunctionCode]="'CPYFRC'"
+        [saveFunctionCode]="'SAVFRC'"
+        [printFunctionCode]="'PRNFRC'"
+        [deleteFunctionCode]="'DTLFRC'"
+        [importFunctionCode]="'IMPFRC'"
+        [exportFunctionCode]="'EXPFRC'"
+        (newAction)="newAction($event)"
+        (saveAction)="saveAction($event)"
+        (unlockAction)="unlockAction($event)">
+    </content-header>
+
+    <div class="container-xl">
+        <div class="card m-3">
+            <form #f="ngForm">
+                <div class="card-header align-items-center d-flex">
+                    <!-- <div class="card-title mb-0 flex-grow-1">
+                        <button type="button" class="btn btn-primary btn-sm" aria-controls="collapseExample">
+                            <i class="bi bi-list-check"></i>
+                        </button>
+                        <span>&nbsp;&nbsp;</span>
+                    </div> -->
+                    <div class="flex-shrink-0">
+                        <ul ngbNav #cardHeader="ngbNav" [destroyOnHide]="false" [activeId]="1"
+                            (navChange)="navItemIndexChanged($event)"
+                            class="nav justify-content-end nav-tabs-custom rounded card-header-tabs">
+                            <li [ngbNavItem]="1">
+                                <a ngbNavLink><span class="d-block d-sm-none">
+                                        <i class="fas fa-home"></i></span>
+                                    <span class="d-none d-sm-block">Data</span>
+                                </a>
+                                <ng-template ngbNavContent>
+                                    <div class="row">
+                                        <label class="form-label h6 text-primary my-2">General Information</label>
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <label class="form-label">Freight Card Zone Code <span class="text-danger">*</span> ({{ maxCodeLength - (freightCardZoneCode?.length ?? 0) }})</label>
+                                            <div class="position-relative">
+                                                <input type="text"
+                                                    appInputValidator
+                                                    [validationType]="'code'"
+                                                    [name]="'freightCardZoneCode'"
+                                                    [class]="'form-control form-control-sm pe-4'"
+                                                    [disabled]="!(notAllowEdit)"
+                                                    [(ngModel)]="freightCardZoneCode"
+                                                    [placeholder]="'Freight Card Zone Code'"
+                                                    [class.is-invalid]="submitted && f.form.controls['freightCardZoneCode']?.errors" required/>
+                                                @if(freightCardZoneCode && freightCardZoneCode.length > 0 && notAllowEdit) {
+                                                    <span role="button" class="close-icon-input-text badge" (click)="freightCardZoneCode=''">
+                                                        <i class="bi bi-x-lg"></i>
+                                                    </span>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <label class="form-label">Freight Card Zone Title <span class="text-danger">*</span>  ({{ maxTitleLength - (freightCardZoneTitle?.length ?? 0)}})</label>
+                                            <div class="input-group">
+                                                <input type="text"
+                                                    [name]="'freightCardZoneTitle'"
+                                                    [class]="'form-control form-control-sm pe-4'"
+                                                    [disabled]="!(allowedEdit)"
+                                                    [(ngModel)]="freightCardZoneTitle"
+                                                    [placeholder]="'Freight Card Zone Title'"
+                                                    [maxlength]="maxTitleLength"
+                                                    [class.is-invalid]="submitted && f.form.controls['freightCardZoneTitle']?.errors" required/>
+                                                @if(freightCardZoneTitle && freightCardZoneTitle.length > 0 && allowedEdit) {
+                                                    <span role="button" class="close-icon-typeahead badge" (click)="freightCardZoneTitle=''">
+                                                        <i class="bi bi-x-lg"></i>
+                                                    </span>
+                                                }
+                                                <button type="button"
+                                                    [class]="'btn btn-primary btn-sm waves-effect waves-light px-2'"
+                                                    [disabled]="!(allowedEdit && freightCardZoneId)"
+                                                    (click)="addTitleLanguageAction()"><i class="bi bi-translate"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr>
+                                    <div class="row">
+                                        <label class="form-label h6 text-primary my-2">Status</label>
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <div>
+                                                <label class="form-label">Active Date <span class="text-danger">*</span></label>
+                                                <input type="datetime-local" 
+                                                    [class]="'form-control form-control-sm'"
+                                                    [disabled]="!(allowedEdit)" 
+                                                    [name]="'activeAt'"
+                                                    [(ngModel)]="activeAt"
+                                                    required
+                                                    [class.is-invalid]="submitted && f.form.controls['activeAt']?.errors">
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-6 col-md-3 my-1">
+                                            <div>
+                                                <label class="form-label">Expired Date</label>
+                                                <input type="datetime-local"
+                                                    [class]="'form-control form-control-sm'"
+                                                    [disabled]="!(allowedEdit)"
+                                                    [name]="'expireAt'"
+                                                    [(ngModel)]="expireAt">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <br>
+                                    <div class="row">
+                                    <div class="col-sm-6 col-md-3 my-1">
+                                        <label class="form-label">Freight Card Status</label>
+                                        <div class="form-check mb-3">
+                                            <input id="enableStatus"
+                                                type="checkbox"
+                                                class="form-check-input"
+                                                [disabled]="!(allowedEdit)"
+                                                name="enable status"
+                                                [(ngModel)]="enableStatus">
+                                            <label for="enableStatus" class="form-check-label">{{ enableStatus ? 'Enabled' : 'Disabled' }}</label>
+                                        </div>
+                                    </div>
+                                    </div>
+
+                                </ng-template>
+                            </li>
+                        </ul>
+                    </div>
+                </div><!-- end card header -->
+                <div class="card-body">
+                    <div [ngbNavOutlet]="cardHeader" class="text-muted"></div>
+                </div><!-- end card-body -->
+            </form>
+        </div>
+    </div>
+</div>

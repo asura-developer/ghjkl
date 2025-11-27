@@ -1,0 +1,38 @@
+//Fonts
+@import "custom/fonts/fonts";
+@import "languages";
+
+//Core files
+@import "./node_modules/bootstrap/scss/functions";
+@import "./node_modules/bootstrap/scss/variables";
+@import "./node_modules/bootstrap/scss/mixins.scss";
+@import "variables";
+@import "theme-light";
+
+// Structure
+@import "custom/structure/topbar";
+@import "custom/structure/vertical";
+@import "custom/structure/page-head";
+@import "custom/structure/footer";
+
+// Components
+@import "custom/components/avatar";
+@import "custom/components/helper";
+@import "custom/components/button-group";
+@import "custom/components/nav";
+@import "custom/components/print";
+@import "custom/components/status";
+
+// Plugins
+@import "custom/plugins/custom-scrollbar";
+@import "custom/plugins/ag-grid-community";
+@import "custom/plugins/calendar";
+
+// Pages
+@import "custom/pages/app";
+@import "custom/pages/authentication";
+@import "custom/pages/settings";
+
+// Custom Scss
+@import "./custom.scss";
+@import "./src/app/one-grid/scss/one-grid";

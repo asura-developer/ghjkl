@@ -1,0 +1,379 @@
+<div class="app-content">
+    <content-header
+        [functionStatus]="1"
+        [title]="'User List'"
+        [newFunctionCode]="'NEWUAU'"
+        [unlockFunctionCode]="'UNLUAU'"
+        [copyFunctionCode]="'CPYUAU'"
+        [saveFunctionCode]="'SAVUAU'"
+        [printFunctionCode]="'PRNUAU'"
+        [deleteFunctionCode]="'DELUAU'"
+        [importFunctionCode]="'IMPUAU'"
+        [exportFunctionCode]="'EXPUAU'"
+        (newAction)="newAction($event)">
+    </content-header>
+
+    <div class="card m-3 z-index-0">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-6 col-md-9 d-flex align-items-center">
+                    <button type="button" class="btn btn-primary btn-sm" (click)="openFilterContent(content)" [attr.aria-expanded]="!isCollapsed" aria-controls="collapseExample">
+                        <i class="bi bi-list-check"></i>
+                    </button>
+                </div>
+                <div class="col-6 col-md-3 app-search px-2 py-0">
+                    <div class="position-relative">
+                        <input type="text" class="form-control" [(ngModel)]="search" (keypress)="searchKeyPressed($event)" placeholder="{{ '_search' | translate }}...">
+                        <button type="button" class="btn btn-soft-link waves-effect" (click)="searchAction()">
+                            <i class="fas fa-search" style="color: #949494;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="row position-relative">
+                <ng-container *ngIf="!isMobileScreen">
+                    <div *ngTemplateOutlet="filterContent"></div>
+                </ng-container>
+
+                <ng-template #content let-offcanvas>
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title">User Filter</h5>
+                        <button type="button" class="btn-close" aria-label="Close" (click)="offcanvas.dismiss()"></button>
+                    </div>
+                    <div class="offcanvas-body pt-0">
+                        <ng-container *ngTemplateOutlet="filterContent"></ng-container>
+                    </div>
+                </ng-template>
+
+                <ng-template #filterContent>
+                    <div class="custom-ngb-collapse" [class.position-absolute]="!isMobileScreen">
+                        <div class="custom-dropdown-typeahead">
+
+                            <ng-template #rtSubCompany let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.subCompanyCode" [term]="t"></ngb-highlight>
+                                <ngb-highlight [result]="r.subCompanyTitle ? ((r.subCompanyCode ? ', ' : '') + r.subCompanyTitle) : null" [term]="t"></ngb-highlight>
+                            </ng-template>
+
+                            <ng-template #rtCompanyBranch let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.branchCode" [term]="t"></ngb-highlight>
+                                <ngb-highlight [result]="r.branchTitle ? ((r.branchCode ? ', ' : '') + r.branchTitle) : null" [term]="t"></ngb-highlight>
+                            </ng-template>
+
+                            <ng-template #rtCompanyDepartment let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.companyUserDepartmentCode" [term]="t"></ngb-highlight>
+                                <ngb-highlight [result]="r.userDepartmentTitle ? ((r.companyUserDepartmentCode ? ', ' : '') + r.userDepartmentTitle) : null" [term]="t"></ngb-highlight>
+                            </ng-template>
+
+                            <ng-template #rtCompanyUserPosition let-r="result" let-t="term">
+                                <ngb-highlight [result]="r.companyUserPositionCode" [term]="t"></ngb-highlight>
+                                <ngb-highlight [result]="r.userPositionTitle ? ((r.companyUserPositionCode ? ', ' : '') + r.userPositionTitle) : null" [term]="t"></ngb-highlight>
+                            </ng-template>
+
+                            <div class="cs-scrollbar-none" [ngStyle]="!isMobileScreen && { 'height': height, 'overflow': 'auto', 'margin-left': '12px' }">
+                                <div ngbAccordion #accordion="ngbAccordion">
+                                    <div class="custom-ngb-accorddion-item" ngbAccordionItem="generalPanel" [collapsed]="false">
+                                        <h2 ngbAccordionHeader>
+                                            <button ngbAccordionButton>General</button>
+                                        </h2>
+                                        <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                                            <div class="p-2" ngbAccordionBody>
+                                                <ng-template>
+                                                    <div class="my-1">
+                                                        <label class="form-label">Company</label>
+                                                        <div class="input-group">
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                                                @if (subCompanyTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-building"></i> }
+                                                            </button>
+                                                            <input type="text"
+                                                                class="form-control form-control-sm pe-4"
+                                                                [name]="'subCompany'"
+                                                                [ngModel]="subCompany && subCompany.subCompanyTitle ? subCompany.subCompanyTitle : null"
+                                                                [ngbTypeahead]="typeAheadSetSubCompany"
+                                                                [resultTemplate]="rtSubCompany"
+                                                                [readOnly]="false"
+                                                                [editable]="true"
+                                                                (selectItem)="selectItemSubCompanyChanged($event)"
+                                                                (focusout)="focusoutSubCompany()"
+                                                                placeholder = "Company"/>
+                                                            @if(subCompany && subCompany.subCompanyId) {
+                                                                <span role="button" class="close-icon-typeahead badge" (click)="resetSubCompanySelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                            <button type="button" class="btn btn-primary btn-sm px-2"
+                                                                [disabled]="(notAllowEdit)"
+                                                                (click)="buttonSelectSubCompanyClicked()">
+                                                                <i class="bi bi-three-dots-vertical"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="my-1">
+                                                        <label class="form-label">Account Number ({{ accountNumbers.length ?? 0 }})</label>
+                                                        <div class="form-control form-control-sm d-flex overflow-auto cs-scrollbar-none px-1">
+                                                            @if (accountNumbers && accountNumbers.length > 0) {
+                                                                <ul class="d-flex list-unstyled m-0 p-0">
+                                                                    @for (accNumber of accountNumbers; track accNumber) {
+                                                                        <li class="d-flex bg-light rounded px-1 me-1 cs-white-space-nowrap">
+                                                                            <a class="text-body" href="javascript:void(0);">{{accNumber}}</a>
+                                                                            <span role="button" class="tab-close ps-1" (click)="removeAccountNumberTag(accNumber)">
+                                                                                <i class="bi bi-x"></i>
+                                                                            </span>
+                                                                        </li>
+                                                                    }
+                                                                </ul>
+                                                            }
+                                                            <input type="text"
+                                                                name="{{ 'accountNumber' }}"
+                                                                class="border-0 cs-input-tag-width"
+                                                                [disabled]="(notAllowEdit)"
+                                                                [(ngModel)]="accountNumber"
+                                                                (keydown)="addAccountNumberTag($event)"
+                                                                (paste)="pasteAccountNumberTag($event)"
+                                                                [placeholder]="accountNumbers.length > 0 ? '' : 'Account number'"/>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="my-1">
+                                                        <label class="form-label">Username ({{ usernames.length ?? 0 }})</label>
+                                                        <div class="form-control form-control-sm d-flex overflow-auto cs-scrollbar-none px-1">
+                                                            @if (usernames && usernames.length > 0) {
+                                                                <ul class="d-flex list-unstyled m-0 p-0">
+                                                                    @for (username of usernames; track username) {
+                                                                        <li class="d-flex bg-light rounded px-1 me-1 cs-white-space-nowrap">
+                                                                            <a class="text-body" href="javascript:void(0);">{{username}}</a>
+                                                                            <span role="button" class="tab-close ps-1" (click)="removeUsernameTag(username)">
+                                                                                <i class="bi bi-x"></i>
+                                                                            </span>
+                                                                        </li>
+                                                                    }
+                                                                </ul>
+                                                            }
+                                                            <input type="text"
+                                                                name="{{ 'username data' }}"
+                                                                class="border-0 cs-input-tag-width"
+                                                                [disabled]="(notAllowEdit)"
+                                                                [(ngModel)]="username"
+                                                                (keydown)="addUsernameTag($event)"
+                                                                (paste)="pasteUsernameTag($event)"
+                                                                [placeholder]="usernames.length > 0 ? '' : 'Username'"/>
+                                                        </div>
+                                                    </div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="custom-ngb-accorddion-item" ngbAccordionItem="departmentPositionPanel" [collapsed]="true">
+                                        <h2 ngbAccordionHeader>
+                                            <button ngbAccordionButton>Department & Position</button>
+                                        </h2>
+                                        <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                                            <div class="p-2" ngbAccordionBody>
+                                                <ng-template>
+                                                    <div class="my-1">
+                                                        <label class="form-label">Department</label>
+                                                        <div class="input-group">
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                                                @if (companyUserDepartmentTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-diagram-3"></i> }
+                                                            </button>
+                                                            <input type="text"
+                                                                class="form-control form-control-sm pe-4"
+                                                                name="{{ 'company user department' }}"
+                                                                [ngModel]="companyUserDepartment && companyUserDepartment.userDepartmentTitle ? companyUserDepartment.userDepartmentTitle : null"
+                                                                [ngbTypeahead]="typeAheadSetCompanyUserDepartment"
+                                                                [resultTemplate]="rtCompanyDepartment"
+                                                                [readOnly]="false"
+                                                                [editable]="true"
+                                                                (selectItem)="selectItemCompanyUserDepartmentChanged($event)"
+                                                                (focusout)="focusoutCompanyUserDepartment()"
+                                                                placeholder = "User department"/>
+                                                            @if(companyUserDepartment && companyUserDepartment.companyUserDepartmentId) {
+                                                                <span role="button" class="close-icon-typeahead badge" (click)="resetUserDepartmentSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                            <button type="button"
+                                                                class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                                                                [disabled]="(notAllowEdit)"
+                                                                (click)="buttonSelectCompanyUserDepartmentClicked()">
+                                                                <i class="bi bi-three-dots-vertical"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="my-1">
+                                                        <label class="form-label">Position</label>
+                                                        <div class="input-group">
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                                                @if (companyUserPositionTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-pin-map"></i> }
+                                                            </button>
+                                                            <input type="text"
+                                                                class="form-control form-control-sm pe-4"
+                                                                name="{{ 'company user position' }}"
+                                                                [ngModel]="companyUserPosition && companyUserPosition.userPositionTitle ? companyUserPosition.userPositionTitle : null"
+                                                                [ngbTypeahead]="typeAheadSetCompanyUserPosition"
+                                                                [resultTemplate]="rtCompanyUserPosition"
+                                                                [readOnly]="false"
+                                                                [editable]="true"
+                                                                (selectItem)="selectItemCompanyUserPositionChanged($event)"
+                                                                (focusout)="focusoutCompanyUserPosition()"
+                                                                placeholder = "User position"/>
+                                                            @if(companyUserPosition && companyUserPosition.companyUserPositionId) {
+                                                                <span role="button" class="close-icon-typeahead badge" (click)="resetUserPositionSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                            <button type="button"
+                                                                class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                                                                [disabled]="(notAllowEdit)"
+                                                                (click)="buttonSelectCompanyUserPositionClicked()">
+                                                                <i class="bi bi-three-dots-vertical"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="custom-ngb-accorddion-item" ngbAccordionItem="branchPanel" [collapsed]="true">
+                                        <h2 ngbAccordionHeader>
+                                            <button ngbAccordionButton>Branch</button>
+                                        </h2>
+                                        <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                                            <div class="p-2" ngbAccordionBody>
+                                                <ng-template>
+                                                    <div class="my-1">
+                                                        <label class="form-label">Default Branch</label>
+                                                        <div class="input-group">
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                                                @if (companyBranchTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-diagram-2"></i> }
+                                                            </button>
+                                                            <input type="text"
+                                                                class="form-control form-control-sm pe-4"
+                                                                name="{{ 'default branch' }}"
+                                                                [ngModel]="companyBranch && companyBranch.branchTitle ? companyBranch.branchTitle : null"
+                                                                [ngbTypeahead]="typeAheadSetCompanyBranch"
+                                                                [resultTemplate]="rtCompanyBranch"
+                                                                [readOnly]="false"
+                                                                [editable]="true"
+                                                                (selectItem)="selectItemCompanyBranchChanged($event)"
+                                                                (focusout)="focusoutCompanyBranch()"
+                                                                placeholder = "Default branch"/>
+                                                            @if(companyBranch && companyBranch.branchId) {
+                                                                <span role="button" class="close-icon-typeahead badge" (click)="resetBranchSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                            <button type="button"
+                                                                class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                                                                [disabled]="(notAllowEdit)"
+                                                                (click)="buttonSelectCompanyBranchClicked()">
+                                                                <i class="bi bi-three-dots-vertical"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="my-1">
+                                                        <label class="form-label">Operation Branch</label>
+                                                        <div class="input-group">
+                                                            <button type="button" class="btn btn-primary btn-sm disabled-pointer px-2">
+                                                                @if (operationBranchTypeaheadSearching) { <i class="bx bx-loader bx-spin font-size-12 align-middle"></i> } @else { <i class="bi bi-diagram-2"></i> }
+                                                            </button>
+                                                            <input type="text"
+                                                                class="form-control form-control-sm pe-4"
+                                                                name="{{ 'operationBranch' }}"
+                                                                [ngModel]="operationBranch && operationBranch.branchTitle ? operationBranch.branchTitle : null"
+                                                                [ngbTypeahead]="typeAheadSetOperationBranch"
+                                                                [resultTemplate]="rtCompanyBranch"
+                                                                [readOnly]="false"
+                                                                [editable]="true"
+                                                                (selectItem)="selectItemOperationBranchChanged($event)"
+                                                                (focusout)="focusoutOperationBranch()"
+                                                                placeholder = "Operation Branch"/>
+                                                            @if(operationBranch && operationBranch.branchId) {
+                                                                <span role="button" class="close-icon-typeahead badge" (click)="resetOperationBranchSelection()">
+                                                                    <i class="bi bi-x-lg"></i>
+                                                                </span>
+                                                            }
+                                                            <button type="button"
+                                                                class="btn btn-primary btn-sm waves-effect waves-light px-2"
+                                                                [disabled]="(notAllowEdit)"
+                                                                (click)="buttonSelectOperationBranchClicked()">
+                                                                <i class="bi bi-three-dots-vertical"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="custom-ngb-accorddion-item" ngbAccordionItem="statusPanel" [collapsed]="true">
+                                        <h2 ngbAccordionHeader>
+                                            <button ngbAccordionButton>Status</button>
+                                        </h2>
+                                        <div ngbAccordionCollapse [class.cs-ngb-accordion-collapse]="isMobileScreen">
+                                            <div class="p-2" ngbAccordionBody>
+                                                <ng-template>
+                                                    <div class="my-1">
+                                                        <label class="form-label">Active & Enable Status</label>
+                                                        <div class="input-group">
+                                                            <select class="form-select form-select-sm"
+                                                                name="{{ 'active status' }}"
+                                                                [(ngModel)]="activeStatus"
+                                                                (ngModelChange)="userActiveStatusSelectChanged($event)">
+                                                                <option *ngFor="let active of activeStatusOption" [value]="active.value">{{active.text}}</option>
+                                                            </select>
+                                                            <select class="form-select form-select-sm"
+                                                                name="{{ 'enable status' }}"
+                                                                [(ngModel)]="enableStatus"
+                                                                (ngModelChange)="userEnableStatusSelectChanged($event)">
+                                                                <option *ngFor="let enable of enableStatusOption" [value]="enable.value">{{enable.text}}</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </ng-template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div [ngClass]="isMobileScreen ? 'w-100': 'accordion-filter-bg position-sticky bottom-0 z-index-10 w-100'">
+                                    <div class="btn-group w-100 mt-3">
+                                        <button type="button" class="btn btn-primary btn-sm" (click)="searchAction()"><i class="bi bi-search align-middle"></i>&nbsp;Search</button>
+                                        <button type="button" class="btn btn-primary btn-sm" (click)="resetAction()"><i class="bi bi-x align-middle"></i>&nbsp;Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+
+                <div [class.cs-content-filter-active]="!isCollapsed && !isMobileScreen" class="col cs-content-filter">
+                  <one-grid
+                    [ngStyle]="{ height }"
+                    [defaultColumnDef]="defaultColumnDef"
+                    [columnDefs]="columnDefs"
+                    [rowSelection]="'multiple'"
+                    [context]="context"
+                    [rowData]="rowData"
+                    [pagination]="true"
+                    [paginate]="paginate"
+                    (onRowGotoDetail)="rowActionSelected($event)"
+                    (goToFirst)="goToFirst($event)"
+                    (goToLast)="goToLast($event)"
+                    (goToPrevious)="goToPrevious($event)"
+                    (goToNext)="goToNext($event)"
+                    (pageSizeChange)="pageSizeChanged($event)"
+                    (onGridReady)="onGridReady($event)">
+                  </one-grid>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

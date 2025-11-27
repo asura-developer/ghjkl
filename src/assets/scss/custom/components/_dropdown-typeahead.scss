@@ -1,0 +1,16 @@
+.custom-dropdown-typeahead {
+    .dropdown-menu.show {
+        font-size: 12px;
+        z-index:2;
+
+        .dropdown-item {
+            padding: 0.05rem 0.5rem;
+            color: #777c7f;
+
+            &.active {
+                --bs-text-opacity: 1;
+                color: rgba(var(--bs-primary-rgb), var(--bs-text-opacity));
+            }
+        }
+    }
+}

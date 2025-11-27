@@ -1,0 +1,539 @@
+<!--
+  MAIN UPLOAD CONTAINER
+  Provides the initial file upload interface with drag & drop support
+-->
+<div class="one-upload">
+  <!-- Hidden file input element - triggered by clicking the label -->
+  <input
+    id="oneUploader"
+    class="one-upload-input"
+    type="file"
+    accept="image/*"
+    [disabled]="disable"
+    (change)="onFileChange($event)"
+  />
+
+  <!--
+    Upload dropzone label - serves as the clickable upload area
+    Handles drag events and visual states
+  -->
+  <label
+    for="oneUploader"
+    class="one-dropzone"
+    [class.dragging]="isDragging && !disableDragDrop && !disable"
+    [class.has-image]="!!resultSrc"
+    [class.disabled]="disable"
+    (dragover)="!disableDragDrop && !disable && onDragOver($event)"
+    (dragleave)="!disableDragDrop && !disable && onDragLeave($event)"
+    (drop)="!disableDragDrop && !disable && onDrop($event)"
+    [style.pointer-events]="disable ? 'none' : 'auto'"
+  >
+    <!-- Display cropped result image if available -->
+    <img
+      *ngIf="resultSrc"
+      [src]="resultSrc"
+      alt="Cropped image"
+      class="one-dropzone-img"
+    />
+
+    <!-- Initial upload state - shows upload icon and instructions -->
+    <div class="one-dropzone-inner" *ngIf="!resultSrc">
+      <!-- Camera/image upload icon -->
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <path d="M21 15l-5-5L5 21"></path>
+      </svg>
+
+      <!-- Upload instruction text -->
+      <div class="one-dropzone-label">
+        {{ disable ? 'Click to upload or drag and drop' : 'Click to upload or drag and drop' }}
+      </div>
+    </div>
+
+    <!-- Screen reader text for accessibility when image is present -->
+    <span class="sr-only" *ngIf="resultSrc">{{ disable ? 'Upload disabled' : 'Change image' }}</span>
+  </label>
+</div>
+
+<!--
+  CROPPING MODAL
+  Full-screen modal that appears when an image is selected for cropping
+  Contains all cropping tools and controls
+-->
+<div class="one-modal" *ngIf="imageSrc">
+  <!-- Modal backdrop - clicking closes the modal -->
+  <div class="one-modal-backdrop" (click)="!disable && closeModal()" aria-hidden="true"></div>
+
+  <!--
+    Main modal content container
+    Uses CDK focus trap for accessibility
+  -->
+  <div
+    #modalContent
+    class="one-modal-content"
+    [class.disabled]="disable"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="one-modal-title"
+    cdkTrapFocus
+    cdkTrapFocusAutoCapture
+  >
+    <!--
+      MODAL HEADER
+      Contains title, subtitle, and close button
+    -->
+    <div class="one-modal-header">
+      <div class="one-header-content">
+        <h2 id="one-modal-title" class="one-modal-title">One Image Crop</h2>
+        <p class="one-modal-subtitle">
+          {{ disable ? 'Cropping is currently disabled' : 'Adjust the crop area to create the perfect image sizes' }}
+        </p>
+      </div>
+
+      <!-- Close button with X icon -->
+      <button
+        class="one-modal-close"
+        (click)="closeModal()"
+        [disabled]="disable"
+        aria-label="Close"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!--
+      CONTROLS SECTION
+      Contains all the image manipulation controls organized in groups
+    -->
+    <div class="one-controls-section" [style.pointer-events]="disable ? 'none' : 'auto'">
+
+      <!--
+        TRANSFORM CONTROLS GROUP
+        Rotation and mirroring buttons (shown conditionally)
+      -->
+      <div class="one-control-group" *ngIf="enableRotate || enableMirror">
+        <label class="one-control-label">Transform</label>
+        <div class="one-transform-controls">
+          <!-- Rotate left button (-90 degrees) -->
+          <button
+            *ngIf="enableRotate"
+            type="button"
+            class="one-control-btn"
+            [disabled]="disable"
+            (click)="rotateLeft()"
+            aria-label="Rotate Left"
+            title="Rotate Left"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M2.5 2v6h6M2.66 15.57a10 10 0 1 0 .57-8.38"></path>
+            </svg>
+          </button>
+
+          <!-- Rotate right button (+90 degrees) -->
+          <button
+            *ngIf="enableRotate"
+            type="button"
+            class="one-control-btn"
+            [disabled]="disable"
+            (click)="rotateRight()"
+            aria-label="Rotate Right"
+            title="Rotate Right"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38"></path>
+            </svg>
+          </button>
+
+          <!-- Horizontal mirror/flip button -->
+          <button
+            *ngIf="enableMirror"
+            type="button"
+            class="one-control-btn"
+            [disabled]="disable"
+            (click)="mirrorHorizontal()"
+            aria-label="Mirror Horizontal"
+            title="Flip Horizontal"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3m8 0h3a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-3m0 18V3"></path>
+            </svg>
+          </button>
+
+          <!-- Vertical mirror/flip button -->
+          <button
+            *ngIf="enableMirror"
+            type="button"
+            class="one-control-btn"
+            [disabled]="disable"
+            (click)="mirrorVertical()"
+            aria-label="Mirror Vertical"
+            title="Flip Vertical"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 8V5a2 2 0 0 1 2-2h14c1.1 0 2 .9 2 2v3M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3M21 12H3"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!--
+        ASPECT RATIO CONTROL GROUP
+        Dropdown for selecting predefined aspect ratios
+      -->
+      <div class="one-control-group">
+        <label for="aspectRatioSelect" class="one-control-label">Aspect Ratio</label>
+        <div class="one-select-wrapper">
+          <!-- Aspect ratio selection dropdown -->
+          <select
+            id="aspectRatioSelect"
+            class="one-aspect-select"
+            [disabled]="disable"
+            [(ngModel)]="selectedAspectRatio"
+            (change)="setAspectRatio(selectedAspectRatio)"
+          >
+            <option *ngFor="let option of aspectRatioOptions" [ngValue]="option.value">{{ option.label }}</option>
+          </select>
+
+          <!-- Dropdown arrow icon -->
+          <svg class="one-select-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6,9 12,15 18,9"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <!--
+        ZOOM CONTROLS GROUP
+        Zoom in/out buttons with current zoom level display
+      -->
+      <div class="one-control-group" *ngIf="enableZoom">
+        <label class="one-control-label">Zoom</label>
+        <div class="one-zoom-controls">
+          <!-- Zoom out button -->
+          <button
+            type="button"
+            class="one-zoom-btn"
+            [disabled]="disable"
+            (click)="zoomOut()"
+            aria-label="Zoom Out"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+
+          <!-- Current zoom level display -->
+          <span class="one-zoom-value">{{ zoom | number:'1.0-2' }}x</span>
+
+          <!-- Zoom in button -->
+          <button
+            type="button"
+            class="one-zoom-btn"
+            [disabled]="disable"
+            (click)="zoomIn()"
+            aria-label="Zoom In"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!--
+        FIT IMAGE CONTROLS GROUP
+        Utility buttons for fitting and resetting crop area
+      -->
+      <div class="one-control-group">
+        <label class="one-control-label">Fit Image</label>
+        <div class="one-fit-controls">
+          <!-- Fit to container button - scales image to fit within crop bounds -->
+          <button
+            type="button"
+            class="one-control-btn"
+            [disabled]="disable"
+            (click)="fitToContainer()"
+            title="Fit to Container"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+            </svg>
+          </button>
+
+          <!-- Reset crop button - returns crop area to initial state -->
+          <button
+            type="button"
+            class="one-control-btn"
+            [disabled]="disable"
+            (click)="resetCrop()"
+            title="Reset Crop"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+              <path d="M21 3v5h-5"></path>
+              <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+              <path d="M3 21v-5h5"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!--
+      IMAGE CROPPING CONTAINER
+      Main area containing the image and interactive crop controls
+      Dynamically sized based on image orientation
+    -->
+    <div
+      class="one-image-crop-container"
+      [class.one-vertical-image]="isVerticalImage"
+      [class.one-horizontal-image]="!isVerticalImage"
+      [style.pointer-events]="disable ? 'none' : 'auto'"
+    >
+      <!-- Image crop wrapper - defines the cropping viewport dimensions -->
+      <div class="one-image-crop-wrapper" [ngStyle]="{ width: imageDisplayWidth + 'px', height: imageDisplayHeight + 'px' }">
+        <!--
+          Image container - handles mouse/pointer events for panning and zooming
+          Supports wheel events for zoom functionality
+        -->
+        <div
+          class="one-image-container"
+          #imageContainer
+          (pointermove)="!disable && onPointerMoveContainer($event)"
+          (pointerdown)="!disable && onPointerDownContainer($event)"
+          (pointerup)="!disable && onPointerUpContainer($event)"
+          (pointercancel)="!disable && onPointerUpContainer($event)"
+          (wheel)="!disable && onWheel($event)"
+        >
+          <!--
+            Image wrapper - contains the actual image and transformation logic
+            Handles rotation gesture events
+          -->
+          <div
+            class="one-image-wrapper"
+            #imageWrapperEl
+            [ngStyle]="{ width: imageDisplayWidth + 'px', height: imageDisplayHeight + 'px' }"
+            (pointerdown)="!disable && onWrapperPointerDown($event)"
+            (pointermove)="!disable && onRotateMove($event)"
+            (pointerup)="!disable && stopRotate()"
+          >
+            <!--
+              The actual image element being cropped
+              Applies all transformations (rotation, scale, position)
+            -->
+            <img
+              [src]="imageSrc!"
+              alt="Image to crop"
+              #cropImage
+              (load)="onImageLoad(cropImage)"
+              class="one-crop-image"
+              [ngStyle]="{ width: imageDisplayWidth + 'px', height: imageDisplayHeight + 'px' }"
+              [style.transform]="getImageTransform()"
+            />
+
+            <!--
+              Mask overlay - creates the darkened area outside the crop selection
+              Uses CSS masking to show only the crop area clearly
+            -->
+            <div
+              class="one-mask-overlay"
+              [ngStyle]="{
+                width: imageDisplayWidth + 'px',
+                height: imageDisplayHeight + 'px',
+                padding: maskPadding
+              }"
+              aria-hidden="true"
+            ></div>
+
+            <!--
+              CROP AREA SELECTION
+              Interactive rectangle that defines the crop boundaries
+              Supports dragging to move and handle-based resizing
+            -->
+            <div
+              #cropAreaEl
+              class="one-crop-area"
+              [class.disabled]="disable"
+              [ngStyle]="{
+                left: crop.x + 'px',
+                top: crop.y + 'px',
+                width: crop.width + 'px',
+                height: crop.height + 'px'
+              }"
+              [tabindex]="disable ? -1 : 0"
+              role="button"
+              [attr.aria-label]="disable ? 'Crop area disabled' : 'Drag to move crop area'"
+              (pointerdown)="!disable && startDrag($event)"
+              (keydown)="!disable && onCropKeydown($event)"
+            >
+              <!-- Semi-transparent overlay for the crop area -->
+              <div class="one-crop-overlay"></div>
+
+              <!--
+                Grid lines for composition guidance (rule of thirds)
+                Helps users align their crop with photographic best practices
+              -->
+              <div class="one-crop-grid">
+                <div class="one-grid-line one-grid-line-v" style="left: 33.33%"></div>
+                <div class="one-grid-line one-grid-line-v" style="left: 66.66%"></div>
+                <div class="one-grid-line one-grid-line-h" style="top: 33.33%"></div>
+                <div class="one-grid-line one-grid-line-h" style="top: 66.66%"></div>
+              </div>
+
+              <!--
+                RESIZE HANDLES
+                Corner and edge handles for resizing the crop area
+                Each handle supports different resize directions
+              -->
+
+              <!-- Corner resize handles -->
+              <div
+                class="one-resize-handle one-corner-tl"
+                [style.pointer-events]="disable ? 'none' : 'auto'"
+                (pointerdown)="!disable && startResize($event, 'top-left')"
+                aria-label="Resize top-left"
+              ></div>
+              <div
+                class="one-resize-handle one-corner-tr"
+                [style.pointer-events]="disable ? 'none' : 'auto'"
+                (pointerdown)="!disable && startResize($event, 'top-right')"
+                aria-label="Resize top-right"
+              ></div>
+              <div
+                class="one-resize-handle one-corner-bl"
+                [style.pointer-events]="disable ? 'none' : 'auto'"
+                (pointerdown)="!disable && startResize($event, 'bottom-left')"
+                aria-label="Resize bottom-left"
+              ></div>
+              <div
+                class="one-resize-handle one-corner-br"
+                [style.pointer-events]="disable ? 'none' : 'auto'"
+                (pointerdown)="!disable && startResize($event, 'bottom-right')"
+                aria-label="Resize bottom-right"
+              ></div>
+
+              <!-- Edge resize handles -->
+              <div
+                class="one-resize-handle one-edge-t"
+                [style.pointer-events]="disable ? 'none' : 'auto'"
+                (pointerdown)="!disable && startResize($event, 'top')"
+                aria-label="Resize top"
+              ></div>
+              <div
+                class="one-resize-handle one-edge-r"
+                [style.pointer-events]="disable ? 'none' : 'auto'"
+                (pointerdown)="!disable && startResize($event, 'right')"
+                aria-label="Resize right"
+              ></div>
+              <div
+                class="one-resize-handle one-edge-b"
+                [style.pointer-events]="disable ? 'none' : 'auto'"
+                (pointerdown)="!disable && startResize($event, 'bottom')"
+                aria-label="Resize bottom"
+              ></div>
+              <div
+                class="one-resize-handle one-edge-l"
+                [style.pointer-events]="disable ? 'none' : 'auto'"
+                (pointerdown)="!disable && startResize($event, 'left')"
+                aria-label="Resize left"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--
+      ROTATION CONTROL SECTION
+      Fine-grained rotation control with angle slider (shown when rotation is enabled)
+      Provides precise angle adjustment beyond the 90-degree rotation buttons
+    -->
+    <div class="rotate-section" *ngIf="enableRotate">
+      <!-- Current rotation angle display -->
+      <div class="rotate-angle">{{ rotation | number:'1.0-1' }}°</div>
+
+      <!--
+        Rotation slider track
+        Supports mouse/pointer interaction and keyboard navigation
+      -->
+      <div
+        class="rotate-track"
+        role="slider"
+        [attr.aria-valuemin]="minAngle"
+        [attr.aria-valuemax]="maxAngle"
+        [attr.aria-valuenow]="rotation"
+        [attr.aria-valuetext]="(rotation | number:'1.0-1') + ' degrees'"
+        [attr.aria-label]="disable ? 'Rotation disabled' : 'Rotate image'"
+        [tabindex]="disable ? -1 : 0"
+        [style.pointer-events]="disable ? 'none' : 'auto'"
+        (pointerdown)="!disable && onRotateBarDown($event)"
+        (pointermove)="!disable && onRotateBarMove($event)"
+        (pointerup)="!disable && onRotateBarUp($event)"
+        (pointercancel)="!disable && onRotateBarUp($event)"
+        (keydown)="
+          !disable && (
+            $event.key === 'ArrowLeft' ? setRotation(rotation - ($event.shiftKey ? 1 : 0.2)) :
+            $event.key === 'ArrowRight' ? setRotation(rotation + ($event.shiftKey ? 1 : 0.2)) : null
+          )
+        "
+      >
+        <!-- Slider thumb/handle positioned based on current rotation -->
+        <div class="rotate-thumb" [ngStyle]="{ left: tickToPercent(rotation) + '%' }" aria-hidden="true"></div>
+
+        <!--
+          Tick marks for angle reference
+          Major ticks every 10 degrees, with zero prominently marked
+        -->
+        <div class="rotate-ticks">
+          <div
+            class="tick"
+            *ngFor="let t of ticks"
+            [class.major]="t % 10 === 0"
+            [class.zero]="t === 0"
+            [ngStyle]="{ left: tickToPercent(t) + '%' }"
+          >
+            <!-- Zero degree marker label -->
+            <span class="tick-label" *ngIf="t === 0">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--
+      MODAL FOOTER
+      Action buttons for completing or canceling the crop operation
+    -->
+    <div class="one-modal-footer">
+      <!-- Cancel button - closes modal without applying changes -->
+      <button
+        type="button"
+        class="one-btn one-btn-secondary"
+        [disabled]="disable"
+        (click)="closeModal()"
+      >
+        <svg class="one-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+        Cancel
+      </button>
+
+      <!-- Apply button - processes the crop and closes modal -->
+      <button
+        type="button"
+        class="one-btn one-btn-primary"
+        [disabled]="disable"
+        (click)="applyCrop()"
+      >
+        <svg class="one-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20 6L9 17l-5-5"></path>
+        </svg>
+        Apply Crop
+      </button>
+    </div>
+  </div>
+</div>

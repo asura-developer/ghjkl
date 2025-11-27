@@ -1,0 +1,40 @@
+<div class="table-container">
+  <table class="data-table">
+    <thead>
+    <tr>
+      <th *ngFor="let column of columns; trackBy: trackByColumn"
+          [style.width.px]="column.width"
+          [style.min-width.px]="column.minWidth"
+          [style.max-width.px]="column.maxWidth">
+        <div class="header-content">
+          <input *ngIf="column.headerCheckboxSelection"
+                 type="checkbox"
+                 [checked]="isAllSelected()"
+                 (change)="toggleSelectAll()"
+                 class="header-checkbox" />
+          {{ column.headerName }}
+        </div>
+      </th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let row of rows; let rowIndex = index; trackBy: trackByRow"
+        [class.selected]="isRowSelected(rowIndex)">
+      <td *ngFor="let column of columns; let colIndex = index; trackBy: trackByColumn"
+          [style.width.px]="column.width"
+          [style.min-width.px]="column.minWidth"
+          [style.max-width.px]="column.maxWidth"
+          [ngClass]="getCellClass(column)">
+        <div class="cell-content">
+          <input *ngIf="column.checkboxSelection && colIndex === 0"
+                 type="checkbox"
+                 [checked]="isRowSelected(rowIndex)"
+                 (change)="toggleRowSelection(rowIndex)"
+                 class="row-checkbox" />
+          <ng-container #cellContainer></ng-container>
+        </div>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
